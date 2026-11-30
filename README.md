@@ -27,7 +27,7 @@ apps/                       Vícesouborové aplikace (vlastní složka, index.ht
   map-generator/            Generátor map
   jvf-validator/            Validátor JVF (modely 1.4.3 a 1.5.0.2)
 tools/                      Jednosouborové nástroje, členěné dle sekcí rozcestníku
-  protokoly/                1) Protokoly, validace
+  protokoly/                1) Protokoly, validace, JVF
   exporty/                  2) Tabulky, karty, kalendář
   pasporty/                 3) Textové části pasportů
   analyza/                  4) Data, analytické nástroje
