@@ -99,17 +99,34 @@ function checkFormat(m, o, add) {
 }
 
 /* ---------- T: platnost geometrie, samokřížení ---------- */
+/* Úseky mezi po sobě jdoucími vrcholy: nulová úsečka (shodné vrcholy – DMVS hlásí
+   „nulová úsečka linie“ a záznam odmítne) a velmi krátké úseky. Platí pro linie
+   i pro všechny prstence ploch (vnější hranice i otvory). */
+const ZERO_SEG = 0.005;   // souřadnice se zapisují na 2 des. místa → kratší = shodné body
+function segScan(pts, minSeg) {
+  const z = [], s = []; let len = 0;
+  for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); len += d;
+    if (d < ZERO_SEG) z.push(i); else if (d < minSeg) s.push(i); }
+  return { zero: z, short: s, len };
+}
+function reportSegs(r, ring, ri, scan, o, add) {
+  const where = r.geom.kind === 'plocha' ? (ri === 0 ? ' (vnější hranice)' : ' (otvor ' + ri + ')') : '';
+  scan.zero.forEach(i => { const p = ring.pts[i];
+    add('ERR', 'T01', 'Nulová úsečka' + where + ': vrcholy ' + i + ' a ' + (i + 1) + ' mají shodné souřadnice (' + p[0].toFixed(2) + ' ' + p[1].toFixed(2) + ') – DMVS záznam odmítne, duplicitní vrchol odstraňte', r, p); });
+  if (scan.short.length) add('WARN', 'T02', 'Segment kratší než ' + o.minSeg + ' m' + where + ' (' + scan.short.length + '×)', r, ring.pts[scan.short[0]]);
+}
 function checkTopo(m, o, add) {
-  m.blocks.forEach(b => b.recs.forEach(r => { if (!r.j) return; const g = r.geom, pts = g.rings[0].pts;
-    if (g.kind === 'linie') { let dup = 0, sh = 0, dl = null, sl = null, len = 0;
-      for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); len += d;
-        if (d === 0) { dup++; dl = dl || pts[i]; } else if (d < o.minSeg) { sh++; sl = sl || pts[i]; } }
-      if (len === 0) add('ERR', 'T03', 'Linie má nulovou délku', r, fp(r));
-      else { if (dup) add('WARN', 'T01', 'Opakované shodné vrcholy (' + dup + '×)', r, dl);
-        if (sh) add('WARN', 'T02', 'Segment kratší než ' + o.minSeg + ' m (' + sh + '×)', r, sl);
-        const s = new jsts.operation.IsSimpleOp(r.j); if (!s.isSimple()) { const c = s.getNonSimpleLocation();
-          add(o.lineSelfSev, 'T04', 'Samokřížení nebo samodotyk linie', r, c ? [c.x, c.y] : fp(r)); } } }
-    else if (g.kind === 'plocha') { if (r.verr) add('ERR', 'T05', 'Neplatná plocha: ' + r.verr.getMessage(), r, [r.verr.getCoordinate().x, r.verr.getCoordinate().y]);
+  m.blocks.forEach(b => b.recs.forEach(r => { const g = r.geom; if (!g || r.bad || g.kind === 'bod') return;
+    if (g.kind === 'linie') { const ring = g.rings[0]; if (!ring) return; const sc = segScan(ring.pts, o.minSeg);
+      if (sc.len === 0) { add('ERR', 'T03', 'Linie má nulovou délku', r, fp(r)); return; }
+      reportSegs(r, ring, 0, sc, o, add);
+      if (r.j) { const s = new jsts.operation.IsSimpleOp(r.j); if (!s.isSimple()) { const c = s.getNonSimpleLocation();
+        add(o.lineSelfSev, 'T04', 'Samokřížení nebo samodotyk linie', r, c ? [c.x, c.y] : fp(r)); } } }
+    else { g.rings.forEach((ring, ri) => { const sc = segScan(ring.pts, o.minSeg); reportSegs(r, ring, ri, sc, o, add);
+        const distinct = new Set(ring.pts.map(p => p[0].toFixed(2) + ' ' + p[1].toFixed(2))).size;
+        if (ring.pts.length >= 4 && distinct < 3) add('ERR', 'T03', 'Prstenec plochy má méně než 3 různé vrcholy', r, fp(r)); });
+      if (!r.j) return;
+      if (r.verr) add('ERR', 'T05', 'Neplatná plocha: ' + r.verr.getMessage(), r, [r.verr.getCoordinate().x, r.verr.getCoordinate().y]);
       else if (r.j.getArea() <= 0) add('ERR', 'T03', 'Plocha má nulovou výměru', r, fp(r)); } }));
 }
 
