@@ -148,6 +148,36 @@ html[data-bg="cartoon"][data-mode="dark"] .bg-spotlight {
     background-image: url('../img/bg/cartoon-night.jpg');
 }
 
+html[data-bg="forest"] .bg-blurred,
+html[data-bg="forest"] .bg-spotlight {
+    background-image: url('../img/bg/forest-day.jpg');
+}
+
+html[data-bg="forest"][data-mode="dark"] .bg-blurred,
+html[data-bg="forest"][data-mode="dark"] .bg-spotlight {
+    background-image: url('../img/bg/forest-night.jpg');
+}
+
+html[data-bg="office"] .bg-blurred,
+html[data-bg="office"] .bg-spotlight {
+    background-image: url('../img/bg/office-day.jpg');
+}
+
+html[data-bg="office"][data-mode="dark"] .bg-blurred,
+html[data-bg="office"][data-mode="dark"] .bg-spotlight {
+    background-image: url('../img/bg/office-night.jpg');
+}
+
+html[data-bg="beach"] .bg-blurred,
+html[data-bg="beach"] .bg-spotlight {
+    background-image: url('../img/bg/beach-day.avif');
+}
+
+html[data-bg="beach"][data-mode="dark"] .bg-blurred,
+html[data-bg="beach"][data-mode="dark"] .bg-spotlight {
+    background-image: url('../img/bg/beach-night.avif');
+}
+
 /* Přechod: bez fotky, jen bílá → světle šedá → světle oranžová (tmavá verze:
    břidlicová → grafitová → tlumená oranžová). Barvy sdílí i náhled v nabídce. */
 :root {

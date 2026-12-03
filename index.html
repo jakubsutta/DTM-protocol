@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="favicon.svg?v=20261125d" type="image/svg+xml">
     <title>J.E.N.D.A. – Jednoduché Efektivní Nástroje Do Atomiconu</title>
-    <link rel="stylesheet" href="assets/css/hub.css?v=20261203c">
+    <link rel="stylesheet" href="assets/css/hub.css?v=20261203d">
     <script>
         // Vzhled hned při načtení (před vykreslením), aby neproblikla jiná fotka na pozadí:
         // <html data-mode="light|dark" data-bg="olomouc|lugano|…">. Zbytek logiky je dole u nabídky Vzhled.
@@ -17,7 +17,7 @@
             if (theme !== 'light' && theme !== 'dark') {
                 theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
             }
-            if (['olomouc', 'lugano', 'como', 'yellowstone', 'cartoon', 'gradient'].indexOf(bg) === -1) bg = 'olomouc';
+            if (['olomouc', 'lugano', 'como', 'yellowstone', 'cartoon', 'forest', 'office', 'beach', 'gradient'].indexOf(bg) === -1) bg = 'olomouc';
             document.documentElement.setAttribute('data-mode', theme);
             document.documentElement.setAttribute('data-bg', bg);
         })();
@@ -1188,6 +1188,18 @@
                             <span class="bg-thumb"><img alt="" data-src="assets/img/bg/cartoon-day-thumb.jpg" class="bg-thumb-day"><img alt="" data-src="assets/img/bg/cartoon-night-thumb.jpg" class="bg-thumb-night"></span>
                             <span class="bg-option-name">Kreslené</span>
                         </button>
+                        <button type="button" class="bg-option" role="menuitemradio" aria-checked="false" data-bg="forest" title="Les">
+                            <span class="bg-thumb"><img alt="" data-src="assets/img/bg/forest-day-thumb.jpg" class="bg-thumb-day"><img alt="" data-src="assets/img/bg/forest-night-thumb.jpg" class="bg-thumb-night"></span>
+                            <span class="bg-option-name">Les</span>
+                        </button>
+                        <button type="button" class="bg-option" role="menuitemradio" aria-checked="false" data-bg="office" title="Pracovna">
+                            <span class="bg-thumb"><img alt="" data-src="assets/img/bg/office-day-thumb.jpg" class="bg-thumb-day"><img alt="" data-src="assets/img/bg/office-night-thumb.jpg" class="bg-thumb-night"></span>
+                            <span class="bg-option-name">Pracovna</span>
+                        </button>
+                        <button type="button" class="bg-option" role="menuitemradio" aria-checked="false" data-bg="beach" title="Pláž">
+                            <span class="bg-thumb"><img alt="" data-src="assets/img/bg/beach-day-thumb.jpg" class="bg-thumb-day"><img alt="" data-src="assets/img/bg/beach-night-thumb.jpg" class="bg-thumb-night"></span>
+                            <span class="bg-option-name">Pláž</span>
+                        </button>
                         <button type="button" class="bg-option" role="menuitemradio" aria-checked="false" data-bg="gradient" title="Jednoduchý barevný přechod bez fotky">
                             <span class="bg-thumb"><span class="bg-swatch bg-thumb-day"></span><span class="bg-swatch bg-thumb-night"></span></span>
                             <span class="bg-option-name">Přechod</span>
@@ -1226,15 +1238,15 @@
                         </svg>
                         Novinky
                     </span>
-                    <span class="changelog-date" title="Zobrazit historii změn">30. 11. 2026</span>
+                    <span class="changelog-date" title="Zobrazit historii změn">3. 12. 2026</span>
                 </div>
                 <ul class="changelog-list">
-                    <li><span class="changelog-arrow">→</span><span class="changelog-text">nový nástroj JVF DUI</span></li>
-                    <li><span class="changelog-arrow">→</span><span class="changelog-text">JVF Validátor: kontrola krátkých úseků i u ploch</span></li>
-                    <li><span class="changelog-arrow">→</span><span class="changelog-text">sekce 1 přejmenována na „Protokoly, validace, JVF“</span></li>
+                    <li><span class="changelog-arrow">→</span><span class="changelog-text">volba pozadí v nabídce Vzhled (9 motivů)</span></li>
+                    <li><span class="changelog-arrow">→</span><span class="changelog-text">každé pozadí má denní i noční verzi</span></li>
+                    <li><span class="changelog-arrow">→</span><span class="changelog-text">volba se pamatuje v prohlížeči</span></li>
                 </ul>
                 <button type="button" class="changelog-more-btn" id="changelog-open-modal" aria-label="Zobrazit starší novinky a historii změn">
-                    <span>Zobrazit celou historii (7 verzí)</span>
+                    <span>Zobrazit celou historii (11 verzí)</span>
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <polyline points="9 18 15 12 9 6"></polyline>
                     </svg>
@@ -2046,11 +2058,23 @@
                 </button>
             </div>
             <div class="changelog-modal-body">
-                <!-- 30. 11. 2026 -->
+                <!-- 3. 12. 2026 -->
                 <div class="changelog-timeline-item is-current">
                     <div class="changelog-timeline-header">
-                        <span class="changelog-timeline-date">30. 11. 2026</span>
+                        <span class="changelog-timeline-date">3. 12. 2026</span>
                         <span class="changelog-timeline-tag">Aktuální verze</span>
+                    </div>
+                    <ul class="changelog-timeline-list">
+                        <li><span class="tl-arrow">→</span><strong>Rozcestník – volba pozadí:</strong> V nabídce Vzhled (vedle vyhledávání) lze kromě světlého a tmavého režimu vybrat i pozadí: Olomouc, Lugano, Como, Yellowstone, Kreslené, Les, Pracovna, Pláž nebo jednoduchý barevný Přechod bez fotky. Každé pozadí má denní verzi pro světlý a noční pro tmavý režim; volba se pamatuje v prohlížeči a stahuje se jen vybraný obrázek.</li>
+                        <li><span class="tl-arrow">→</span><strong>J.E.N.D.A.:</strong> Hláška s odkazem na radniční věž se zobrazuje jen u pozadí Olomouc.</li>
+                    </ul>
+                </div>
+
+                <!-- 30. 11. 2026 -->
+                <div class="changelog-timeline-item">
+                    <div class="changelog-timeline-header">
+                        <span class="changelog-timeline-date">30. 11. 2026</span>
+                        <span class="changelog-timeline-tag tag-past">Verze</span>
                     </div>
                     <ul class="changelog-timeline-list">
                         <li><span class="tl-arrow">→</span><strong>JVF DUI:</strong> Nový nástroj v sekci 1 – doplní nebo opraví uzel <code>DoprovodneInformaceDTI</code> v souborech JVF DTM 1.5.0.x (zakázka, zpracovatel, data měření a zpracování, ověření AZI, ICS, konsolidace); zbytek souboru zůstává beze změny. Oblast změny lze nechat prázdnou, vynechat, převzít ze souboru nebo vygenerovat jako konvexní obal či obdélník kolem objektů s náhledem na mapě. Hromadné zpracování více souborů (export do ZIP), kopírování údajů do všech souborů a uložení zpracovatele jako výchozího.</li>
