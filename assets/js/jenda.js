@@ -33,12 +33,22 @@
         return '<a href="' + EGGS[key].url + '" class="jenda-egg-link" data-egg="' + key + '" target="_blank" rel="noopener">' + text + '</a>';
     }
 
+    // Hláška platí jen pro pozadí Olomouc (volba Vzhled → Pozadí, atribut data-bg na <html>)
+    function onlyOlomouc(fn) {
+        fn.onlyOlomouc = true;
+        return fn;
+    }
+    function isOlomoucBg() {
+        var bg = document.documentElement.getAttribute('data-bg');
+        return !bg || bg === 'olomouc';
+    }
+
     var MESSAGES = [
         function () { return 'Ahoj! Dnes je ' + today() + '.'; },
         function () { return 'Tohle je rozcestník nástrojů pro ulehčení práce.'; },
         function () { return 'Pokud máš nějaký nápad nebo jsi našel chybu, napiš ji do ' + link(dashboardUrl, 'dashboardu') + '.'; },
-        // Easter egg: „stavbu“ otevře diorama Horního náměstí s radniční věží
-        function () { return 'Poznáš, co je to za ' + eggLink('vez', 'stavbu') + ' na pozadí?'; },
+        // Easter egg: „stavbu“ otevře diorama Horního náměstí s radniční věží – jen když je na pozadí Olomouc
+        onlyOlomouc(function () { return 'Poznáš, co je to za ' + eggLink('vez', 'stavbu') + ' na pozadí?'; }),
         function () { return 'Nezapomeň na upozornění nahoře!'; },
         function () { return 'Už jsi vyzkoušel nový ' + link('./apps/modul-dtm/index.html', 'Modul DTM') + ' / ' + link('./apps/modul-katastr/index.html', 'Katastr') + '?'; },
         // Easter egg: „projít“ spustí mini hru – procházku po zjednodušené mapě Olomouce
@@ -47,6 +57,12 @@
         function () { return 'Nikam nešiř prosím tento web, jen mezi námi v ' + eggLink('prace', 'práci') + '.. :)'; }
     ];
     var ROTATE_MS = 6500;
+
+    // Hlášky pro aktuální pozadí (počítá se při každém zobrazení – pozadí se dá přepnout kdykoli)
+    function currentMessages() {
+        var olomouc = isOlomoucBg();
+        return MESSAGES.filter(function (m) { return olomouc || !m.onlyOlomouc; });
+    }
 
     // ---------- PIXEL ART (20 × 28) ----------
     var PALETTE = {
@@ -223,7 +239,7 @@
             '<div class="jenda-bubble" role="status" aria-live="polite" title="Klikni pro další">' +
                 '<span class="jenda-name">J.E.N.D.A.</span>' +
                 '<span class="jenda-text"></span>' +
-                '<span class="jenda-dots">' + MESSAGES.map(function () { return '<span></span>'; }).join('') + '</span>' +
+                '<span class="jenda-dots"></span>' +
                 '<button type="button" class="jenda-close" aria-label="Schovat">&times;</button>' +
             '</div>' +
         '</div>';
@@ -233,7 +249,7 @@
     var figure = root.querySelector('.jenda-figure');
     var bubble = root.querySelector('.jenda-bubble');
     var text = root.querySelector('.jenda-text');
-    var dots = root.querySelectorAll('.jenda-dots span');
+    var dotsWrap = root.querySelector('.jenda-dots');
     var closeBtn = root.querySelector('.jenda-close');
 
     var idx = 0, timer = null, closeTimer = null;
@@ -244,13 +260,19 @@
         el.classList.add(cls);
     }
     function show(i, bump) {
-        idx = (i + MESSAGES.length) % MESSAGES.length;
+        var list = currentMessages();
+        idx = (i + list.length) % list.length;
+        var msg = list[idx];
         text.classList.add('is-fading');
         setTimeout(function () {
-            text.innerHTML = MESSAGES[idx]();
+            text.innerHTML = msg();
             text.classList.remove('is-fading');
         }, 170);
-        dots.forEach(function (d, j) { d.classList.toggle('is-on', j === idx); });
+        // tečky odpovídají počtu hlášek pro aktuální pozadí
+        if (dotsWrap.children.length !== list.length) {
+            dotsWrap.innerHTML = list.map(function () { return '<span></span>'; }).join('');
+        }
+        Array.prototype.forEach.call(dotsWrap.children, function (d, j) { d.classList.toggle('is-on', j === idx); });
         if (bump) restart(bubble, 'is-bump');
     }
     function schedule() {

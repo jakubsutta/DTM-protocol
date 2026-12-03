@@ -6,7 +6,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="favicon.svg?v=20261125d" type="image/svg+xml">
     <title>J.E.N.D.A. – Jednoduché Efektivní Nástroje Do Atomiconu</title>
-    <link rel="stylesheet" href="assets/css/hub.css?v=20261130b">
+    <link rel="stylesheet" href="assets/css/hub.css?v=20261203c">
+    <script>
+        // Vzhled hned při načtení (před vykreslením), aby neproblikla jiná fotka na pozadí:
+        // <html data-mode="light|dark" data-bg="olomouc|lugano|…">. Zbytek logiky je dole u nabídky Vzhled.
+        (function () {
+            var theme = null, bg = null;
+            try { theme = localStorage.getItem('dtm_theme'); bg = localStorage.getItem('dtm_bg'); } catch (e) { /* bez úložiště */ }
+            if (theme === 'glass') theme = 'light'; // zrušený motiv Liquid Glass
+            if (theme !== 'light' && theme !== 'dark') {
+                theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
+            if (['olomouc', 'lugano', 'como', 'yellowstone', 'cartoon', 'gradient'].indexOf(bg) === -1) bg = 'olomouc';
+            document.documentElement.setAttribute('data-mode', theme);
+            document.documentElement.setAttribute('data-bg', bg);
+        })();
+    </script>
 </head>
 
 <body>
@@ -1086,7 +1101,7 @@
                     <span class="btn-label" id="view-mode-label">Seznam</span>
                 </button>
 
-                <!-- Volba vzhledu: rozbalovací nabídka Světlý / Tmavý / Liquid Glass (ikona = aktuální motiv) -->
+                <!-- Volba vzhledu: rozbalovací nabídka Světlý / Tmavý (ikona = aktuální motiv) -->
                 <div class="theme-picker" id="theme-picker">
                 <button type="button" id="theme-toggle" class="panel-btn theme-toggle"
                     aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu"
@@ -1106,11 +1121,6 @@
                     <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                         stroke-linecap="round" stroke-linejoin="round">
                         <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-                    </svg>
-                    <svg class="icon-glass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                        stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M12 2.7 6.3 8.4a8 8 0 1 0 11.4 0z"></path>
-                        <path d="M8.5 13.5a3.5 3.5 0 0 0 3 3.4"></path>
                     </svg>
                     <svg class="theme-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1147,24 +1157,42 @@
                         </svg>
                         <span class="theme-option-text">
                             <span class="theme-option-name">Tmavý</span>
-                            <span class="theme-option-desc">noční náměstí, šetří oči</span>
+                            <span class="theme-option-desc">noční pozadí, šetří oči</span>
                         </span>
                         <svg class="theme-option-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
                             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
                     </button>
-                    <button type="button" class="theme-option" role="menuitemradio" aria-checked="false" data-theme="glass">
-                        <svg class="theme-option-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M12 2.7 6.3 8.4a8 8 0 1 0 11.4 0z"></path>
-                            <path d="M8.5 13.5a3.5 3.5 0 0 0 3 3.4"></path>
-                        </svg>
-                        <span class="theme-option-text">
-                            <span class="theme-option-name">Liquid Glass</span>
-                            <span class="theme-option-desc">průsvitné sklo nad fotkou</span>
-                        </span>
-                        <svg class="theme-option-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
-                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                    </button>
+
+                    <!-- Pozadí: každé má denní a noční verzi, náhled se ukazuje podle režimu.
+                         Obrázky náhledů (data-src) se načtou až při prvním otevření nabídky. -->
+                    <div class="theme-menu-sep" role="separator"></div>
+                    <div class="theme-menu-title">Pozadí</div>
+                    <div class="bg-grid">
+                        <button type="button" class="bg-option" role="menuitemradio" aria-checked="false" data-bg="olomouc" title="Olomouc – Horní náměstí">
+                            <span class="bg-thumb"><img alt="" data-src="assets/img/bg/olomouc-day-thumb.jpg" class="bg-thumb-day"><img alt="" data-src="assets/img/bg/olomouc-night-thumb.jpg" class="bg-thumb-night"></span>
+                            <span class="bg-option-name">Olomouc</span>
+                        </button>
+                        <button type="button" class="bg-option" role="menuitemradio" aria-checked="false" data-bg="lugano" title="Lugano">
+                            <span class="bg-thumb"><img alt="" data-src="assets/img/bg/lugano-day-thumb.jpg" class="bg-thumb-day"><img alt="" data-src="assets/img/bg/lugano-night-thumb.jpg" class="bg-thumb-night"></span>
+                            <span class="bg-option-name">Lugano</span>
+                        </button>
+                        <button type="button" class="bg-option" role="menuitemradio" aria-checked="false" data-bg="como" title="Como">
+                            <span class="bg-thumb"><img alt="" data-src="assets/img/bg/como-day-thumb.jpg" class="bg-thumb-day"><img alt="" data-src="assets/img/bg/como-night-thumb.jpg" class="bg-thumb-night"></span>
+                            <span class="bg-option-name">Como</span>
+                        </button>
+                        <button type="button" class="bg-option" role="menuitemradio" aria-checked="false" data-bg="yellowstone" title="Yellowstone">
+                            <span class="bg-thumb"><img alt="" data-src="assets/img/bg/yellowstone-day-thumb.jpg" class="bg-thumb-day"><img alt="" data-src="assets/img/bg/yellowstone-night-thumb.jpg" class="bg-thumb-night"></span>
+                            <span class="bg-option-name">Yellowstone</span>
+                        </button>
+                        <button type="button" class="bg-option" role="menuitemradio" aria-checked="false" data-bg="cartoon" title="Kreslené město">
+                            <span class="bg-thumb"><img alt="" data-src="assets/img/bg/cartoon-day-thumb.jpg" class="bg-thumb-day"><img alt="" data-src="assets/img/bg/cartoon-night-thumb.jpg" class="bg-thumb-night"></span>
+                            <span class="bg-option-name">Kreslené</span>
+                        </button>
+                        <button type="button" class="bg-option" role="menuitemradio" aria-checked="false" data-bg="gradient" title="Jednoduchý barevný přechod bez fotky">
+                            <span class="bg-thumb"><span class="bg-swatch bg-thumb-day"></span><span class="bg-swatch bg-thumb-night"></span></span>
+                            <span class="bg-option-name">Přechod</span>
+                        </button>
+                    </div>
                 </div>
                 </div>
             </div>
@@ -1835,38 +1863,71 @@
                 });
             }
 
-            // Volba vzhledu: rozbalovací nabídka Světlý / Tmavý / Liquid Glass
-            // (ukládá se do 'dtm_theme'; metodika DTM hodnotu 'glass' bere jako světlý motiv)
+            // Volba vzhledu: rozbalovací nabídka – režim Světlý / Tmavý ('dtm_theme')
+            // a fotka na pozadí ('dtm_bg'). Výchozí stav nastavuje už skript v <head>
+            // (atributy data-mode a data-bg na <html>), tady se jen převezme.
+            const rootEl = document.documentElement;
             const themePicker = document.getElementById('theme-picker');
             const themeToggleBtn = document.getElementById('theme-toggle');
             const themeOptions = Array.prototype.slice.call(document.querySelectorAll('#theme-menu .theme-option'));
-            const THEME_ORDER = ['light', 'dark', 'glass'];
-            const THEME_NAMES = { light: 'Světlý', dark: 'Tmavý', glass: 'Liquid Glass' };
-            let savedTheme = null;
-            try { savedTheme = localStorage.getItem('dtm_theme'); } catch (e) { /* bez úložiště */ }
+            const bgOptions = Array.prototype.slice.call(document.querySelectorAll('#theme-menu .bg-option'));
+            const menuItems = themeOptions.concat(bgOptions);
+            const THEME_NAMES = { light: 'Světlý', dark: 'Tmavý' };
+            const BG_NAMES = {};
+            bgOptions.forEach(function (opt) { BG_NAMES[opt.dataset.bg] = opt.querySelector('.bg-option-name').textContent; });
 
-            let currentTheme = THEME_ORDER.indexOf(savedTheme) !== -1 ? savedTheme
-                : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            let currentTheme = rootEl.getAttribute('data-mode') === 'dark' ? 'dark' : 'light';
+            let currentBg = BG_NAMES[rootEl.getAttribute('data-bg')] ? rootEl.getAttribute('data-bg') : 'olomouc';
+
+            // Zrušený motiv „Liquid Glass“ → uložit převod na světlý
+            try {
+                if (localStorage.getItem('dtm_theme') === 'glass') localStorage.setItem('dtm_theme', 'light');
+            } catch (e) { /* bez úložiště */ }
+
+            function updateThemeButtonLabel() {
+                if (!themeToggleBtn) return;
+                const text = 'Vzhled: ' + THEME_NAMES[currentTheme] + ', pozadí ' + BG_NAMES[currentBg];
+                themeToggleBtn.title = text;
+                themeToggleBtn.setAttribute('aria-label', text);
+            }
 
             function applyHubTheme(theme) {
                 document.body.classList.toggle('dark-theme', theme === 'dark');
-                document.body.classList.toggle('glass-theme', theme === 'glass');
+                rootEl.setAttribute('data-mode', theme);
                 themeOptions.forEach(function (opt) {
                     opt.setAttribute('aria-checked', opt.dataset.theme === theme ? 'true' : 'false');
                 });
-                if (themeToggleBtn) {
-                    const text = 'Vzhled: ' + THEME_NAMES[theme];
-                    themeToggleBtn.title = text;
-                    themeToggleBtn.setAttribute('aria-label', text);
-                }
+                updateThemeButtonLabel();
             }
+
+            function applyHubBg(bg) {
+                rootEl.setAttribute('data-bg', bg);
+                bgOptions.forEach(function (opt) {
+                    opt.setAttribute('aria-checked', opt.dataset.bg === bg ? 'true' : 'false');
+                });
+                updateThemeButtonLabel();
+            }
+
             applyHubTheme(currentTheme);
+            applyHubBg(currentBg);
+
+            // Náhledy pozadí se stáhnou až při prvním otevření nabídky
+            let bgThumbsLoaded = false;
+            function loadBgThumbs() {
+                if (bgThumbsLoaded) return;
+                bgThumbsLoaded = true;
+                document.querySelectorAll('#theme-menu img[data-src]').forEach(function (img) {
+                    img.src = img.getAttribute('data-src');
+                    img.removeAttribute('data-src');
+                });
+            }
 
             function setThemeMenuOpen(open, focusTarget) {
                 if (!themePicker || !themeToggleBtn) return;
                 themePicker.classList.toggle('open', open);
                 themeToggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
                 if (open) {
+                    loadBgThumbs();
                     const active = themeOptions.filter(function (o) { return o.dataset.theme === currentTheme; })[0];
                     if (active) active.focus();
                 } else if (focusTarget) {
@@ -1889,18 +1950,27 @@
                     });
                 });
 
-                // Klávesnice v nabídce: šipky nahoru/dolů, Esc zavře
+                // Pozadí: nabídka zůstane otevřená, aby šlo pozadí rovnou porovnávat
+                bgOptions.forEach(function (opt) {
+                    opt.addEventListener('click', function () {
+                        currentBg = opt.dataset.bg;
+                        applyHubBg(currentBg);
+                        try { localStorage.setItem('dtm_bg', currentBg); } catch (e) { /* bez úložiště */ }
+                    });
+                });
+
+                // Klávesnice v nabídce: šipky prochází režimy i pozadí, Esc zavře
                 themePicker.addEventListener('keydown', function (e) {
                     if (!themePicker.classList.contains('open')) return;
-                    const idx = themeOptions.indexOf(document.activeElement);
+                    const idx = menuItems.indexOf(document.activeElement);
                     if (e.key === 'Escape') {
                         e.preventDefault();
                         setThemeMenuOpen(false, true);
-                    } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                    } else if (['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight'].indexOf(e.key) !== -1) {
                         e.preventDefault();
-                        const step = e.key === 'ArrowDown' ? 1 : -1;
-                        const next = (idx + step + themeOptions.length) % themeOptions.length;
-                        themeOptions[idx === -1 ? 0 : next].focus();
+                        const step = (e.key === 'ArrowDown' || e.key === 'ArrowRight') ? 1 : -1;
+                        const next = (idx + step + menuItems.length) % menuItems.length;
+                        menuItems[idx === -1 ? 0 : next].focus();
                     }
                 });
 
@@ -2130,8 +2200,7 @@
         </div>
     </div>
 
-    <script src="assets/js/jenda.js?v=20261126d"></script>
-    <script src="assets/js/liquid-glass.js?v=20261127d" defer></script>
+    <script src="assets/js/jenda.js?v=20261203a"></script>
 </body>
 
 </html>
