@@ -1238,15 +1238,14 @@
                         </svg>
                         Novinky
                     </span>
-                    <span class="changelog-date" title="Zobrazit historii změn">3. 12. 2026</span>
+                    <span class="changelog-date" title="Zobrazit historii změn">4. 12. 2026</span>
                 </div>
                 <ul class="changelog-list">
-                    <li><span class="changelog-arrow">→</span><span class="changelog-text">volba pozadí v nabídce Vzhled (9 motivů)</span></li>
-                    <li><span class="changelog-arrow">→</span><span class="changelog-text">každé pozadí má denní i noční verzi</span></li>
-                    <li><span class="changelog-arrow">→</span><span class="changelog-text">volba se pamatuje v prohlížeči</span></li>
+                    <li><span class="changelog-arrow">→</span><span class="changelog-text">nové QGIS pluginy JVF Import a Export 1.5.0.2</span></li>
+                    <li><span class="changelog-arrow">→</span><span class="changelog-text">odkazy v Dalších nástrojích</span></li>
                 </ul>
                 <button type="button" class="changelog-more-btn" id="changelog-open-modal" aria-label="Zobrazit starší novinky a historii změn">
-                    <span>Zobrazit celou historii (11 verzí)</span>
+                    <span>Zobrazit celou historii (12 verzí)</span>
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <polyline points="9 18 15 12 9 6"></polyline>
                     </svg>
@@ -1345,7 +1344,7 @@
                         <span class="tag-badge tag-html">HTML</span>
                     </a>
 
-                    <a href="https://github.com/jakubsutta/qgis-XML-JVF-import-plugin" target="_blank"
+                    <a href="https://github.com/jakubsutta/qgis-JVF-1502-import-plugin" target="_blank"
                         rel="noopener noreferrer" class="panel-tool-item">
                         <div class="panel-tool-icon-box">
                             <svg class="github-icon" viewBox="0 0 24 24" fill="currentColor">
@@ -1354,8 +1353,23 @@
                             </svg>
                         </div>
                         <div class="panel-tool-info">
-                            <div class="panel-tool-name">QPlugin / JVF-Import</div>
-                            <div class="panel-tool-desc">Import JVF.XML do QGIS</div>
+                            <div class="panel-tool-name">QPlugin / JVF Import 1.5.0.2</div>
+                            <div class="panel-tool-desc">Načtení JVF DTM do QGIS se styly ČÚZK</div>
+                        </div>
+                        <span class="tag-badge tag-qgis">QGIS</span>
+                    </a>
+
+                    <a href="https://github.com/jakubsutta/qgis-JVF-1502-export-plugin" target="_blank"
+                        rel="noopener noreferrer" class="panel-tool-item">
+                        <div class="panel-tool-icon-box">
+                            <svg class="github-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                            </svg>
+                        </div>
+                        <div class="panel-tool-info">
+                            <div class="panel-tool-name">QPlugin / JVF Export 1.5.0.2</div>
+                            <div class="panel-tool-desc">Export vrstvy z QGIS do JVF DTM</div>
                         </div>
                         <span class="tag-badge tag-qgis">QGIS</span>
                     </a>
@@ -2058,11 +2072,23 @@
                 </button>
             </div>
             <div class="changelog-modal-body">
-                <!-- 3. 12. 2026 -->
+                <!-- 4. 12. 2026 -->
                 <div class="changelog-timeline-item is-current">
                     <div class="changelog-timeline-header">
-                        <span class="changelog-timeline-date">3. 12. 2026</span>
+                        <span class="changelog-timeline-date">4. 12. 2026</span>
                         <span class="changelog-timeline-tag">Aktuální verze</span>
+                    </div>
+                    <ul class="changelog-timeline-list">
+                        <li><span class="tl-arrow">→</span><strong>Další nástroje – QGIS pluginy:</strong> Nové odkazy na <strong>QPlugin / JVF Import 1.5.0.2</strong> (načtení JVF DTM 1.5.0.2 i 1.4.3 do QGIS jako vrstvy se styly podle katalogu symbolů ČÚZK) a <strong>QPlugin / JVF Export 1.5.0.2</strong> (export prvků vrstvy z QGIS do JVF DTM 1.5.0.2 – změnové věty pro 134 typů objektů TI a DI s formulářem atributů a kontrolami).</li>
+                        <li><span class="tl-arrow">→</span><strong>Další nástroje:</strong> Odebrán odkaz na původní plugin JVF-Import pro verzi 1.4.3 (nahrazen novým importem).</li>
+                    </ul>
+                </div>
+
+                <!-- 3. 12. 2026 -->
+                <div class="changelog-timeline-item">
+                    <div class="changelog-timeline-header">
+                        <span class="changelog-timeline-date">3. 12. 2026</span>
+                        <span class="changelog-timeline-tag tag-past">Verze</span>
                     </div>
                     <ul class="changelog-timeline-list">
                         <li><span class="tl-arrow">→</span><strong>Rozcestník – volba pozadí:</strong> V nabídce Vzhled (vedle vyhledávání) lze kromě světlého a tmavého režimu vybrat i pozadí: Olomouc, Lugano, Como, Yellowstone, Kreslené, Les, Pracovna, Pláž nebo jednoduchý barevný Přechod bez fotky. Každé pozadí má denní verzi pro světlý a noční pro tmavý režim; volba se pamatuje v prohlížeči a stahuje se jen vybraný obrázek.</li>
@@ -2091,6 +2117,7 @@
                     </div>
                     <ul class="changelog-timeline-list">
                         <li><span class="tl-arrow">→</span><strong>Předávací protokol pro tisk:</strong> Nový nástroj v sekci protokolů – průvodní seznam do balíku při zasílání více pasportů obci. Obsahuje jen „Seznam dodaných produktů“ v odrážkách (Enter přidá další položku) a podpis pouze předávajícího (jednatel / v zastoupení); vlastní světlejší zelený motiv.</li>
+                        <li><span class="tl-arrow">→</span><strong>Protokoly a generátory pasportů:</strong> Větší místo pro razítko a podpis – v protokolech 32 mm nad podpisovou čárou, v pasportech rámeček 60 × 40 mm (DZ a NDZ 55 × 34 mm).</li>
                     </ul>
                 </div>
 
