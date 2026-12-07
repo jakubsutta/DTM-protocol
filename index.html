@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="favicon.svg?v=20261125d" type="image/svg+xml">
     <title>J.E.N.D.A. – Jednoduché Efektivní Nástroje Do Atomiconu</title>
-    <link rel="stylesheet" href="assets/css/hub.css?v=20261203d">
+    <link rel="stylesheet" href="assets/css/hub.css?v=20261207a">
     <script>
         // Vzhled hned při načtení (před vykreslením), aby neproblikla jiná fotka na pozadí:
         // <html data-mode="light|dark" data-bg="olomouc|lugano|…">. Zbytek logiky je dole u nabídky Vzhled.
@@ -226,6 +226,14 @@
             <!-- Šipka spádu / sklonu -->
             <path d="M14.5 5.5L9.5 9.9" />
             <path d="M9.5 7.9v2h2" />
+        </symbol>
+        <symbol id="icon-shp-export" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+            stroke-linecap="round" stroke-linejoin="round">
+            <!-- Složka s přejmenovanými vrstvami a šipkou exportu -->
+            <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+            <path d="M7.5 12.5h6" />
+            <path d="M7.5 16h4" />
+            <path d="M15 14.5l2.5 2.5L20 14.5" />
         </symbol>
 
         <symbol id="icon-propagace" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
@@ -766,7 +774,7 @@
                     aria-label="Sbalit nebo rozbalit sekci Data, Analytické nástroje">
                     <h2 class="column-title">4) Data, Analytické nástroje</h2>
                     <div class="column-meta">
-                        <span class="column-count">3</span>
+                        <span class="column-count">4</span>
                         <button type="button" class="column-collapse-btn" aria-label="Sbalit / rozbalit sekci"
                             title="Sbalit / rozbalit sekci" tabindex="-1">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
@@ -826,6 +834,23 @@
                         <div class="card-body">
                             <div class="card-title">Svažitost plochy</div>
                             <div class="card-desc">výpočet sklonu z DMR 5G</div>
+                        </div>
+                    </a>
+                    <a href="./tools/analyza/Export-SHP.html" target="_blank" rel="noopener noreferrer"
+                        class="card shp-export" data-tool-id="shp-export" title="Export vrstev SHP">
+                        <button type="button" class="card-fav-btn" aria-label="Označit jako oblíbené"
+                            title="Přidat do oblíbených" tabindex="-1">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                            </svg>
+                        </button>
+                        <div class="card-icon"><svg>
+                                <use href="#icon-shp-export" xlink:href="#icon-shp-export" />
+                            </svg></div>
+                        <div class="card-body">
+                            <div class="card-title">Export vrstev SHP</div>
+                            <div class="card-desc">GISAdmin ZIP → přejmenované vrstvy</div>
                         </div>
                     </a>
                 </div>
@@ -1238,14 +1263,14 @@
                         </svg>
                         Novinky
                     </span>
-                    <span class="changelog-date" title="Zobrazit historii změn">4. 12. 2026</span>
+                    <span class="changelog-date" title="Zobrazit historii změn">7. 12. 2026</span>
                 </div>
                 <ul class="changelog-list">
-                    <li><span class="changelog-arrow">→</span><span class="changelog-text">nové QGIS pluginy JVF Import a Export 1.5.0.2</span></li>
-                    <li><span class="changelog-arrow">→</span><span class="changelog-text">odkazy v Dalších nástrojích</span></li>
+                    <li><span class="changelog-arrow">→</span><span class="changelog-text">nový nástroj Export vrstev SHP</span></li>
+                    <li><span class="changelog-arrow">→</span><span class="changelog-text">přejmenování a třídění vrstev z GISAdminu</span></li>
                 </ul>
                 <button type="button" class="changelog-more-btn" id="changelog-open-modal" aria-label="Zobrazit starší novinky a historii změn">
-                    <span>Zobrazit celou historii (12 verzí)</span>
+                    <span>Zobrazit celou historii (13 verzí)</span>
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <polyline points="9 18 15 12 9 6"></polyline>
                     </svg>
@@ -2072,11 +2097,24 @@
                 </button>
             </div>
             <div class="changelog-modal-body">
-                <!-- 4. 12. 2026 -->
+                <!-- 7. 12. 2026 -->
                 <div class="changelog-timeline-item is-current">
                     <div class="changelog-timeline-header">
-                        <span class="changelog-timeline-date">4. 12. 2026</span>
+                        <span class="changelog-timeline-date">7. 12. 2026</span>
                         <span class="changelog-timeline-tag">Aktuální verze</span>
+                    </div>
+                    <ul class="changelog-timeline-list">
+                        <li><span class="tl-arrow">→</span><strong>Nový nástroj – Export vrstev SHP</strong> (sekce 4): Načte ZIP exportovaný z GISAdminu, zobrazí vrstvy v mapě (OSM, ZTM nebo Ortofoto ČÚZK) s atributy pod plnými názvy z <em>atributy.csv</em> a vyexportuje je do ZIPu s vlastními názvy a složkami. Názvy se vybírají z předvoleb (<em>KOM-osy_{obec}</em>, <em>HRB-hroby_{obec}</em>…), obec se doplní z dat a vrstvy z GISAdminu se k předvolbám přiřadí automaticky.</li>
+                        <li><span class="tl-arrow">→</span><strong>Export vrstev SHP – výběr atributů:</strong> U každé vrstvy lze zvolit atributy do exportu (výběr jde přenést na ostatní vrstvy); DBF se ořeže, hodnoty zůstanou beze změny. Volby se pamatují pro příští export.</li>
+                        <li><span class="tl-arrow">→</span><strong>Export vrstev SHP – QGIS:</strong> Volitelně nahradí <em>.prj</em> definicí EPSG:5514 a zapíše <em>.cpg</em> s UTF-8, aby QGIS načetl S-JTSK i diakritiku bez ručního nastavení. Vrstvy se v mapě barví odstíny hlavní barvy své skupiny.</li>
+                    </ul>
+                </div>
+
+                <!-- 4. 12. 2026 -->
+                <div class="changelog-timeline-item">
+                    <div class="changelog-timeline-header">
+                        <span class="changelog-timeline-date">4. 12. 2026</span>
+                        <span class="changelog-timeline-tag tag-past">Verze</span>
                     </div>
                     <ul class="changelog-timeline-list">
                         <li><span class="tl-arrow">→</span><strong>Další nástroje – QGIS pluginy:</strong> Nové odkazy na <strong>QPlugin / JVF Import 1.5.0.2</strong> (načtení JVF DTM 1.5.0.2 i 1.4.3 do QGIS jako vrstvy se styly podle katalogu symbolů ČÚZK) a <strong>QPlugin / JVF Export 1.5.0.2</strong> (export prvků vrstvy z QGIS do JVF DTM 1.5.0.2 – změnové věty pro 134 typů objektů TI a DI s formulářem atributů a kontrolami).</li>

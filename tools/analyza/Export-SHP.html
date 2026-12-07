@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Export vrstev SHP</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%233949ab%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><path d=%22M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z%22/><path d=%22M7.5 12.5h6%22/><path d=%22M7.5 16h4%22/><path d=%22M15 14.5l2.5 2.5L20 14.5%22/></svg>">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.9.0/proj4.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<style>
+:root{--bg:#f3f4fa;--card:#fff;--line:#dcdff0;--tx:#1f2333;--mut:#7a7f99;--acc:#3949ab;--acc-h:#283593;--acc-l:#e8eaf6;--err:#d32f2f;--warn:#b45309;--ok:#2e7d32}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:14px/1.4 'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--tx);height:100vh;display:flex;flex-direction:column;overflow:hidden}
+header{height:54px;flex:none;display:flex;align-items:center;gap:10px;padding:0 16px;background:var(--card);border-bottom:2px solid var(--acc)}
+h1{font-size:15px;font-weight:600;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+h1 span{color:var(--acc)}h1 svg{width:20px;height:20px;color:var(--acc);flex:none}
+.sp{flex:1}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:6px;padding:6px 12px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+button svg{width:16px;height:16px;flex:none}
+button:hover{background:var(--acc-l)}
+button:disabled{opacity:.45;cursor:default;background:var(--card)}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+button.pri:hover{background:var(--acc-h);border-color:var(--acc-h)}
+button.pri:disabled{background:var(--acc)}
+button.sm{padding:3px 8px;font-size:12px}
+main{flex:1;display:flex;min-height:0;position:relative}
+aside{width:500px;flex:none;background:var(--card);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+#map{flex:1;min-width:0;background:#e8eaf0}
+#empty{position:absolute;top:0;bottom:0;left:500px;right:0;display:flex;align-items:center;justify-content:center;z-index:500;background:rgba(243,244,250,.88)}
+#empty>div{padding:30px 36px;text-align:center;color:var(--mut);border:2px dashed #b9bfe0;border-radius:12px;cursor:pointer;background:var(--card);max-width:460px}
+#empty b{display:block;color:var(--tx);font-size:15px;margin-bottom:6px}
+#empty>div:hover,body.drop #empty>div{border-color:var(--acc);background:var(--acc-l)}
+body.drop #map{outline:3px dashed var(--acc);outline-offset:-6px}
+.scroll{flex:1;overflow:auto;padding:0 14px 14px}
+section{margin-top:14px}
+.sec-h{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.sec-h .sp{flex:1}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+label.f{display:block;font-size:12px;color:#4b5068}
+label.f>span{display:block;margin-bottom:3px}
+input[type=text],select,textarea{font:inherit;font-size:13px;width:100%;border:1px solid var(--line);border-radius:6px;padding:5px 8px;background:#fff;color:var(--tx)}
+input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(57,73,171,.25);border-color:var(--acc)}
+.hint{font-size:11.5px;color:var(--mut);margin-top:4px}
+.hint code{background:var(--acc-l);color:var(--acc-h);padding:0 4px;border-radius:3px;font-size:11px}
+.chk{display:flex;align-items:flex-start;gap:7px;font-size:12.5px;color:#3f4460;margin-top:7px;cursor:pointer}
+.chk input{margin-top:2px;accent-color:var(--acc)}
+.note{background:var(--acc-l);border:1px solid #c5cae9;border-radius:8px;padding:9px 12px;font-size:12px;color:#283593;margin-top:12px}
+.note b{font-weight:600}
+/* Vrstvy */
+.lyr{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:8px;background:#fff;transition:border-color .15s,background .15s}
+.lyr.sel{border-color:var(--acc);box-shadow:0 0 0 2px rgba(57,73,171,.15)}
+.lyr.off{background:#f7f8fb}
+.lyr.off .body{opacity:.45}
+.lyr.dup{border-color:var(--err);background:#fff6f6}
+.lyr .top{display:flex;align-items:center;gap:8px;cursor:pointer}
+.lyr .top input[type=checkbox]{accent-color:var(--acc);width:15px;height:15px;flex:none}
+.sw{width:14px;height:14px;border-radius:50%;flex:none;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.2)}
+.lyr .nm{flex:1;min-width:0}
+.lyr .nm b{display:block;font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lyr .nm small{color:var(--mut);font-size:11.5px}
+.badge{font-size:10.5px;font-weight:600;padding:1px 7px;border-radius:10px;background:#fef3c7;color:var(--warn);white-space:nowrap}
+.badge.err{background:#fde8e8;color:var(--err)}
+.eye{border:none;background:none;padding:3px;color:var(--mut);border-radius:4px}
+.eye:hover{background:var(--acc-l);color:var(--acc)}
+.eye.hid{color:#c3c6d6}
+.lyr .body{margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:6px 8px}
+.lyr .body .full{grid-column:1/-1}
+.lyr .body label.f>span{font-size:11px;color:var(--mut)}
+.lyr .body input:disabled{background:#f3f4f8;color:var(--mut)}
+#tree{font:12px/1.5 Consolas,'Courier New',monospace;background:#f7f8fc;border:1px solid var(--line);border-radius:6px;padding:8px 10px;white-space:pre;overflow:auto;max-height:260px;color:#303552}
+#tree .d{color:var(--acc);font-weight:600}
+#tree .x{color:var(--mut)}
+details summary{cursor:pointer;font-size:12.5px;color:#3f4460;margin-bottom:6px}
+#status{flex:none;border-top:1px solid var(--line);padding:8px 14px;font-size:12px;color:var(--mut);min-height:34px}
+#status.err{color:var(--err)}#status.ok{color:var(--ok)}
+/* Popup s atributy */
+.attr{max-height:300px;overflow:auto;min-width:260px}
+.attr h3{font-size:13px;margin-bottom:2px}
+.attr .o{font-size:11px;color:var(--mut);margin-bottom:6px}
+.attr table{border-collapse:collapse;font-size:12px;width:100%}
+.attr td{padding:3px 6px;border-bottom:1px solid #eef0f6;vertical-align:top}
+.attr td:first-child{color:var(--mut);white-space:nowrap;padding-left:0}
+.attr td:last-child{word-break:break-word}
+.attr .empty td:last-child{color:#c3c6d6}
+.attr tr.excl td{text-decoration:line-through;opacity:.45}
+/* Výběr atributů */
+details.attrs{border-top:1px dashed var(--line);padding-top:6px;margin-top:2px}
+details.attrs summary{font-size:12px;color:#4b5068;margin:0;user-select:none}
+details.attrs summary b{font-weight:600;color:var(--acc)}
+details.attrs summary b.part{color:var(--warn)}
+details.attrs summary b.zero{color:var(--err)}
+.attr-tools{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 4px}
+.attr-list{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;max-height:240px;overflow:auto;padding-right:4px}
+.attr-list .chk{margin-top:3px;font-size:12px;min-width:0}
+.attr-list .chk span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.attr-list .chk small{color:var(--mut);font-size:10.5px}
+.attr h3{display:flex;align-items:center;gap:7px;padding-right:22px}
+.attr h3 .sw{width:11px;height:11px;border-width:1.5px}
+
+/* ==========================================================================
+   Leaflet – ovládací prvky ve stylu nástroje (místo výchozího vzhledu)
+   ========================================================================== */
+.leaflet-container{font-family:'Segoe UI',system-ui,sans-serif;background:#e8eaf0}
+.leaflet-container .leaflet-control-container .leaflet-bar,
+.leaflet-container .leaflet-control-container .leaflet-control-layers{
+  border:1px solid var(--line);border-radius:8px;background:var(--card);
+  box-shadow:0 2px 10px rgba(31,35,51,.14);overflow:hidden;background-clip:padding-box}
+.leaflet-top.leaflet-left .leaflet-control,.leaflet-top.leaflet-right .leaflet-control{margin-top:12px}
+.leaflet-left .leaflet-control{margin-left:12px}.leaflet-right .leaflet-control{margin-right:12px}
+.leaflet-bar a,.leaflet-touch .leaflet-bar a{
+  width:34px;height:34px;line-height:34px;display:flex;align-items:center;justify-content:center;
+  color:#3f4460;background:var(--card);border-bottom:1px solid var(--line);border-radius:0;
+  font:400 20px/1 'Segoe UI',system-ui,sans-serif;transition:background .15s,color .15s}
+.leaflet-bar a:last-child{border-bottom:none}
+.leaflet-bar a:hover,.leaflet-bar a:focus-visible{background:var(--acc-l);color:var(--acc)}
+.leaflet-bar a.leaflet-disabled,.leaflet-bar a.leaflet-disabled:hover{background:var(--card);color:#c6c9d8}
+.leaflet-bar a svg{width:17px;height:17px}
+/* Přepínač podkladu */
+.leaflet-control-layers-toggle,.leaflet-touch .leaflet-control-layers-toggle{
+  width:34px;height:34px;background-size:18px 18px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233f4460' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolygon points='12 2 2 7 12 12 22 7 12 2'/%3E%3Cpolyline points='2 17 12 22 22 17'/%3E%3Cpolyline points='2 12 12 17 22 12'/%3E%3C/svg%3E")}
+.leaflet-control-layers-toggle:hover{background-color:var(--acc-l)}
+.leaflet-control-layers-expanded{padding:8px;color:var(--tx);font-size:12.5px;min-width:170px}
+.leaflet-control-layers-expanded::before{content:'Podkladová mapa';display:block;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);padding:2px 6px 6px}
+.leaflet-control-layers-base label{margin:0}
+.leaflet-control-layers-base label>span{display:flex;align-items:center;gap:7px;padding:5px 8px;border-radius:6px;cursor:pointer}
+.leaflet-control-layers-base label:hover>span{background:var(--acc-l)}
+.leaflet-control-layers-selector{margin:0;top:0;accent-color:var(--acc)}
+.leaflet-control-layers-base input:checked+span{color:var(--acc);font-weight:600}
+.leaflet-control-layers-separator{display:none}
+/* Měřítko a atribuce */
+.leaflet-control-scale{margin-left:12px!important;margin-bottom:12px!important}
+.leaflet-control-scale-line{border:1.5px solid #7a7f99;border-top:none;background:rgba(255,255,255,.88);color:#3f4460;font-size:11px;font-weight:600;padding:1px 6px;border-radius:0 0 4px 4px}
+.leaflet-container .leaflet-control-attribution{background:rgba(255,255,255,.85);color:var(--mut);font-size:10.5px;padding:2px 8px;border-radius:6px 0 0 0}
+.leaflet-control-attribution a{color:var(--acc);text-decoration:none}
+.leaflet-control-attribution a:hover{text-decoration:underline}
+/* Popup */
+.leaflet-popup-content-wrapper{border-radius:10px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(20,24,45,.22);padding:0}
+.leaflet-popup-content{margin:12px 14px;font-size:12.5px;line-height:1.4}
+.leaflet-popup-tip{box-shadow:none;border:1px solid var(--line)}
+.leaflet-container a.leaflet-popup-close-button{top:8px;right:8px;width:24px;height:24px;border-radius:6px;font:400 18px/22px 'Segoe UI',system-ui,sans-serif;color:var(--mut);text-align:center}
+.leaflet-container a.leaflet-popup-close-button:hover{background:var(--acc-l);color:var(--acc)}
+.attr::-webkit-scrollbar{width:8px}.attr::-webkit-scrollbar-thumb{background:#d4d7e8;border-radius:4px}
+/* Modál předvoleb */
+.modal{position:fixed;inset:0;background:rgba(20,24,45,.45);display:none;align-items:center;justify-content:center;z-index:2000;padding:20px}
+.modal.open{display:flex}
+.modal>div{background:#fff;border-radius:12px;width:min(560px,100%);max-height:calc(100vh - 40px);display:flex;flex-direction:column;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.modal header{border-radius:12px 12px 0 0}
+.modal textarea{flex:1;min-height:340px;font:12.5px/1.5 Consolas,'Courier New',monospace;resize:vertical}
+.modal .mb{padding:14px 16px;display:flex;flex-direction:column;gap:8px;min-height:0;overflow:auto}
+.modal .mf{padding:10px 16px;border-top:1px solid var(--line);display:flex;gap:8px}
+.x-btn{border:none;background:none;font-size:20px;line-height:1;color:var(--mut);padding:4px 8px}
+@media (max-width:860px){
+  body{overflow:auto;height:auto;min-height:100vh}
+  main{flex-direction:column}
+  aside{width:100%;border-right:none;border-bottom:1px solid var(--line);max-height:none}
+  .scroll{overflow:visible}
+  #map{height:60vh;flex:none}
+  #empty{left:0;top:auto;height:60vh;bottom:0}
+  header .lbl{display:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M7.5 12.5h6"/><path d="M7.5 16h4"/><path d="M15 14.5l2.5 2.5L20 14.5"/></svg>
+    Export vrstev <span>SHP</span>
+  </h1>
+  <div class="sp"></div>
+  <button type="button" id="btnOpen" title="Načíst ZIP z GISAdminu (nebo jednotlivé soubory SHP)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+    <span class="lbl">Načíst ZIP</span>
+  </button>
+  <button type="button" id="btnPresets" title="Upravit seznam předvolených názvů">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>
+    <span class="lbl">Předvolby</span>
+  </button>
+  <button type="button" class="pri" id="btnExport" disabled title="Stáhnout ZIP s přejmenovanými vrstvami">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+    Stáhnout ZIP
+  </button>
+  <input type="file" id="fileInput" accept=".zip,.shp,.shx,.dbf,.prj,.cpg,.csv" multiple hidden>
+</header>
+
+<main>
+  <aside>
+    <div class="scroll">
+      <section>
+        <div class="sec-h">Nastavení exportu</div>
+        <div class="grid2">
+          <label class="f"><span>Obec – <code>{obec}</code></span>
+            <input type="text" id="obec" placeholder="např. Sedlec" autocomplete="off"></label>
+          <label class="f"><span>Výstupní složka (a název ZIPu)</span>
+            <input type="text" id="root" value="{obec}" autocomplete="off"></label>
+        </div>
+        <div class="hint">V názvech lze použít <code>{obec}</code>, <code>{kod}</code> (kód obce) a <code>{datum}</code> (RRRRMMDD z názvu ZIPu). Prázdná výstupní složka = soubory rovnou v kořeni ZIPu.</div>
+        <label class="chk"><input type="checkbox" id="optFolders" checked> <span>Rozdělit do složek (podle kategorie předvolby, lze upravit u každé vrstvy)</span></label>
+        <label class="chk"><input type="checkbox" id="optAscii" checked> <span>Názvy souborů a složek bez diakritiky a mezer</span></label>
+        <label class="chk"><input type="checkbox" id="optPrj" checked> <span>Nahradit <b>.prj</b> definicí EPSG:5514 (S-JTSK / Krovak East North) – QGIS pak souřadnicový systém pozná sám</span></label>
+        <label class="chk"><input type="checkbox" id="optCpg" checked> <span>Zapsat <b>.cpg</b> s kódováním UTF-8 (diakritika v atributech)</span></label>
+        <label class="chk"><input type="checkbox" id="optCsv"> <span>Přiložit <b>atributy.csv</b> (převodník zkrácených názvů polí)</span></label>
+        <div class="note"><b>QGIS:</b> pokud by se vrstva přesto posunula nebo měla rozsypané znaky, ve vlastnostech vrstvy nastav <b>Zdroj → SRS: EPSG:5514</b> a <b>Kódování: UTF-8</b>.</div>
+      </section>
+
+      <section>
+        <div class="sec-h">Vrstvy <span id="lyrCount"></span><span class="sp"></span>
+          <button type="button" class="sm" id="btnAll" disabled>Vše</button>
+          <button type="button" class="sm" id="btnNone" disabled>Nic</button>
+          <button type="button" class="sm" id="btnFit" disabled title="Přiblížit na všechny vrstvy">Celý rozsah</button>
+        </div>
+        <div id="layers"><div class="hint">Zatím nejsou načtené žádné vrstvy.</div></div>
+      </section>
+
+      <section>
+        <details id="treeBox" open>
+          <summary>Náhled struktury výstupního ZIPu</summary>
+          <div id="tree"><span class="x">–</span></div>
+        </details>
+      </section>
+    </div>
+    <div id="status">Načti ZIP exportovaný z GISAdminu.</div>
+  </aside>
+  <div id="map"></div>
+  <div id="empty"><div id="dropBox"><b>Přetáhni sem ZIP z GISAdminu</b>nebo klikni a vyber soubor.<br>Načtou se všechny vrstvy SHP (včetně <i>atributy.csv</i> pro plné názvy polí).</div></div>
+</main>
+
+<div class="modal" id="presetModal" role="dialog" aria-modal="true" aria-labelledby="presetTitle">
+  <div>
+    <header><h1 id="presetTitle">Předvolené <span>názvy</span></h1><div class="sp"></div><button type="button" class="x-btn" data-close aria-label="Zavřít">×</button></header>
+    <div class="mb">
+      <div class="hint">Formát: řádek s kategorií zakončený dvojtečkou (= název složky), za pomlčkou volitelně hlavní barva skupiny (<code>- odstín modrý</code> nebo <code>- #1e63c8</code>), pod ním názvy vrstev s pomlčkou. Vrstvy ve skupině dostanou odstíny této barvy. Uloží se v tomto prohlížeči.</div>
+      <textarea id="presetText" spellcheck="false"></textarea>
+    </div>
+    <div class="mf">
+      <button type="button" id="presetReset">Obnovit výchozí</button>
+      <div class="sp"></div>
+      <button type="button" data-close>Zrušit</button>
+      <button type="button" class="pri" id="presetSave">Uložit</button>
+    </div>
+  </div>
+</div>
+
+<script>
+'use strict';
+
+/* ==========================================================================
+   Konstanty
+   ========================================================================== */
+const DEFAULT_PRESETS = `KOMUNIKACE - odstín oranžový:
+- KOM-osy_{obec}
+- KOM-plochy_{obec}
+- KOM-mosty_{obec}
+DOPRAVNÍ ZNAČENÍ - odstín červený:
+- DZ-svisle_{obec}
+- DZ-vodorovne-linie_{obec}
+- DZ-vodorovne-plochy_{obec}
+- DZ-navrh_{obec}
+ROZHLAS - odstín růžový:
+- OR-zarizeni_{obec}
+- OR-kabely_{obec}
+KANALIZACE - odstín hnědý:
+- KAN-objekty_{obec}
+- KAN-stoky_{obec}
+VODOVOD - odstín modrý:
+- VOD-objekty_{obec}
+- VOD-rady_{obec}
+HŘBITOV - odstín černý:
+- HRB-hroby_{obec}
+- HRB-mobiliar_{obec}
+- HRB-plocha_{obec}
+- HRB-budovy_{obec}
+VEŘEJNÉ OSVĚTLENÍ - odstín žlutý:
+- VO-RVO_{obec}
+- VO-kabely_{obec}
+- VO-SB_{obec}
+ZELEŇ - odstín zelený:
+- ZEL-body_{obec}
+- ZEL-linie_{obec}
+- ZEL-plochy_{obec}
+- ZEL-Z-plochy_{obec}
+CHRÁNIČKY - odstín šedý:
+- CHRAN-linie_{obec}
+OPTIKA - odstín fialový:
+- OPT-body_{obec}
+- OPT-linie_{obec}`;
+
+/* Hlavní barva kategorie podle slova „odstín …“ (lze zadat i #hex) */
+const HUES = [
+  [/oranz/, '#ef6c00'], [/cerven/, '#d32f2f'], [/ruzov/, '#d81b60'], [/hned/, '#6d4c41'],
+  [/modr/, '#1e63c8'], [/cern/, '#262626'], [/zlut/, '#f2b705'], [/zelen/, '#2e7d32'],
+  [/sed/, '#78808a'], [/fial/, '#7b1fa2'], [/tyrkys|azur/, '#00838f'], [/bil/, '#cfd8dc']
+];
+/* Vrstvy bez předvolby – barvy, které kategorie nepoužívají */
+const FREE_COLORS = ['#00acc1', '#26a69a', '#5c6bc0', '#9ccc65', '#4dd0e1', '#7986cb'];
+/* Posun světlosti pro jednotlivé vrstvy ve skupině (odstíny jedné barvy) */
+const SHADE_STEPS = [0, 14, -12, 26, -22, 36];
+
+const LS_PRESETS = 'shp-export-presets';
+const LS_LEARNED = 'shp-export-learned';
+const LS_OPTS = 'shp-export-opts';
+
+/* Známé názvy vrstev z GISAdminu → začátek předvolby (před „_{obec}“) */
+const KNOWN = {
+  linecommunication: 'KOM-osy', areacommunication: 'KOM-plochy', bridge: 'KOM-mosty',
+  verticaltrafficsign: 'DZ-svisle', trafficsign: 'DZ-svisle', verticalsign: 'DZ-svisle',
+  radiodevice: 'OR-zarizeni', radiocable: 'OR-kabely', radioline: 'OR-kabely',
+  seweragepoints: 'KAN-objekty', seweragepoint: 'KAN-objekty', seweragepipe: 'KAN-stoky',
+  waterpoints: 'VOD-objekty', waterpoint: 'VOD-objekty', waterpipe: 'VOD-rady',
+  grave: 'HRB-hroby', graveyard: 'HRB-plocha', graveyardbuilding: 'HRB-budovy',
+  graveyardfurniture: 'HRB-mobiliar', graveyardequipment: 'HRB-mobiliar',
+  lightpoint: 'VO-SB', lightingpoint: 'VO-SB', streetlight: 'VO-SB', lamp: 'VO-SB',
+  lightingcable: 'VO-kabely', lightcable: 'VO-kabely', switchboard: 'VO-RVO', lightingswitchboard: 'VO-RVO'
+};
+/* Záložní odhad: klíčové slovo v názvu → zkratka kategorie, pak výběr podle geometrie */
+const KEYWORDS = [
+  [/sewer|kanal/, 'KAN'], [/water|vodov/, 'VOD'], [/grave|cemet|hrbit/, 'HRB'],
+  [/radio|rozhlas/, 'OR'], [/light|lamp|osvetl/, 'VO'], [/green|tree|veget|zelen/, 'ZEL'],
+  [/sign|marking|znac/, 'DZ'], [/optic|fib(er|re)/, 'OPT'], [/duct|protect|chran/, 'CHRAN'],
+  [/communication|road|komunik|bridge/, 'KOM']
+];
+const GEOM_HINT = {
+  point: /body|objekty|zarizeni|svisle|hroby|-sb|mosty|rvo|mobiliar/i,
+  line: /linie|stoky|rady|kabely|osy/i,
+  polygon: /plochy|plocha|budovy/i
+};
+
+const PRJ_5514 = 'PROJCS["S-JTSK / Krovak East North",GEOGCS["S-JTSK",DATUM["System_of_the_Unified_Trigonometrical_Cadastral_Network",SPHEROID["Bessel 1841",6377397.155,299.1528128,AUTHORITY["EPSG","7004"]],TOWGS84[589,76,480,0,0,0,0],AUTHORITY["EPSG","6156"]],PRIMEM["Greenwich",0,AUTHORITY["EPSG","8901"]],UNIT["degree",0.0174532925199433,AUTHORITY["EPSG","9122"]],AUTHORITY["EPSG","4156"]],PROJECTION["Krovak"],PARAMETER["latitude_of_center",49.5],PARAMETER["longitude_of_center",24.83333333333333],PARAMETER["azimuth",30.28813972222222],PARAMETER["pseudo_standard_parallel_1",78.5],PARAMETER["scale_factor",0.9999],PARAMETER["false_easting",0],PARAMETER["false_northing",0],UNIT["metre",1,AUTHORITY["EPSG","9001"]],AXIS["X",EAST],AXIS["Y",NORTH],AUTHORITY["EPSG","5514"]]';
+
+
+const SIDE_EXTS = ['shp', 'shx', 'dbf', 'prj', 'cpg', 'qpj', 'qmd', 'sbn', 'sbx', 'fix', 'shp.xml'];
+
+proj4.defs('EPSG:5514', '+proj=krovak +lat_0=49.5 +lon_0=24.83333333333333 +alpha=30.28813972222222 +k=0.9999 +x_0=0 +y_0=0 +ellps=bessel +towgs84=570.8,85.7,462.8,4.998,1.587,5.261,3.56 +units=m +no_defs');
+const toWgs = proj4('EPSG:5514', 'EPSG:4326');
+
+/* ==========================================================================
+   Pomocné funkce
+   ========================================================================== */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const stripDia = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '');
+const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* plné úložiště */ } };
+
+function status(msg, cls) { const el = $('#status'); el.textContent = msg; el.className = cls || ''; }
+
+/** Vyčistí jeden segment názvu souboru / složky. */
+function cleanSeg(s) {
+  s = String(s || '').replace(/[\\/:*?"<>|\u0000-\u001f]/g, '').trim();
+  if ($('#optAscii').checked) s = stripDia(s).replace(/\s+/g, '_');
+  return s.replace(/^\.+/, '').replace(/[. ]+$/, '');
+}
+/** Vyčistí cestu se složkami („A/B“). */
+function cleanPath(s) { return String(s || '').split(/[\\/]+/).map(cleanSeg).filter(Boolean).join('/'); }
+
+function fill(tpl) {
+  return String(tpl || '')
+    .replace(/\{obec\}/gi, $('#obec').value.trim() || 'obec')
+    .replace(/\{kod\}/gi, ctx.kod || '')
+    .replace(/\{datum\}/gi, ctx.datum || todayStr());
+}
+function todayStr() { const d = new Date(); return d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0'); }
+
+/* ==========================================================================
+   Předvolby
+   ========================================================================== */
+let presets = [];          // [{name, color, items:[tpl]}]
+let tplCat = new Map();    // tpl → kategorie
+let tplColor = new Map();  // tpl → barva (odstín hlavní barvy kategorie)
+
+/** „KOMUNIKACE - odstín oranžový:“ → {name: 'KOMUNIKACE', color: '#ef6c00'} */
+function parseCatLine(l) {
+  const s = l.replace(/:\s*$/, '').trim();
+  const m = s.match(/^(.*?)\s+[-–—]\s+(.+)$/);
+  if (!m) return { name: s, color: null };
+  const spec = m[2].trim();
+  const hex = spec.match(/#[0-9a-f]{6}\b|#[0-9a-f]{3}\b/i);
+  if (hex) return { name: m[1].trim(), color: normHex(hex[0]) };
+  const plain = stripDia(spec.toLowerCase());
+  const hue = HUES.find(([re]) => re.test(plain.replace(/^odstin\s*/, '')));
+  return hue ? { name: m[1].trim(), color: hue[1] } : { name: s, color: null };
+}
+
+function parsePresets(txt) {
+  const cats = []; let cur = null;
+  String(txt).split(/\r?\n/).forEach(line => {
+    const l = line.trim(); if (!l) return;
+    const m = l.match(/^[-*•–]\s*(.+)$/);
+    if (m) {
+      if (!cur) { cur = { name: 'OSTATNÍ', color: null, items: [] }; cats.push(cur); }
+      cur.items.push(m[1].trim());
+    } else {
+      cur = { ...parseCatLine(l), items: [] }; cats.push(cur);
+    }
+  });
+  return cats.filter(c => c.items.length);
+}
+function loadPresets() {
+  presets = parsePresets(lsGet(LS_PRESETS, DEFAULT_PRESETS));
+  tplCat = new Map(); tplColor = new Map();
+  let free = 0;
+  presets.forEach(c => {
+    const baseCol = c.color || FREE_COLORS[free++ % FREE_COLORS.length];
+    c.items.forEach((t, i) => { tplCat.set(t, c.name); tplColor.set(t, shade(baseCol, SHADE_STEPS[i % SHADE_STEPS.length])); });
+  });
+}
+
+/* Barvy – převod HEX ↔ HSL a odvození odstínu */
+function normHex(h) { h = h.replace('#', ''); if (h.length === 3) h = h.split('').map(c => c + c).join(''); return '#' + h.toLowerCase(); }
+function hexToHsl(hex) {
+  const n = parseInt(normHex(hex).slice(1), 16);
+  const r = (n >> 16 & 255) / 255, g = (n >> 8 & 255) / 255, b = (n & 255) / 255;
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
+  let h = 0, s = 0; const l = (mx + mn) / 2;
+  if (d) {
+    s = d / (1 - Math.abs(2 * l - 1));
+    h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+    h *= 60; if (h < 0) h += 360;
+  }
+  return [h, s * 100, l * 100];
+}
+function hslToHex(h, s, l) {
+  s /= 100; l /= 100;
+  const k = n => (n + h / 30) % 12, a = s * Math.min(l, 1 - l);
+  const f = n => Math.round(255 * (l - a * Math.max(-1, Math.min(k(n) - 3, 9 - k(n), 1))));
+  return '#' + [f(0), f(8), f(4)].map(v => v.toString(16).padStart(2, '0')).join('');
+}
+/** Odstín: posun světlosti o „step“ procentních bodů, odraz od mezí, aby barvy zůstaly rozlišitelné. */
+function shade(hex, step) {
+  const [h, s, l] = hexToHsl(hex);
+  let nl = l + step;
+  if (nl > 82) nl = l - Math.abs(step);
+  if (nl < 10) nl = l + Math.abs(step);
+  return hslToHex(h, s, Math.max(8, Math.min(85, nl)));
+}
+let freeIdx = 0;
+function layerColor(l) {
+  const t = l.tpl || l.colorTpl;
+  if (t && tplColor.has(t)) return tplColor.get(t);
+  if (!l.freeColor) l.freeColor = FREE_COLORS[freeIdx++ % FREE_COLORS.length];
+  return l.freeColor;
+}
+/** Nastaví barvu a zvýraznění vrstvy v mapě i v seznamu. Body mají vždy bílé halo. */
+function styleLayer(l) {
+  if (l.tpl) l.colorTpl = l.tpl;
+  l.color = layerColor(l);
+  const on = l.id === selectedId;
+  if (l.group) l.group.eachLayer(m => {
+    if (l.geom === 'point') m.setStyle({ radius: on ? 7 : 5, color: '#fff', weight: on ? 2.5 : 1.5, fillColor: l.color, fillOpacity: 1 });
+    else m.setStyle({ color: l.color, fillColor: l.color, weight: on ? 4.5 : 2.5 });
+  });
+  const sw = document.querySelector(`.lyr[data-id="${l.id}"] .sw`);
+  if (sw) sw.style.background = l.color;
+}
+const tplKey = t => t.replace(/_?\{obec\}.*$/i, '').toLowerCase();
+
+function findTplByKey(key) {
+  key = String(key).toLowerCase();
+  for (const [t] of tplCat) if (tplKey(t) === key) return t;
+  return null;
+}
+
+/** Odhad předvolby pro vrstvu z GISAdminu. */
+function guessTpl(layer) {
+  const g = layer.gisName.toLowerCase();
+  if (KNOWN[g]) { const t = findTplByKey(KNOWN[g]); if (t) return t; }
+  for (const [re, code] of KEYWORDS) {
+    if (!re.test(g)) continue;
+    const cands = [...tplCat.keys()].filter(t => tplKey(t).startsWith(code.toLowerCase() + '-'));
+    const byGeom = cands.find(t => GEOM_HINT[layer.geom] && GEOM_HINT[layer.geom].test(tplKey(t)));
+    return byGeom || null;
+  }
+  return null;
+}
+
+/* ==========================================================================
+   Čtení SHP + DBF
+   ========================================================================== */
+function geomKind(t) {
+  if ([1, 11, 21, 8, 18, 28].includes(t)) return 'point';
+  if ([3, 13, 23].includes(t)) return 'line';
+  if ([5, 15, 25].includes(t)) return 'polygon';
+  return 'null';
+}
+const GEOM_LABEL = { point: 'body', line: 'linie', polygon: 'plochy', null: 'bez geometrie' };
+
+/** Vrátí {type, shapes:[ [ [x,y]... ]... ] | null } – pro bod jedna část s jedním bodem. */
+function parseShp(buf) {
+  const dv = new DataView(buf);
+  const type = dv.getInt32(32, true);
+  const bbox = [dv.getFloat64(36, true), dv.getFloat64(44, true), dv.getFloat64(52, true), dv.getFloat64(60, true)];
+  const shapes = [];
+  let off = 100;
+  while (off + 8 <= buf.byteLength) {
+    const len = dv.getInt32(off + 4, false) * 2;
+    const p = off + 8;
+    off = p + len;
+    if (p + 4 > buf.byteLength) break;
+    const st = dv.getInt32(p, true);
+    if (st === 0) { shapes.push(null); continue; }
+    if (st === 1 || st === 11 || st === 21) {
+      shapes.push([[[dv.getFloat64(p + 4, true), dv.getFloat64(p + 12, true)]]]);
+    } else if (st === 8 || st === 18 || st === 28) {
+      const n = dv.getInt32(p + 36, true), parts = [];
+      for (let i = 0; i < n; i++) parts.push([[dv.getFloat64(p + 40 + i * 16, true), dv.getFloat64(p + 48 + i * 16, true)]]);
+      shapes.push(parts);
+    } else if ([3, 5, 13, 15, 23, 25].includes(st)) {
+      const np = dv.getInt32(p + 36, true), n = dv.getInt32(p + 40, true);
+      const idx = []; for (let i = 0; i < np; i++) idx.push(dv.getInt32(p + 44 + i * 4, true));
+      const ptsOff = p + 44 + np * 4, parts = [];
+      for (let k = 0; k < np; k++) {
+        const a = idx[k], b = k + 1 < np ? idx[k + 1] : n, ring = [];
+        for (let i = a; i < b; i++) ring.push([dv.getFloat64(ptsOff + i * 16, true), dv.getFloat64(ptsOff + i * 16 + 8, true)]);
+        parts.push(ring);
+      }
+      shapes.push(parts);
+    } else {
+      shapes.push(null);
+    }
+  }
+  return { type, bbox, shapes };
+}
+
+function cpgToEncoding(txt) {
+  if (!txt) return 'utf-8';
+  const t = txt.trim().toLowerCase().replace(/[^a-z0-9-]/g, '');
+  if (/utf-?8|65001/.test(t)) return 'utf-8';
+  if (/1250/.test(t)) return 'windows-1250';
+  if (/1252/.test(t)) return 'windows-1252';
+  if (/8859-?2|latin2/.test(t)) return 'iso-8859-2';
+  if (/852/.test(t)) return 'ibm852';
+  return 'utf-8';
+}
+
+function parseDbf(buf, encoding) {
+  const dv = new DataView(buf), u8 = new Uint8Array(buf);
+  const n = dv.getUint32(4, true), hl = dv.getUint16(8, true), rl = dv.getUint16(10, true);
+  let dec; try { dec = new TextDecoder(encoding); } catch (e) { dec = new TextDecoder('utf-8'); }
+  const ascii = new TextDecoder('latin1');
+  const fields = [];
+  for (let o = 32; o + 32 <= hl && u8[o] !== 0x0d; o += 32) {
+    let e = o; while (e < o + 11 && u8[e] !== 0) e++;
+    fields.push({ name: dec.decode(u8.subarray(o, e)).trim(), type: String.fromCharCode(u8[o + 11]), len: u8[o + 16] });
+  }
+  const records = [];
+  for (let r = 0; r < n; r++) {
+    let o = hl + r * rl;
+    if (o + rl > buf.byteLength) break;
+    const rec = {}; o++;
+    for (const f of fields) {
+      const raw = u8.subarray(o, o + f.len); o += f.len;
+      let v;
+      if (f.type === 'N' || f.type === 'F') {
+        const s = ascii.decode(raw).trim();
+        v = s === '' || /^\*+$/.test(s) ? null : Number(s);
+      } else if (f.type === 'L') {
+        const c = String.fromCharCode(raw[0]); v = /[YyTt]/.test(c) ? true : /[NnFf]/.test(c) ? false : null;
+      } else if (f.type === 'D') {
+        const s = ascii.decode(raw).trim(); v = s.length === 8 ? `${s.slice(6, 8)}.${s.slice(4, 6)}.${s.slice(0, 4)}` : (s || null);
+      } else {
+        v = dec.decode(raw).replace(/\u0000/g, '').trim(); if (v === '') v = null;
+      }
+      rec[f.name] = v;
+    }
+    records.push(rec);
+  }
+  return { fields, records };
+}
+
+/** Převod souřadnic do WGS84 [lat, lng] podle rozsahu dat. */
+function makeTransform(bbox) {
+  const [x0, y0, x1, y1] = bbox;
+  if (Math.abs(x0) <= 180 && Math.abs(x1) <= 180 && Math.abs(y0) <= 90 && Math.abs(y1) <= 90) return ([x, y]) => [y, x];
+  // S-JTSK – v souboru může být kladná varianta (Y, X) nebo záporná East-North
+  const positive = x0 > 0 && y0 > 0;
+  return ([x, y]) => {
+    const p = positive ? toWgs.forward([-x, -y]) : toWgs.forward([x, y]);
+    return [p[1], p[0]];
+  };
+}
+
+function parseCsvLine(line) {
+  const out = []; let cur = '', q = false;
+  for (let i = 0; i < line.length; i++) {
+    const c = line[i];
+    if (q) { if (c === '"') { if (line[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += c; }
+    else if (c === '"') q = true;
+    else if (c === ';' || c === ',') { out.push(cur); cur = ''; }
+    else cur += c;
+  }
+  out.push(cur); return out;
+}
+/** atributy.csv: vrstva;pole_shp;nazev → {vrstva: {pole: název}} */
+function parseAttrCsv(txt) {
+  const map = {};
+  txt.replace(/^﻿/, '').split(/\r?\n/).slice(1).forEach(l => {
+    if (!l.trim()) return;
+    const [v, f, n] = parseCsvLine(l);
+    if (!v || !f) return;
+    (map[v.toLowerCase()] = map[v.toLowerCase()] || {})[f] = n || f;
+  });
+  return map;
+}
+
+/* ==========================================================================
+   Stav aplikace
+   ========================================================================== */
+let layers = [];
+let attrMap = {};
+let attrCsvText = null;
+let ctx = { kod: '', datum: '', zipName: '' };
+let selectedId = null;
+
+/* Mapa */
+const map = L.map('map', { preferCanvas: true, zoomControl: false }).setView([49.8, 15.5], 7);
+map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
+L.control.zoom({ zoomInTitle: 'Přiblížit', zoomOutTitle: 'Oddálit' }).addTo(map);
+/* Tlačítko „Celý rozsah“ ve stejném bloku stylu jako zoom */
+L.Control.FitAll = L.Control.extend({
+  options: { position: 'topleft' },
+  onAdd() {
+    const box = L.DomUtil.create('div', 'leaflet-bar leaflet-control');
+    const a = L.DomUtil.create('a', '', box);
+    a.href = '#'; a.title = 'Přiblížit na všechny vrstvy'; a.setAttribute('role', 'button');
+    a.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/><circle cx="12" cy="12" r="2.5"/></svg>';
+    L.DomEvent.disableClickPropagation(box);
+    L.DomEvent.on(a, 'click', e => { L.DomEvent.preventDefault(e); fitAll(); });
+    return box;
+  }
+});
+new L.Control.FitAll().addTo(map);
+const renderer = L.canvas({ tolerance: 6 });
+const base = {
+  'OpenStreetMap': L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 22, maxNativeZoom: 19, attribution: '© OpenStreetMap' }),
+  'ZTM ČÚZK': L.tileLayer('https://ags.cuzk.cz/arcgis1/rest/services/ZTM_WM/MapServer/tile/{z}/{y}/{x}', { maxZoom: 22, maxNativeZoom: 18, attribution: '© ČÚZK' }),
+  'Ortofoto ČÚZK': L.tileLayer('https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO_WM/MapServer/tile/{z}/{y}/{x}', { maxZoom: 22, maxNativeZoom: 20, attribution: '© ČÚZK' })
+};
+base['OpenStreetMap'].addTo(map);
+L.control.layers(base, null, { position: 'topright' }).addTo(map);
+L.control.scale({ imperial: false }).addTo(map);
+
+/* ==========================================================================
+   Načtení souborů
+   ========================================================================== */
+function extOf(path) {
+  const l = path.toLowerCase();
+  if (l.endsWith('.shp.xml')) return 'shp.xml';
+  const i = l.lastIndexOf('.'); return i < 0 ? '' : l.slice(i + 1);
+}
+const baseName = p => p.split('/').pop();
+
+async function loadFiles(fileList) {
+  const files = [...fileList];
+  if (!files.length) return;
+  status('Načítám…');
+  try {
+    const entries = [];
+    for (const f of files) {
+      if (/\.zip$/i.test(f.name)) {
+        const zip = await JSZip.loadAsync(f);
+        zip.forEach((path, zf) => { if (!zf.dir) entries.push({ path, get: () => zf.async('arraybuffer') }); });
+        readZipContext(f.name);
+      } else {
+        entries.push({ path: f.name, get: () => f.arrayBuffer() });
+      }
+    }
+
+    // atributy.csv – plné názvy polí
+    const csv = entries.find(e => /(^|\/)atributy\.csv$/i.test(e.path));
+    if (csv) { attrCsvText = new TextDecoder('utf-8').decode(await csv.get()); attrMap = parseAttrCsv(attrCsvText); }
+
+    // Seskupení souborů jedné vrstvy (stejná cesta bez přípony)
+    const groups = new Map();
+    for (const e of entries) {
+      const ext = extOf(e.path);
+      if (!SIDE_EXTS.includes(ext)) continue;
+      const key = e.path.slice(0, e.path.length - ext.length - 1).toLowerCase();
+      if (!groups.has(key)) groups.set(key, { files: {}, path: e.path.slice(0, e.path.length - ext.length - 1) });
+      groups.get(key).files[ext] = e;
+    }
+
+    let added = 0;
+    const learned = lsGet(LS_LEARNED, {});
+    for (const g of groups.values()) {
+      if (!g.files.shp) continue;
+      if (layers.some(l => l.origPath.toLowerCase() === g.path.toLowerCase())) continue;
+      const layer = await buildLayer(g);
+      // Předvolba: dříve použitá → známá z GISAdminu → odhad
+      const prev = learned[layer.base.toLowerCase()];
+      if (prev && prev.tpl && tplCat.has(prev.tpl)) { layer.tpl = prev.tpl; layer.folder = prev.folder ?? tplCat.get(prev.tpl); }
+      else if (prev && prev.name) { layer.tpl = null; layer.customName = prev.name; layer.folder = prev.folder || ''; layer.colorTpl = prev.colorTpl || null; }
+      else {
+        layer.tpl = guessTpl(layer);
+        layer.folder = layer.tpl ? tplCat.get(layer.tpl) : 'OSTATNI';
+        layer.customName = layer.base;
+      }
+      if (prev && Array.isArray(prev.excl)) layer.keep = layer.fields.map(f => !prev.excl.includes(f.name));
+      styleLayer(layer);
+      layers.push(layer); added++;
+    }
+
+    if (!added) { status('V načtených souborech nebyla nalezena žádná nová vrstva SHP.', 'err'); return; }
+
+    // Obec z atributu „Obec“ (např. „Sedlec (584878)“)
+    if (!$('#obec').value.trim()) {
+      const cnt = {};
+      layers.forEach(l => l.records.forEach(r => { const v = r.Obec || r.OBEC || r.obec; if (v) cnt[v] = (cnt[v] || 0) + 1; }));
+      const top = Object.entries(cnt).sort((a, b) => b[1] - a[1])[0];
+      if (top) {
+        const m = String(top[0]).match(/^(.*?)\s*\((\d{5,6})\)\s*$/);
+        $('#obec').value = m ? m[1] : top[0];
+        if (m && !ctx.kod) ctx.kod = m[2];
+      }
+    }
+
+    $('#empty').style.display = 'none';
+    renderLayers();
+    fitAll();
+    status(`Načteno ${added} ${plural(added, 'vrstva', 'vrstvy', 'vrstev')}` + (csv ? ' (s plnými názvy atributů z atributy.csv).' : '.'), 'ok');
+  } catch (err) {
+    console.error(err);
+    status('Chyba při načítání: ' + err.message, 'err');
+  }
+}
+
+function readZipContext(name) {
+  ctx.zipName = name;
+  const m = name.match(/^(\d{5,6})[-_ ]/); if (m) ctx.kod = m[1];
+  const d = name.match(/(20\d{6})/); if (d) ctx.datum = d[1];
+}
+
+function plural(n, a, b, c) { return n === 1 ? a : (n >= 2 && n <= 4 ? b : c); }
+
+async function buildLayer(g) {
+  const shpBuf = await g.files.shp.get();
+  const shp = parseShp(shpBuf);
+  const cpgTxt = g.files.cpg ? new TextDecoder('latin1').decode(await g.files.cpg.get()) : '';
+  const prjTxt = g.files.prj ? new TextDecoder('latin1').decode(await g.files.prj.get()) : '';
+  const encoding = cpgToEncoding(cpgTxt);
+  const dbf = g.files.dbf ? parseDbf(await g.files.dbf.get(), encoding) : { fields: [], records: [] };
+  const base = baseName(g.path);
+  const geom = geomKind(shp.type);
+  const gisName = base.replace(/_(body|linie|plochy|points?|lines?|polygons?)$/i, '');
+  const isJtsk = /krovak|jtsk|5514|102067/i.test(prjTxt) || (!prjTxt && Math.abs(shp.bbox[0]) > 180);
+
+  const layer = {
+    id: 'l' + Math.random().toString(36).slice(2, 9),
+    origPath: g.path, base, gisName, files: g.files, geom, shpType: shp.type,
+    count: shp.shapes.length, fields: dbf.fields, records: dbf.records, encoding, isJtsk,
+    color: '#888', include: true, visible: true,
+    tpl: null, customName: base, folder: '', group: null, bounds: null
+  };
+  layer.keep = layer.fields.map(() => true);
+  buildMapLayer(layer, shp);
+  return layer;
+}
+
+function buildMapLayer(layer, shp) {
+  const tr = makeTransform(shp.bbox);
+  const grp = L.featureGroup();
+  const st = { color: layer.color, weight: 2.5, opacity: .95, fillColor: layer.color, fillOpacity: .25, renderer };
+  shp.shapes.forEach((parts, i) => {
+    if (!parts) return;
+    let m;
+    try {
+      if (layer.geom === 'point') {
+        parts.forEach(pt => {
+          const c = L.circleMarker(tr(pt[0]), { ...st, radius: 5, weight: 1.5, color: '#fff', fillColor: layer.color, fillOpacity: 1 });
+          c.featIdx = i; grp.addLayer(c);
+        });
+        return;
+      }
+      const ll = parts.map(r => r.map(tr));
+      m = layer.geom === 'polygon' ? L.polygon(ll, st) : L.polyline(ll, st);
+    } catch (e) { return; }
+    m.featIdx = i; grp.addLayer(m);
+  });
+  grp.on('click', e => {
+    L.DomEvent.stopPropagation(e);
+    selectLayer(layer.id, false);
+    L.popup({ maxWidth: 420 }).setLatLng(e.latlng).setContent(popupHtml(layer, e.layer.featIdx)).openOn(map);
+  });
+  grp.addTo(map);
+  layer.group = grp;
+  try { const b = grp.getBounds(); if (b.isValid()) layer.bounds = b; } catch (e) { /* prázdná vrstva */ }
+}
+
+function popupHtml(layer, idx) {
+  const rec = layer.records[idx] || {};
+  const names = attrMap[layer.gisName.toLowerCase()] || {};
+  const rows = layer.fields.map((f, i) => {
+    const v = rec[f.name];
+    const empty = v == null || v === '';
+    const cls = (empty ? 'empty ' : '') + (layer.keep[i] ? '' : 'excl');
+    return `<tr class="${cls}"><td title="${esc(f.name)}${layer.keep[i] ? '' : ' – nebude v exportu'}">${esc(names[f.name] || f.name)}</td><td>${empty ? '–' : esc(v)}</td></tr>`;
+  }).join('');
+  return `<div class="attr"><h3><span class="sw" style="background:${layer.color}"></span>${esc(finalName(layer))}</h3><div class="o">${esc(layer.base)} · prvek ${idx + 1} / ${layer.count}</div><table>${rows || '<tr><td>Bez atributů</td></tr>'}</table></div>`;
+}
+
+/* ==========================================================================
+   Výpočet výstupních názvů
+   ========================================================================== */
+function finalName(l) { return cleanSeg(l.tpl ? fill(l.tpl) : fill(l.customName)) || cleanSeg(l.base); }
+function finalFolder(l) { return $('#optFolders').checked ? cleanPath(fill(l.folder)) : ''; }
+function rootFolder() { return cleanPath(fill($('#root').value)); }
+function finalDir(l) { return [rootFolder(), finalFolder(l)].filter(Boolean).join('/'); }
+function finalShpPath(l) { const d = finalDir(l); return (d ? d + '/' : '') + finalName(l); }
+
+/* ==========================================================================
+   Vykreslení seznamu vrstev
+   ========================================================================== */
+const EYE = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+const EYE_OFF = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+
+function presetOptions(sel) {
+  let h = `<option value="">— vlastní název —</option>`;
+  presets.forEach(c => {
+    h += `<optgroup label="${esc(c.name)}">` + c.items.map(t => `<option value="${esc(t)}"${t === sel ? ' selected' : ''}>${esc(t)}</option>`).join('') + '</optgroup>';
+  });
+  return h;
+}
+
+function renderLayers() {
+  const box = $('#layers');
+  if (!layers.length) { box.innerHTML = '<div class="hint">Zatím nejsou načtené žádné vrstvy.</div>'; updateAll(); return; }
+  box.innerHTML = layers.map(l => `
+    <div class="lyr" data-id="${l.id}">
+      <div class="top">
+        <input type="checkbox" data-act="include" ${l.include ? 'checked' : ''} title="Zahrnout do exportu">
+        <span class="sw" style="background:${l.color}"></span>
+        <div class="nm"><b title="${esc(l.origPath)}">${esc(l.base)}</b>
+          <small>${GEOM_LABEL[l.geom]} · ${l.count} ${plural(l.count, 'prvek', 'prvky', 'prvků')} · ${l.fields.length} atributů${l.isJtsk ? '' : ' · <b style="color:var(--warn)">není S-JTSK</b>'}</small></div>
+        <span class="badge" data-badge hidden></span>
+        <button type="button" class="eye${l.visible ? '' : ' hid'}" data-act="eye" title="Zobrazit / skrýt v mapě">${l.visible ? EYE : EYE_OFF}</button>
+      </div>
+      <div class="body">
+        <label class="f full"><span>Předvolba</span><select data-act="tpl">${presetOptions(l.tpl)}</select></label>
+        <label class="f"><span>Název souboru</span><input type="text" data-act="name" value="${esc(l.tpl ? fill(l.tpl) : l.customName)}"></label>
+        <label class="f"><span>Složka</span><input type="text" data-act="folder" value="${esc(l.folder)}" ${$('#optFolders').checked ? '' : 'disabled'}></label>
+        ${attrsHtml(l)}
+      </div>
+    </div>`).join('');
+  ['#btnAll', '#btnNone', '#btnFit'].forEach(s => $(s).disabled = false);
+  updateAll();
+}
+
+function fieldLabel(l, f) { return (attrMap[l.gisName.toLowerCase()] || {})[f.name] || f.name; }
+
+function attrsHtml(l) {
+  if (!l.fields.length) return '';
+  return `<details class="attrs full"${l.attrsOpen ? ' open' : ''}>
+      <summary>Atributy do exportu <b data-acount></b></summary>
+      <div class="attr-tools">
+        <button type="button" class="sm" data-act="attr-all">Vše</button>
+        <button type="button" class="sm" data-act="attr-none">Nic</button>
+        <button type="button" class="sm" data-act="attr-copy" title="Ostatním vrstvám zapne / vypne stejně pojmenované atributy">Použít výběr na ostatní vrstvy</button>
+      </div>
+      <div class="attr-list">${l.fields.map((f, i) => {
+        const lab = fieldLabel(l, f);
+        return `<label class="chk" title="${esc(lab)} (${esc(f.name)})"><input type="checkbox" data-field="${i}"${l.keep[i] ? ' checked' : ''}> <span>${esc(lab)}${lab !== f.name ? ` <small>${esc(f.name)}</small>` : ''}</span></label>`;
+      }).join('')}</div>
+    </details>`;
+}
+
+function layerById(id) { return layers.find(l => l.id === id); }
+
+/** Obnoví stav řádků (duplicity, odznaky), strom a tlačítko exportu. */
+function updateAll() {
+  const inc = layers.filter(l => l.include);
+  const paths = {};
+  inc.forEach(l => { const p = finalShpPath(l).toLowerCase(); paths[p] = (paths[p] || 0) + 1; });
+  let dups = 0, noAttr = 0;
+  layers.forEach(l => {
+    const row = document.querySelector(`.lyr[data-id="${l.id}"]`); if (!row) return;
+    const dup = l.include && paths[finalShpPath(l).toLowerCase()] > 1;
+    if (dup) dups++;
+    row.classList.toggle('dup', dup);
+    row.classList.toggle('off', !l.include);
+    row.classList.toggle('sel', l.id === selectedId);
+    const b = row.querySelector('[data-badge]');
+    if (dup) { b.hidden = false; b.className = 'badge err'; b.textContent = 'duplicitní název'; }
+    else if (l.include && l.fields.length && !keptCount(l)) { noAttr++; b.hidden = false; b.className = 'badge err'; b.textContent = 'žádný atribut'; }
+    else if (!l.tpl && l.include) { b.hidden = false; b.className = 'badge'; b.textContent = 'bez předvolby'; }
+    else b.hidden = true;
+    const nameIn = row.querySelector('[data-act=name]');
+    if (l.tpl && document.activeElement !== nameIn) nameIn.value = fill(l.tpl);
+    row.querySelector('[data-act=folder]').disabled = !$('#optFolders').checked;
+    const ac = row.querySelector('[data-acount]');
+    if (ac) { const k = keptCount(l); ac.textContent = `${k} / ${l.fields.length}`; ac.className = !k ? 'zero' : k < l.fields.length ? 'part' : ''; }
+  });
+  $('#lyrCount').textContent = layers.length ? `(${inc.length} / ${layers.length})` : '';
+  $('#btnExport').disabled = !inc.length || dups > 0 || noAttr > 0;
+  $('#btnExport').title = dups ? 'Některé vrstvy mají stejný výstupní název – oprav je.'
+    : noAttr ? 'Některá vrstva nemá vybraný žádný atribut (DBF musí mít aspoň jeden).' : 'Stáhnout ZIP s přejmenovanými vrstvami';
+  renderTree(inc);
+  if (noAttr && !dups) status(`Pozor: ${noAttr} ${plural(noAttr, 'vrstva nemá', 'vrstvy nemají', 'vrstev nemá')} vybraný žádný atribut – DBF musí mít aspoň jeden.`, 'err');
+  if (dups) status(`Pozor: ${dups} ${plural(dups, 'vrstva má', 'vrstvy mají', 'vrstev má')} stejný výstupní název.`, 'err');
+}
+
+const keptCount = l => l.keep.filter(Boolean).length;
+
+function renderTree(inc) {
+  if (!inc.length) { $('#tree').innerHTML = '<span class="x">–</span>'; return; }
+  const root = rootFolder();
+  const byDir = new Map();
+  inc.forEach(l => {
+    const f = finalFolder(l);
+    if (!byDir.has(f)) byDir.set(f, []);
+    byDir.get(f).push(l);
+  });
+  const dirs = [...byDir.keys()].sort((a, b) => (a === '') - (b === '') || a.localeCompare(b, 'cs'));
+  const ind0 = root ? '  ' : '';
+  let out = root ? `<span class="d">📁 ${esc(root)}/</span>\n` : '';
+  dirs.forEach(d => {
+    const ind = d ? ind0 + '  ' : ind0;
+    if (d) out += `${ind0}<span class="d">📁 ${esc(d)}/</span>\n`;
+    byDir.get(d).sort((a, b) => finalName(a).localeCompare(finalName(b), 'cs')).forEach(l => {
+      const exts = exportExts(l).filter(e => e !== 'shp');
+      const k = keptCount(l), attr = k < l.fields.length ? ` · ${k}/${l.fields.length} atr.` : '';
+      out += `${ind}${esc(finalName(l))}.shp <span class="x">(+ ${exts.join(', ')}${attr})</span>\n`;
+    });
+  });
+  $('#tree').innerHTML = out.replace(/\n$/, '');
+}
+
+function exportExts(l) {
+  const ex = new Set(Object.keys(l.files));
+  if ($('#optPrj').checked && l.isJtsk) ex.add('prj');
+  if ($('#optCpg').checked && l.encoding === 'utf-8') ex.add('cpg');
+  return SIDE_EXTS.filter(e => ex.has(e));
+}
+
+function selectLayer(id, zoom) {
+  selectedId = id;
+  const l = layerById(id);
+  updateAll();
+  const row = document.querySelector(`.lyr[data-id="${id}"]`);
+  if (row && !zoom) row.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  if (zoom && l && l.bounds) {
+    if (!l.visible) toggleVisible(l);
+    map.fitBounds(l.bounds, { padding: [40, 40], maxZoom: 19 });
+  }
+  // Zvýraznění vybrané vrstvy
+  layers.forEach(styleLayer);
+  if (l && l.group && l.visible) l.group.bringToFront();
+}
+
+function toggleVisible(l) {
+  l.visible = !l.visible;
+  if (l.visible) l.group.addTo(map); else map.removeLayer(l.group);
+  const btn = document.querySelector(`.lyr[data-id="${l.id}"] [data-act=eye]`);
+  if (btn) { btn.innerHTML = l.visible ? EYE : EYE_OFF; btn.classList.toggle('hid', !l.visible); }
+}
+
+function fitAll() {
+  let b = null;
+  layers.forEach(l => { if (l.bounds) b = b ? b.extend(l.bounds) : L.latLngBounds(l.bounds.getSouthWest(), l.bounds.getNorthEast()); });
+  if (b && b.isValid()) map.fitBounds(b, { padding: [30, 30], maxZoom: 18 });
+}
+
+/* Události v seznamu vrstev */
+$('#layers').addEventListener('click', e => {
+  const row = e.target.closest('.lyr'); if (!row) return;
+  const l = layerById(row.dataset.id);
+  const act = e.target.closest('[data-act]');
+  if (act && act.dataset.act === 'eye') { toggleVisible(l); return; }
+  if (act && act.dataset.act === 'include') { l.include = act.checked; updateAll(); return; }
+  if (act && (act.dataset.act === 'attr-all' || act.dataset.act === 'attr-none')) {
+    const v = act.dataset.act === 'attr-all';
+    l.keep = l.keep.map(() => v);
+    row.querySelectorAll('[data-field]').forEach(c => c.checked = v);
+    updateAll(); return;
+  }
+  if (act && act.dataset.act === 'attr-copy') {
+    const byName = {}; l.fields.forEach((f, i) => byName[f.name] = l.keep[i]);
+    let n = 0;
+    layers.forEach(o => { if (o === l) return; o.fields.forEach((f, i) => { if (f.name in byName && o.keep[i] !== byName[f.name]) { o.keep[i] = byName[f.name]; n++; } }); });
+    renderLayers();
+    status(n ? `Výběr atributů přenesen na ostatní vrstvy (${n} změn).` : 'Ostatní vrstvy už mají stejný výběr.', 'ok');
+    return;
+  }
+  if (e.target.closest('details.attrs')) return;
+  if (e.target.closest('.top')) selectLayer(l.id, true);
+});
+$('#layers').addEventListener('change', e => {
+  const row = e.target.closest('.lyr'); if (!row) return;
+  const l = layerById(row.dataset.id);
+  if (e.target.dataset.field != null) {
+    l.keep[+e.target.dataset.field] = e.target.checked;
+    updateAll(); return;
+  }
+  if (e.target.dataset.act === 'tpl') {
+    const v = e.target.value;
+    if (v) {
+      l.tpl = v;
+      l.folder = tplCat.get(v) || l.folder;
+      row.querySelector('[data-act=folder]').value = l.folder;
+      styleLayer(l);
+    } else {
+      l.customName = row.querySelector('[data-act=name]').value;
+      l.tpl = null;
+    }
+    updateAll();
+  }
+});
+$('#layers').addEventListener('toggle', e => {
+  if (!e.target.matches('details.attrs')) return;
+  const l = layerById(e.target.closest('.lyr').dataset.id); if (l) l.attrsOpen = e.target.open;
+}, true);
+$('#layers').addEventListener('input', e => {
+  const row = e.target.closest('.lyr'); if (!row) return;
+  const l = layerById(row.dataset.id);
+  if (e.target.dataset.act === 'name') {
+    // Ruční úprava názvu = vlastní název (odpojí se od předvolby)
+    if (l.tpl && e.target.value !== fill(l.tpl)) { l.tpl = null; row.querySelector('[data-act=tpl]').value = ''; }
+    l.customName = e.target.value;
+    updateAll();
+  } else if (e.target.dataset.act === 'folder') {
+    l.folder = e.target.value; updateAll();
+  }
+});
+
+/* ==========================================================================
+   Export
+   ========================================================================== */
+/**
+ * Vrátí kopii DBF jen s vybranými poli. Bajty hodnot se kopírují beze změny
+ * (kódování i formát čísel zůstávají), přepočítá se jen hlavička a délka záznamu.
+ */
+function filterDbf(buf, keep) {
+  const u8 = new Uint8Array(buf), dv = new DataView(buf);
+  const n = dv.getUint32(4, true), hl = dv.getUint16(8, true), rl = dv.getUint16(10, true);
+  const flds = []; let off = 1;
+  for (let o = 32; o + 32 <= hl && u8[o] !== 0x0d; o += 32) { flds.push({ o, off, len: u8[o + 16] }); off += u8[o + 16]; }
+  const sel = flds.filter((f, i) => keep[i]);
+  const nhl = 32 + sel.length * 32 + 1;
+  const nrl = 1 + sel.reduce((a, f) => a + f.len, 0);
+  const out = new Uint8Array(nhl + n * nrl + 1);
+  const odv = new DataView(out.buffer);
+  out.set(u8.subarray(0, 32));
+  odv.setUint16(8, nhl, true); odv.setUint16(10, nrl, true);
+  let p = 32, disp = 1;
+  sel.forEach(f => {
+    out.set(u8.subarray(f.o, f.o + 32), p);
+    if (dv.getUint32(f.o + 12, true)) odv.setUint32(p + 12, disp, true);   // posun pole (jen když ho zdroj používá)
+    disp += f.len; p += 32;
+  });
+  out[p] = 0x0d;
+  for (let r = 0; r < n; r++) {
+    const src = hl + r * rl; let q = nhl + r * nrl;
+    if (src + rl > u8.length) break;
+    out[q++] = u8[src];   // příznak smazání
+    sel.forEach(f => { out.set(u8.subarray(src + f.off, src + f.off + f.len), q); q += f.len; });
+  }
+  out[out.length - 1] = 0x1a;
+  return out.buffer;
+}
+
+/** atributy.csv jen pro exportované vrstvy a vybraná pole. */
+function filteredCsv(inc) {
+  const lines = attrCsvText.replace(/^\uFEFF/, '').split(/\r?\n/);
+  const keepMap = {};
+  inc.forEach(l => { keepMap[l.gisName.toLowerCase()] = new Set(l.fields.filter((f, i) => l.keep[i]).map(f => f.name)); });
+  const body = lines.slice(1).filter(line => {
+    if (!line.trim()) return false;
+    const [v, f] = parseCsvLine(line);
+    const k = keepMap[String(v).toLowerCase()];
+    return k && k.has(f);
+  });
+  return '\uFEFF' + [lines[0], ...body].join('\r\n') + '\r\n';
+}
+
+async function doExport() {
+  const inc = layers.filter(l => l.include);
+  if (!inc.length) return;
+  const btn = $('#btnExport'); btn.disabled = true;
+  status('Připravuji ZIP…');
+  try {
+    const zip = new JSZip();
+    const fixPrj = $('#optPrj').checked, fixCpg = $('#optCpg').checked;
+    let nFiles = 0;
+    for (const l of inc) {
+      const p = finalShpPath(l);
+      for (const [ext, entry] of Object.entries(l.files)) {
+        if (ext === 'prj' && fixPrj && l.isJtsk) continue;
+        if (ext === 'cpg' && fixCpg && l.encoding === 'utf-8') continue;
+        let data = await entry.get();
+        if (ext === 'dbf' && keptCount(l) < l.fields.length) data = filterDbf(data, l.keep);
+        zip.file(`${p}.${ext}`, data); nFiles++;
+      }
+      if (fixPrj && l.isJtsk) { zip.file(`${p}.prj`, PRJ_5514); nFiles++; }
+      if (fixCpg && l.encoding === 'utf-8') { zip.file(`${p}.cpg`, 'UTF-8'); nFiles++; }
+    }
+    const root = rootFolder();
+    if ($('#optCsv').checked && attrCsvText) { zip.file((root ? root + '/' : '') + 'atributy.csv', filteredCsv(inc)); nFiles++; }
+
+    const blob = await zip.generateAsync({ type: 'blob', compression: 'DEFLATE', compressionOptions: { level: 6 } },
+      m => status(`Komprimuji… ${Math.round(m.percent)} %`));
+    const name = (root ? root.replace(/\//g, '_') : (cleanSeg(fill('{obec}')) || 'export')) + '.zip';
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+
+    // Zapamatovat volby pro příští export
+    const learned = lsGet(LS_LEARNED, {});
+    inc.forEach(l => {
+      const rec = l.tpl ? { tpl: l.tpl, folder: l.folder } : { name: l.customName, folder: l.folder, colorTpl: l.colorTpl || null };
+      rec.excl = l.fields.filter((f, i) => !l.keep[i]).map(f => f.name);
+      learned[l.base.toLowerCase()] = rec;
+    });
+    lsSet(LS_LEARNED, learned);
+
+    status(`Staženo ${name} – ${inc.length} ${plural(inc.length, 'vrstva', 'vrstvy', 'vrstev')}, ${nFiles} souborů.`, 'ok');
+  } catch (err) {
+    console.error(err);
+    status('Export selhal: ' + err.message, 'err');
+  } finally {
+    updateAll();
+  }
+}
+
+/* ==========================================================================
+   Předvolby – modál
+   ========================================================================== */
+function openPresets() { $('#presetText').value = lsGet(LS_PRESETS, DEFAULT_PRESETS); $('#presetModal').classList.add('open'); $('#presetText').focus(); }
+function closePresets() { $('#presetModal').classList.remove('open'); }
+$('#btnPresets').addEventListener('click', openPresets);
+$('#presetModal').addEventListener('click', e => { if (e.target === e.currentTarget || e.target.closest('[data-close]')) closePresets(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#presetModal').classList.contains('open')) closePresets(); });
+$('#presetReset').addEventListener('click', () => { $('#presetText').value = DEFAULT_PRESETS; });
+$('#presetSave').addEventListener('click', () => {
+  const txt = $('#presetText').value;
+  if (!parsePresets(txt).length) { alert('Seznam neobsahuje žádné názvy (řádky začínající pomlčkou).'); return; }
+  lsSet(LS_PRESETS, txt);
+  loadPresets();
+  // Vrstvy s předvolbou, která už neexistuje, dostanou vlastní název
+  layers.forEach(l => { if (l.tpl && !tplCat.has(l.tpl)) { l.customName = fill(l.tpl); l.tpl = null; } });
+  layers.forEach(styleLayer);
+  renderLayers();
+  closePresets();
+  status('Předvolby uloženy.', 'ok');
+});
+
+/* ==========================================================================
+   Ostatní ovládání
+   ========================================================================== */
+const OPT_IDS = ['optFolders', 'optAscii', 'optPrj', 'optCpg', 'optCsv'];
+function saveOpts() { const o = { root: $('#root').value }; OPT_IDS.forEach(id => o[id] = $('#' + id).checked); lsSet(LS_OPTS, o); }
+(function restoreOpts() {
+  const o = lsGet(LS_OPTS, null); if (!o) return;
+  if (typeof o.root === 'string') $('#root').value = o.root;
+  OPT_IDS.forEach(id => { if (typeof o[id] === 'boolean') $('#' + id).checked = o[id]; });
+})();
+OPT_IDS.forEach(id => $('#' + id).addEventListener('change', () => { saveOpts(); updateAll(); }));
+$('#root').addEventListener('input', () => { saveOpts(); updateAll(); });
+$('#obec').addEventListener('input', updateAll);
+
+$('#btnOpen').addEventListener('click', () => $('#fileInput').click());
+$('#dropBox').addEventListener('click', () => $('#fileInput').click());
+$('#fileInput').addEventListener('change', e => { loadFiles(e.target.files); e.target.value = ''; });
+$('#btnExport').addEventListener('click', doExport);
+$('#btnFit').addEventListener('click', fitAll);
+$('#btnAll').addEventListener('click', () => { layers.forEach(l => l.include = true); document.querySelectorAll('[data-act=include]').forEach(c => c.checked = true); updateAll(); });
+$('#btnNone').addEventListener('click', () => { layers.forEach(l => l.include = false); document.querySelectorAll('[data-act=include]').forEach(c => c.checked = false); updateAll(); });
+
+/* Drag & drop na celé okno */
+let dragDepth = 0;
+window.addEventListener('dragenter', e => { if (e.dataTransfer && [...e.dataTransfer.types].includes('Files')) { dragDepth++; document.body.classList.add('drop'); } });
+window.addEventListener('dragleave', () => { dragDepth = Math.max(0, dragDepth - 1); if (!dragDepth) document.body.classList.remove('drop'); });
+window.addEventListener('dragover', e => e.preventDefault());
+window.addEventListener('drop', e => {
+  e.preventDefault(); dragDepth = 0; document.body.classList.remove('drop');
+  if (e.dataTransfer && e.dataTransfer.files.length) loadFiles(e.dataTransfer.files);
+});
+
+loadPresets();
+updateAll();
+</script>
+</body>
+</html>

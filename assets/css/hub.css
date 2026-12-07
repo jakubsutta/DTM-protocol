@@ -1203,6 +1203,7 @@ h1.brand-title .brand-dot {
 .card.mapa          { --c: #0288d1; --bg: rgba(2, 136, 209, 0.10); }
 .card.kalendar      { --c: #7c4dcf; --bg: rgba(124, 77, 207, 0.10); }
 .card.svazitost     { --c: #00c853; --bg: rgba(0, 200, 83, 0.12); }
+.card.shp-export    { --c: #3949ab; --bg: rgba(57, 73, 171, 0.10); }
 .card.propagace     { --c: #f15a22; --bg: rgba(241, 90, 34, 0.10); }
 .card.obalka,
 .card.post-label    { --c: #5c2306; --bg: rgba(92, 35, 6, 0.10); }
