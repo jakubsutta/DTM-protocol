@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="favicon.svg?v=20261125d" type="image/svg+xml">
     <title>J.E.N.D.A. – Jednoduché Efektivní Nástroje Do Atomiconu</title>
-    <link rel="stylesheet" href="assets/css/hub.css?v=20261207a">
+    <link rel="stylesheet" href="assets/css/hub.css?v=20261207b">
     <script>
         // Vzhled hned při načtení (před vykreslením), aby neproblikla jiná fotka na pozadí:
         // <html data-mode="light|dark" data-bg="olomouc|lugano|…">. Zbytek logiky je dole u nabídky Vzhled.
@@ -335,6 +335,17 @@
             <polygon points="12 2 2 7 12 12 22 7 12 2"/>
             <polyline points="2 17 12 22 22 17"/>
             <polyline points="2 12 12 17 22 12"/>
+        </symbol>
+        <symbol id="icon-manual-img" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+            stroke-linecap="round" stroke-linejoin="round">
+            <!-- Okno s horní lištou se dvěma buňkami, šipka a kroužek -->
+            <rect x="2.5" y="3.5" width="19" height="17" rx="3" />
+            <line x1="2.5" y1="8.5" x2="21.5" y2="8.5" />
+            <line x1="5" y1="6" x2="10" y2="6" />
+            <line x1="14" y1="6" x2="19" y2="6" />
+            <line x1="6" y1="17.5" x2="11.5" y2="12.5" />
+            <polyline points="8.5 12.5 11.5 12.5 11.5 15.5" />
+            <circle cx="15.5" cy="14" r="2.6" />
         </symbol>
     </svg>
 
@@ -933,7 +944,7 @@
                     aria-label="Sbalit nebo rozbalit sekci Databáze, Pomůcky">
                     <h2 class="column-title">6) Databáze, Pomůcky</h2>
                     <div class="column-meta">
-                        <span class="column-count">3</span>
+                        <span class="column-count">4</span>
                         <button type="button" class="column-collapse-btn" aria-label="Sbalit / rozbalit sekci"
                             title="Sbalit / rozbalit sekci" tabindex="-1">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
@@ -993,6 +1004,23 @@
                         <div class="card-body">
                             <div class="card-title">Metodika DTM</div>
                             <div class="card-desc">pravidla a standardy DI a TI</div>
+                        </div>
+                    </a>
+                    <a href="./tools/pomucky/GISAdmin-Manual-IMG.html" target="_blank" rel="noopener noreferrer"
+                        class="card manual-img" data-tool-id="manual-img" title="GISAdmin Manuál IMG">
+                        <button type="button" class="card-fav-btn" aria-label="Označit jako oblíbené"
+                            title="Přidat do oblíbených" tabindex="-1">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                            </svg>
+                        </button>
+                        <div class="card-icon"><svg>
+                                <use href="#icon-manual-img" xlink:href="#icon-manual-img" />
+                            </svg></div>
+                        <div class="card-body">
+                            <div class="card-title">GISAdmin Manuál IMG</div>
+                            <div class="card-desc">obrázky do manuálu s lištou a šipkami</div>
                         </div>
                     </a>
                 </div>

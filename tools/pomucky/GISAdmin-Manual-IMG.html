@@ -1,0 +1,712 @@
+<!DOCTYPE html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GISAdmin Manuál IMG</title>
+<link rel="icon" href="manual-img-favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/preview-actions.css">
+<script src="../../assets/js/preview-actions.js" defer></script>
+<style>
+/* ==========================================================================
+   GISAdmin Manuál IMG – obrázky do manuálu (lišta + snímek + šipky/kruhy)
+   Motiv: světle oranžová #fb923c
+   ========================================================================== */
+:root{--o:#fb923c;--o-dark:#ea6c10;--o-light:#fff1e6;--o-soft:#fed7b5;--o-fg:#c2410c;
+  --bg:#f1f2f0;--panel:#fff;--fg:#26292b;--muted:#5d6368;--bd:#dde1d9;--input:#fff;--danger:#c62828;--r:6px}
+@media (prefers-color-scheme:dark){:root{--o:#fb923c;--o-dark:#fdba74;--o-light:#3a2414;--o-soft:#6b3a17;--o-fg:#fdba74;
+  --bg:#111416;--panel:#191d20;--fg:#e6e8e9;--muted:#9aa1a6;--bd:#2e3438;--input:#202528;--danger:#ef5350}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:13px/1.4 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--fg);background:var(--bg)}
+.app{display:grid;grid-template-columns:360px 1fr;min-height:100vh}
+.form-panel{background:var(--panel);border-right:1px solid var(--bd);max-height:100vh;position:sticky;top:0;overflow-y:auto;padding:0 14px 24px}
+.panel-header{display:flex;align-items:center;gap:10px;padding:14px 0 8px}
+.back{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:6px;color:var(--muted);background:var(--o-light);border:1px solid var(--o-soft);text-decoration:none;flex-shrink:0;transition:transform .15s}
+.back:hover{color:var(--o-fg);transform:translateX(-2px)}
+.back svg{width:16px;height:16px}
+h1{font-size:14px;margin:0}
+.sub{font-size:11px;color:var(--muted)}
+.card{border:1px solid var(--bd);border-radius:8px;padding:10px 12px 12px;margin-bottom:10px;background:var(--panel)}
+.card-title{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:700;margin-bottom:4px}
+.card-title .opt{font-weight:400;font-size:11px;color:var(--muted)}
+label{display:block;font-size:11px;font-weight:600;color:var(--muted);margin:7px 0 3px}
+label.cb{display:flex;gap:7px;align-items:center;color:var(--fg);font-size:12.5px;font-weight:400;margin:6px 0;cursor:pointer}
+.lbl-row{display:flex;justify-content:space-between;align-items:baseline}
+.lbl-row b{font-weight:700;color:var(--fg);font-variant-numeric:tabular-nums}
+input[type=text],input[type=number],select{width:100%;border:1px solid var(--bd);border-radius:var(--r);padding:5px 8px;font:inherit;background:var(--input);color:var(--fg);outline:none}
+input:focus,select:focus{border-color:var(--o);box-shadow:0 0 0 2px var(--o-light)}
+input[type=range]{width:100%;accent-color:var(--o)}
+input[type=checkbox]{accent-color:var(--o)}
+input[type=color]{width:100%;height:30px;border:1px solid var(--bd);border-radius:var(--r);padding:2px;background:var(--input);cursor:pointer}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.cell-row{display:grid;grid-template-columns:1fr 110px;gap:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--panel);color:var(--o-fg);border:1px solid var(--o-soft);border-radius:var(--r);padding:6px 10px;font:inherit;font-weight:600;cursor:pointer}
+.btn:hover{background:var(--o-light)}
+.btn.on{background:var(--o);color:#fff;border-color:var(--o)}
+.btn svg{width:15px;height:15px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:4px 0 6px}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.hint{font-size:11px;color:var(--muted);margin-top:6px;line-height:1.45}
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1.5px dashed var(--o-soft);border-radius:8px;padding:14px 10px;text-align:center;color:var(--muted);cursor:pointer;background:var(--o-light);transition:border-color .15s}
+.drop:hover,.drop.over{border-color:var(--o);color:var(--o-fg)}
+.drop svg{width:22px;height:22px;color:var(--o)}
+.drop input{display:none}
+.drop b{color:var(--fg);font-size:12.5px}
+.swatches{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:4px}
+.sw{width:24px;height:24px;border-radius:50%;border:2px solid var(--panel);box-shadow:0 0 0 1px var(--bd);cursor:pointer;padding:0}
+.sw.on{box-shadow:0 0 0 2px var(--o)}
+.sw-custom{width:34px;height:26px;padding:1px}
+.ann-list{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:4px;max-height:200px;overflow:auto}
+.ann-list li{display:flex;align-items:center;gap:8px;padding:4px 6px;border:1px solid var(--bd);border-radius:6px;cursor:pointer;font-size:12px}
+.ann-list li.on{border-color:var(--o);background:var(--o-light)}
+.ann-list .dot{width:12px;height:12px;border-radius:50%;flex-shrink:0}
+.ann-list .del{margin-left:auto;border:none;background:none;color:var(--muted);cursor:pointer;font-size:15px;line-height:1;padding:0 2px}
+.ann-list .del:hover{color:var(--danger)}
+.empty{font-size:11.5px;color:var(--muted);font-style:italic;margin-top:6px}
+/* Náhled */
+#view{display:flex;flex-direction:column;align-items:center;gap:12px;padding:18px 96px 28px 28px;min-width:0;background:repeating-conic-gradient(#e6e9e3 0% 25%,#f1f3ef 0% 50%) 0 0/20px 20px}
+@media (prefers-color-scheme:dark){#view{background:repeating-conic-gradient(#15191b 0% 25%,#1b2023 0% 50%) 0 0/20px 20px}}
+.toolbar{position:sticky;top:10px;z-index:4;display:flex;gap:4px;align-items:center;background:var(--panel);border:1px solid var(--bd);border-radius:10px;padding:4px;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.tool{display:inline-flex;align-items:center;gap:6px;border:1px solid transparent;background:none;color:var(--muted);border-radius:7px;padding:6px 11px;font:inherit;font-weight:600;cursor:pointer}
+.tool svg{width:16px;height:16px}
+.tool:hover{color:var(--fg)}
+.tool.on{background:var(--o);color:#fff}
+.tool kbd{font:10px/1 Consolas,monospace;opacity:.7;border:1px solid currentColor;border-radius:3px;padding:1px 3px}
+.tb-sep{width:1px;align-self:stretch;background:var(--bd);margin:2px 4px}
+.tb-info{font-size:11px;color:var(--muted);padding:0 8px;font-variant-numeric:tabular-nums}
+#stage{line-height:0;max-width:100%}
+#cv{display:block;max-width:100%;max-height:calc(100vh - 90px);width:auto;height:auto;touch-action:none;user-select:none;cursor:default}
+#cv.m-arrow,#cv.m-circle{cursor:crosshair}
+#cv.c-move{cursor:move}#cv.c-grab{cursor:grab}#cv.c-grabbing{cursor:grabbing}#cv.c-handle{cursor:pointer}
+.view-hint{font-size:11.5px;color:var(--muted);background:var(--panel);border:1px solid var(--bd);border-radius:999px;padding:4px 12px;text-align:center}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);padding:9px 16px;border-radius:8px;background:#263238;color:#fff;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:200}
+.toast.show{opacity:1;transform:translate(-50%,0)}.toast.err{background:var(--danger)}
+@media (max-width:900px){.app{grid-template-columns:1fr}.form-panel{position:static;max-height:none;border-right:none;border-bottom:1px solid var(--bd)}#view{padding:16px 16px 90px}}
+@media print{.form-panel,.preview-actions,.toolbar,.view-hint{display:none!important}.app{display:block}#view{background:none;padding:0}}
+</style></head><body>
+<div class="app">
+<aside class="form-panel">
+ <header class="panel-header">
+  <a class="back" href="../../index.html" title="Zpět na rozcestník"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></a>
+  <div><h1>GISAdmin Manuál IMG</h1><div class="sub">Obrázky do manuálu: lišta s popisky, snímek a šipky</div></div>
+ </header>
+
+ <!-- ===== LIŠTA ===== -->
+ <section class="card">
+  <div class="card-title">Horní lišta</div>
+  <div class="seg" id="themeSeg">
+   <button type="button" class="btn on" data-theme="light">Světlá</button>
+   <button type="button" class="btn" data-theme="dark">Tmavá</button>
+  </div>
+  <label class="cb"><input type="checkbox" id="twoCells" checked> Dvě buňky</label>
+  <label for="t1">Levá buňka</label>
+  <div class="cell-row"><input type="text" id="t1"><select id="i1" title="Ikona za textem"></select></div>
+  <div id="cell2">
+   <label for="t2">Pravá buňka</label>
+   <div class="cell-row"><input type="text" id="t2"><select id="i2" title="Ikona za textem"></select></div>
+  </div>
+  <div class="row3">
+   <div><label for="cBand">Lišta</label><input type="color" id="cBand"></div>
+   <div><label for="cPill">Buňky</label><input type="color" id="cPill"></div>
+   <div><label for="cText">Text</label><input type="color" id="cText"></div>
+  </div>
+  <div class="lbl-row"><label for="bandH">Výška lišty</label><b id="bandHv"></b></div>
+  <input type="range" id="bandH" min="60" max="180" step="2">
+  <div class="lbl-row"><label for="fontSize">Velikost písma</label><b id="fontSizev"></b></div>
+  <input type="range" id="fontSize" min="14" max="44">
+  <div class="lbl-row"><label for="pillW">Šířka buněk</label><b id="pillWv"></b></div>
+  <input type="range" id="pillW" min="40" max="96">
+ </section>
+
+ <!-- ===== SNÍMEK ===== -->
+ <section class="card">
+  <div class="card-title">Snímek obrazovky <span class="opt">PNG / JPG / WebP</span></div>
+  <label class="drop" id="drop">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+   <b id="dropText">Vložit snímek</b>
+   <small>přetažením, kliknutím nebo Ctrl+V</small>
+   <input type="file" id="file" accept="image/*">
+  </label>
+  <div class="lbl-row"><label for="imgScale">Velikost</label><b id="imgScalev"></b></div>
+  <input type="range" id="imgScale" min="10" max="250">
+  <div class="btns">
+   <button type="button" class="btn" id="bFitW" title="Roztáhnout na šířku obsahu">Na šířku</button>
+   <button type="button" class="btn" id="bCenter" title="Vycentrovat snímek">Vycentrovat</button>
+   <button type="button" class="btn" id="bClearImg" title="Odebrat snímek">Odebrat</button>
+  </div>
+  <div class="hint">Snímek posunete tažením v náhledu (nástroj <b>Výběr</b>), velikost i kolečkem myši s Ctrl.</div>
+ </section>
+
+ <!-- ===== ŠIPKY A KRUHY ===== -->
+ <section class="card">
+  <div class="card-title">Šipky a kruhy <span class="opt" id="annCount"></span></div>
+  <label>Barva</label>
+  <div class="swatches" id="swatches"></div>
+  <div class="lbl-row"><label for="strokeW">Tloušťka čáry</label><b id="strokeWv"></b></div>
+  <input type="range" id="strokeW" min="2" max="20">
+  <label class="cb"><input type="checkbox" id="annShadow"> Jemný stín pod šipkami</label>
+  <ul class="ann-list" id="annList"></ul>
+  <div class="empty" id="annEmpty">Zatím nic – zvolte nahoře nad náhledem <b>Šipka</b> nebo <b>Kruh</b> a táhněte myší.</div>
+  <div class="hint">Klik = výběr, táhnutí = posun, úchyty = změna. <b>Delete</b> smaže, <b>Ctrl+Z</b> vrátí.</div>
+ </section>
+
+ <!-- ===== PLÁTNO ===== -->
+ <section class="card">
+  <div class="card-title">Plátno a rámeček</div>
+  <div class="row">
+   <div><label for="cw">Šířka (px)</label><input type="number" id="cw" min="600" max="5000" step="10"></div>
+   <div><label for="ch">Výška (px)</label><input type="number" id="ch" min="300" max="5000" step="10"></div>
+  </div>
+  <label class="cb"><input type="checkbox" id="autoH"> Výška podle snímku</label>
+  <div class="row">
+   <div><label for="cContent">Pozadí obsahu</label><input type="color" id="cContent"></div>
+   <div><label for="cBorder">Okraj rámečku</label><input type="color" id="cBorder"></div>
+  </div>
+  <div class="lbl-row"><label for="pad">Odsazení snímku</label><b id="padv"></b></div>
+  <input type="range" id="pad" min="0" max="120">
+  <div class="lbl-row"><label for="radius">Zaoblení rámečku</label><b id="radiusv"></b></div>
+  <input type="range" id="radius" min="0" max="80">
+  <label class="cb"><input type="checkbox" id="shadow"> Stín rámečku</label>
+  <label class="cb"><input type="checkbox" id="transparent"> Průhledné pozadí kolem (PNG)</label>
+ </section>
+
+ <section class="card">
+  <div class="card-title">Export</div>
+  <label for="fn">Název souboru</label>
+  <input type="text" id="fn">
+ </section>
+</aside>
+
+<main id="view">
+ <div class="toolbar" role="toolbar" aria-label="Nástroje">
+  <button type="button" class="tool on" data-mode="select" title="Výběr a posun (V)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3l7 17 2.5-7.5L21 10z"/></svg>Výběr <kbd>V</kbd></button>
+  <button type="button" class="tool" data-mode="arrow" title="Přidat šipku (A)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="19" x2="19" y2="5"/><polyline points="9 5 19 5 19 15"/></svg>Šipka <kbd>A</kbd></button>
+  <button type="button" class="tool" data-mode="circle" title="Přidat kruh (C)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5"/></svg>Kruh <kbd>C</kbd></button>
+  <span class="tb-sep"></span>
+  <span class="tb-info" id="sizeInfo"></span>
+ </div>
+ <div id="stage"><canvas id="cv"></canvas></div>
+ <div class="view-hint" id="viewHint">Snímek vložte přes Ctrl+V nebo jej přetáhněte sem. Kruh: Shift = elipsa.</div>
+
+ <div class="preview-actions" data-anchor="#cv"
+      style="--pa-primary-bg:#fb923c;--pa-primary-hover:#ea6c10;--pa-secondary-bg:#fff1e6;--pa-secondary-fg:#c2410c;--pa-secondary-hover:#fed7b5">
+  <button type="button" class="preview-action preview-action-primary" id="bPng" title="Stáhnout PNG">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+   <span class="preview-action-label">PNG</span></button>
+  <button type="button" class="preview-action" id="bCopy" title="Kopírovat obrázek do schránky">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+   <span class="preview-action-label">Kopírovat</span></button>
+  <button type="button" class="preview-action" id="bClearAnn" title="Smazat všechny šipky a kruhy">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20H7L3 16l10-10 7 7-3.5 3.5"/><line x1="6" y1="11" x2="13" y2="18"/></svg>
+   <span class="preview-action-label">Bez šipek</span></button>
+  <button type="button" class="preview-action preview-action-danger" id="bReset" title="Obnovit výchozí nastavení">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+   <span class="preview-action-label">Obnovit</span></button>
+ </div>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+'use strict';
+const $ = id => document.getElementById(id);
+const STORE = 'gisadmin-manual-img-v1';
+const FONT = '"Segoe UI", "Helvetica Neue", Arial, sans-serif';
+
+/* Ikony do buněk (plné, viewBox 24×24, vyplnění evenodd) */
+const ICONS = {
+  none: { n: 'bez ikony' },
+  user: { n: 'uživatel', d: 'M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4.42 0-8 2.24-8 5v3h16v-3c0-2.76-3.58-5-8-5z' },
+  bell: { n: 'zvonek', d: 'M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22zm7-6v-5a7 7 0 0 0-5.5-6.84V3.5a1.5 1.5 0 0 0-3 0v.66A7 7 0 0 0 5 11v5l-2 2v1h18v-1z' },
+  gear: { n: 'nastavení', d: 'M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6a3.6 3.6 0 1 1 0-7.2 3.6 3.6 0 0 1 0 7.2z' },
+  map: { n: 'mapa', d: 'M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11z' },
+  layers: { n: 'vrstvy', d: 'M11.99 18.54l-7.37-5.73L3 14.07l9 7 9-7-1.63-1.27-7.38 5.74zM12 16l7.36-5.73L21 9l-9-7-9 7 1.63 1.27L12 16z' },
+  pin: { n: 'bod / místo', d: 'M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z' },
+  doc: { n: 'dokument', d: 'M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z' },
+  calendar: { n: 'kalendář', d: 'M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-2 .9-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11z' },
+  search: { n: 'hledání', d: 'M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z' },
+  print: { n: 'tisk', d: 'M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm-1-9H6v4h12V3z' },
+  edit: { n: 'úprava', d: 'M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z' },
+  info: { n: 'informace', d: 'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z' },
+  home: { n: 'domů', d: 'M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z' }
+};
+const PATHS = {};
+Object.keys(ICONS).forEach(k => { if (ICONS[k].d) PATHS[k] = new Path2D(ICONS[k].d); });
+
+const THEMES = {
+  light: { cBand: '#e3ecfb', cPill: '#ffffff', cText: '#8a9099', cContent: '#ffffff', cBorder: '#d5dbe4' },
+  dark:  { cBand: '#1e3358', cPill: '#ffffff', cText: '#7b8494', cContent: '#ffffff', cBorder: '#1e3358' }
+};
+const SWATCHES = ['#e30613', '#f97316', '#facc15', '#16a34a', '#2563eb', '#7c3aed', '#111827', '#ffffff'];
+
+const DEF = Object.assign({
+  theme: 'light', two: true,
+  t1: 'gisadmin.atomicon.cz', i1: 'none',
+  t2: 'Uživatelský profil', i2: 'user',
+  bandH: 96, fontSize: 26, pillW: 82,
+  imgScale: 100, imgX: 0, imgY: 0,
+  color: '#e30613', strokeW: 6, annShadow: false,
+  cw: 2000, ch: 1240, autoH: true, pad: 30, radius: 40, shadow: true, transparent: true,
+  fn: 'gisadmin-manual'
+}, THEMES.light);
+
+let S = load();
+let img = null;              // vložený snímek (HTMLImageElement)
+let anns = [];               // anotace: {t:'arrow',x1,y1,x2,y2,c,w} | {t:'circle',cx,cy,rx,ry,c,w}
+let sel = -1;                // index vybrané anotace
+let mode = 'select';
+let undo = [];
+const cv = $('cv'), ctx = cv.getContext('2d');
+
+function load() {
+  try { return Object.assign({}, DEF, JSON.parse(localStorage.getItem(STORE) || '{}')); }
+  catch (e) { return Object.assign({}, DEF); }
+}
+function save() {
+  const o = Object.assign({}, S); delete o.imgX; delete o.imgY;
+  try { localStorage.setItem(STORE, JSON.stringify(o)); } catch (e) { /* plné úložiště – ignorovat */ }
+}
+
+/* ---------- Geometrie ---------- */
+function frame() {
+  const W = S.cw, m = 14;                      // okraj kolem rámečku (místo pro stín)
+  const cardX = m, cardY = m, cardW = W - 2 * m;
+  const contX = cardX, contY = cardY + S.bandH, contW = cardW;
+  let H = S.ch;
+  if (S.autoH && img) {
+    const ih = img.naturalHeight * (contW - 2 * S.pad) / img.naturalWidth * S.imgScale / 100;
+    H = Math.round(contY + S.pad * 2 + ih + m + Math.max(0, S.imgY));
+    H = Math.max(300, Math.min(6000, H));
+  }
+  const cardH = H - 2 * m;
+  return { W, H, m, cardX, cardY, cardW, cardH, contX, contY, contW, contH: cardY + cardH - contY };
+}
+function imgRect(f) {
+  if (!img) return null;
+  const w = (f.contW - 2 * S.pad) * S.imgScale / 100;
+  const h = w * img.naturalHeight / img.naturalWidth;
+  return { x: f.contX + S.pad + S.imgX, y: f.contY + S.pad + S.imgY, w, h };
+}
+
+/* ---------- Kreslení ---------- */
+function rr(c, x, y, w, h, r) {
+  r = Math.max(0, Math.min(r, w / 2, h / 2));
+  c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r);
+  c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath();
+}
+function drawPill(c, cx, cy, w, h, text, icon) {
+  rr(c, cx - w / 2, cy - h / 2, w, h, h * 0.26);
+  c.fillStyle = S.cPill; c.fill();
+  c.font = `400 ${S.fontSize}px ${FONT}`;
+  c.textBaseline = 'middle'; c.textAlign = 'left';
+  const hasIcon = icon && PATHS[icon];
+  const is = S.fontSize * 1.05, gap = S.fontSize * 0.4;
+  let maxTw = w - h * 0.8 - (hasIcon ? is + gap : 0);
+  let t = text || '';
+  while (t.length > 1 && c.measureText(t).width > maxTw) t = t.slice(0, -2) + '…';
+  const tw = c.measureText(t).width;
+  const total = tw + (hasIcon ? gap + is : 0);
+  let x = cx - total / 2;
+  c.fillStyle = S.cText;
+  c.fillText(t, x, cy + S.fontSize * 0.04);
+  if (hasIcon) {
+    c.save();
+    c.translate(x + tw + gap, cy - is / 2); c.scale(is / 24, is / 24);
+    c.fill(PATHS[icon], 'evenodd');
+    c.restore();
+  }
+}
+function drawArrow(c, a) {
+  const ang = Math.atan2(a.y2 - a.y1, a.x2 - a.x1);
+  const head = Math.max(18, a.w * 4.2);
+  c.save();
+  c.strokeStyle = a.c; c.lineWidth = a.w; c.lineCap = 'round'; c.lineJoin = 'round';
+  c.beginPath(); c.moveTo(a.x1, a.y1); c.lineTo(a.x2, a.y2);
+  c.moveTo(a.x2 - head * Math.cos(ang - 0.5), a.y2 - head * Math.sin(ang - 0.5));
+  c.lineTo(a.x2, a.y2);
+  c.lineTo(a.x2 - head * Math.cos(ang + 0.5), a.y2 - head * Math.sin(ang + 0.5));
+  c.stroke(); c.restore();
+}
+function drawCircle(c, a) {
+  c.save(); c.strokeStyle = a.c; c.lineWidth = a.w;
+  c.beginPath(); c.ellipse(a.cx, a.cy, Math.max(1, a.rx), Math.max(1, a.ry), 0, 0, Math.PI * 2); c.stroke();
+  c.restore();
+}
+function handles(a) {
+  return a.t === 'arrow'
+    ? [{ k: 'p1', x: a.x1, y: a.y1 }, { k: 'p2', x: a.x2, y: a.y2 }]
+    : [{ k: 'e', x: a.cx + a.rx, y: a.cy }, { k: 's', x: a.cx, y: a.cy + a.ry }, { k: 'se', x: a.cx + a.rx * Math.SQRT1_2, y: a.cy + a.ry * Math.SQRT1_2 }];
+}
+
+function render(c, f, ui) {
+  c.clearRect(0, 0, f.W, f.H);
+  if (!S.transparent) { c.fillStyle = '#ffffff'; c.fillRect(0, 0, f.W, f.H); }
+  // Rámeček se stínem
+  c.save();
+  if (S.shadow) { c.shadowColor = 'rgba(15,23,42,.22)'; c.shadowBlur = 12; c.shadowOffsetY = 3; }
+  rr(c, f.cardX, f.cardY, f.cardW, f.cardH, S.radius);
+  c.fillStyle = S.cContent; c.fill();
+  c.restore();
+  // Obsah (oříznutý do rámečku)
+  c.save();
+  rr(c, f.cardX, f.cardY, f.cardW, f.cardH, S.radius); c.clip();
+  const r = imgRect(f);
+  if (r) {
+    c.imageSmoothingQuality = 'high';
+    c.drawImage(img, r.x, r.y, r.w, r.h);
+  } else if (ui) {
+    c.fillStyle = 'rgba(148,163,184,.12)';
+    c.fillRect(f.contX + S.pad, f.contY + S.pad, f.contW - 2 * S.pad, f.contH - 2 * S.pad);
+    c.setLineDash([16, 12]); c.lineWidth = 3; c.strokeStyle = 'rgba(148,163,184,.7)';
+    c.strokeRect(f.contX + S.pad, f.contY + S.pad, f.contW - 2 * S.pad, f.contH - 2 * S.pad);
+    c.setLineDash([]);
+    c.fillStyle = '#94a3b8'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.font = `600 ${Math.round(f.W / 40)}px ${FONT}`;
+    c.fillText('Sem vložte snímek obrazovky (Ctrl+V nebo přetažení)', f.W / 2, f.contY + f.contH / 2);
+  }
+  // Lišta
+  c.fillStyle = S.cBand;
+  c.fillRect(f.cardX, f.cardY, f.cardW, S.bandH);
+  const ph = Math.round(S.fontSize * 1.8), cy = f.cardY + S.bandH / 2;
+  if (S.two) {
+    const half = f.cardW / 2, pw = half * S.pillW / 100;
+    drawPill(c, f.cardX + half / 2, cy, pw, ph, S.t1, S.i1);
+    drawPill(c, f.cardX + half * 1.5, cy, pw, ph, S.t2, S.i2);
+  } else {
+    drawPill(c, f.cardX + f.cardW / 2, cy, f.cardW * S.pillW / 100 * 0.6, ph, S.t1, S.i1);
+  }
+  c.restore();
+  // Okraj rámečku
+  rr(c, f.cardX + 0.75, f.cardY + 0.75, f.cardW - 1.5, f.cardH - 1.5, S.radius);
+  c.lineWidth = 1.5; c.strokeStyle = S.cBorder; c.stroke();
+  // Anotace
+  anns.forEach(a => {
+    c.save();
+    if (S.annShadow) { c.shadowColor = 'rgba(0,0,0,.35)'; c.shadowBlur = a.w * 1.4; c.shadowOffsetY = a.w * 0.3; }
+    a.t === 'arrow' ? drawArrow(c, a) : drawCircle(c, a);
+    c.restore();
+  });
+  // Úchyty vybrané anotace (jen v náhledu)
+  if (ui && anns[sel]) {
+    const hr = Math.max(8, f.W / 180);
+    handles(anns[sel]).forEach(h => {
+      c.beginPath(); c.arc(h.x, h.y, hr, 0, Math.PI * 2);
+      c.fillStyle = '#ffffff'; c.fill(); c.lineWidth = 3; c.strokeStyle = '#fb923c'; c.stroke();
+    });
+  }
+}
+
+let raf = 0;
+function draw() {
+  if (raf) return;
+  raf = requestAnimationFrame(() => {
+    raf = 0;
+    const f = frame();
+    if (cv.width !== f.W) cv.width = f.W;
+    if (cv.height !== f.H) cv.height = f.H;
+    render(ctx, f, true);
+    $('sizeInfo').textContent = f.W + ' × ' + f.H + ' px';
+    if (S.autoH) $('ch').value = f.H;
+  });
+}
+
+/* ---------- Ovládací prvky ---------- */
+const RANGES = { bandH: 'px', fontSize: 'px', pillW: ' %', imgScale: ' %', strokeW: 'px', pad: 'px', radius: 'px' };
+function fillIcons(sel) {
+  sel.innerHTML = Object.keys(ICONS).map(k => `<option value="${k}">${ICONS[k].n}</option>`).join('');
+}
+fillIcons($('i1')); fillIcons($('i2'));
+
+function sync() {
+  ['t1', 't2', 'i1', 'i2', 'cBand', 'cPill', 'cText', 'cContent', 'cBorder', 'fn', 'cw', 'ch'].forEach(k => { $(k).value = S[k]; });
+  Object.keys(RANGES).forEach(k => { $(k).value = S[k]; $(k + 'v').textContent = S[k] + RANGES[k]; });
+  ['autoH', 'shadow', 'transparent', 'annShadow'].forEach(k => { $(k).checked = !!S[k]; });
+  $('twoCells').checked = S.two;
+  $('cell2').style.display = S.two ? '' : 'none';
+  $('ch').disabled = S.autoH && !!img;
+  document.querySelectorAll('#themeSeg .btn').forEach(b => b.classList.toggle('on', b.dataset.theme === S.theme));
+  renderSwatches();
+}
+
+function bind(id, key, num) {
+  $(id).addEventListener('input', () => {
+    let v = $(id).type === 'checkbox' ? $(id).checked : $(id).value;
+    if (num) v = Number(v) || 0;
+    S[key] = v;
+    if (RANGES[key]) $(key + 'v').textContent = v + RANGES[key];
+    if (key === 'strokeW' && anns[sel]) { anns[sel].w = v; renderList(); }
+    if (key === 'cw' || key === 'ch') return;   // čísla až při change
+    save(); draw();
+  });
+}
+['t1', 't2', 'i1', 'i2', 'cBand', 'cPill', 'cText', 'cContent', 'cBorder', 'fn'].forEach(k => bind(k, k));
+Object.keys(RANGES).forEach(k => bind(k, k, true));
+['shadow', 'transparent', 'annShadow'].forEach(k => bind(k, k));
+['cw', 'ch'].forEach(k => $(k).addEventListener('change', () => {
+  const v = Math.max(300, Math.min(6000, Number($(k).value) || DEF[k]));
+  S[k] = v; $(k).value = v; save(); draw();
+}));
+$('autoH').addEventListener('change', () => { S.autoH = $('autoH').checked; if (!S.autoH) S.ch = frame().H; sync(); save(); draw(); });
+$('twoCells').addEventListener('change', () => { S.two = $('twoCells').checked; sync(); save(); draw(); });
+$('themeSeg').addEventListener('click', e => {
+  const b = e.target.closest('[data-theme]'); if (!b) return;
+  S.theme = b.dataset.theme; Object.assign(S, THEMES[S.theme]); sync(); save(); draw();
+});
+
+/* Barvy anotací */
+function renderSwatches() {
+  const box = $('swatches');
+  const cur = anns[sel] ? anns[sel].c : S.color;
+  box.innerHTML = SWATCHES.map(c => `<button type="button" class="sw${c === cur ? ' on' : ''}" data-c="${c}" style="background:${c}" title="${c}"></button>`).join('')
+    + `<input type="color" class="sw-custom" id="swCustom" value="${cur}" title="Vlastní barva">`;
+  $('swCustom').addEventListener('input', e => setColor(e.target.value, false));
+}
+function setColor(c, rerender = true) {
+  S.color = c;
+  if (anns[sel]) { anns[sel].c = c; renderList(); }
+  if (rerender) renderSwatches();
+  save(); draw();
+}
+$('swatches').addEventListener('click', e => { const b = e.target.closest('.sw'); if (b) setColor(b.dataset.c); });
+
+/* Seznam anotací */
+function renderList() {
+  const ul = $('annList');
+  let nA = 0, nC = 0;
+  ul.innerHTML = anns.map((a, i) => {
+    const name = a.t === 'arrow' ? 'Šipka ' + (++nA) : 'Kruh ' + (++nC);
+    return `<li data-i="${i}" class="${i === sel ? 'on' : ''}"><span class="dot" style="background:${a.c}"></span>${name}<button type="button" class="del" data-del="${i}" title="Smazat">×</button></li>`;
+  }).join('');
+  $('annEmpty').style.display = anns.length ? 'none' : '';
+  $('annCount').textContent = anns.length ? anns.length + '×' : '';
+}
+$('annList').addEventListener('click', e => {
+  const d = e.target.closest('[data-del]');
+  if (d) { pushUndo(); anns.splice(+d.dataset.del, 1); select(-1); return; }
+  const li = e.target.closest('li'); if (li) select(+li.dataset.i);
+});
+function select(i) {
+  sel = i;
+  if (anns[sel]) { $('strokeW').value = anns[sel].w; $('strokeWv').textContent = anns[sel].w + 'px'; }
+  renderList(); renderSwatches(); draw();
+}
+function pushUndo() { undo.push(JSON.stringify(anns)); if (undo.length > 60) undo.shift(); }
+
+/* ---------- Režimy ---------- */
+function setMode(m) {
+  mode = m;
+  document.querySelectorAll('.tool').forEach(b => b.classList.toggle('on', b.dataset.mode === m));
+  cv.className = m === 'select' ? '' : 'm-' + m;
+}
+document.querySelector('.toolbar').addEventListener('click', e => { const b = e.target.closest('[data-mode]'); if (b) setMode(b.dataset.mode); });
+
+/* ---------- Myš na plátně ---------- */
+function pt(e) {
+  const r = cv.getBoundingClientRect();
+  return { x: (e.clientX - r.left) * cv.width / r.width, y: (e.clientY - r.top) * cv.height / r.height, k: cv.width / r.width };
+}
+function distSeg(p, a) {
+  const dx = a.x2 - a.x1, dy = a.y2 - a.y1, l = dx * dx + dy * dy || 1;
+  const t = Math.max(0, Math.min(1, ((p.x - a.x1) * dx + (p.y - a.y1) * dy) / l));
+  return Math.hypot(p.x - (a.x1 + t * dx), p.y - (a.y1 + t * dy));
+}
+function hitAnn(p) {
+  const tol = 10 * p.k;
+  for (let i = anns.length - 1; i >= 0; i--) {
+    const a = anns[i];
+    if (a.t === 'arrow') { if (distSeg(p, a) < a.w / 2 + tol) return i; }
+    else {
+      const nx = (p.x - a.cx) / Math.max(1, a.rx), ny = (p.y - a.cy) / Math.max(1, a.ry);
+      const d = Math.abs(Math.hypot(nx, ny) - 1) * Math.min(a.rx, a.ry);
+      if (d < a.w / 2 + tol) return i;
+    }
+  }
+  return -1;
+}
+function hitHandle(p) {
+  if (!anns[sel]) return null;
+  const hr = Math.max(8, cv.width / 180) + 6 * p.k;
+  return handles(anns[sel]).find(h => Math.hypot(p.x - h.x, p.y - h.y) < hr) || null;
+}
+
+let drag = null;
+cv.addEventListener('pointerdown', e => {
+  if (e.button !== 0) return;
+  const p = pt(e);
+  cv.setPointerCapture(e.pointerId);
+  if (mode === 'arrow' || mode === 'circle') {
+    pushUndo();
+    const a = mode === 'arrow'
+      ? { t: 'arrow', x1: p.x, y1: p.y, x2: p.x, y2: p.y, c: S.color, w: S.strokeW }
+      : { t: 'circle', cx: p.x, cy: p.y, rx: 0, ry: 0, c: S.color, w: S.strokeW };
+    anns.push(a); sel = anns.length - 1;
+    drag = { kind: 'new', a, p0: p };
+    renderList(); draw(); return;
+  }
+  const h = hitHandle(p);
+  if (h) { pushUndo(); drag = { kind: 'handle', h: h.k, a: anns[sel] }; return; }
+  const i = hitAnn(p);
+  if (i >= 0) {
+    pushUndo(); select(i);
+    drag = { kind: 'move', a: anns[i], p0: p, orig: Object.assign({}, anns[i]) };
+    cv.classList.add('c-move'); return;
+  }
+  if (sel !== -1) select(-1);
+  const r = imgRect(frame());
+  if (r && p.x >= r.x && p.x <= r.x + r.w && p.y >= r.y && p.y <= r.y + r.h) {
+    drag = { kind: 'img', p0: p, x0: S.imgX, y0: S.imgY };
+    cv.classList.add('c-grabbing');
+  }
+});
+cv.addEventListener('pointermove', e => {
+  const p = pt(e);
+  if (!drag) { hover(p); return; }
+  const a = drag.a;
+  if (drag.kind === 'new') {
+    if (a.t === 'arrow') { a.x2 = p.x; a.y2 = p.y; }
+    else {
+      const dx = Math.abs(p.x - drag.p0.x), dy = Math.abs(p.y - drag.p0.y);
+      if (e.shiftKey) { a.rx = dx; a.ry = dy; } else { a.rx = a.ry = Math.hypot(dx, dy); }
+    }
+  } else if (drag.kind === 'handle') {
+    if (drag.h === 'p1') { a.x1 = p.x; a.y1 = p.y; }
+    else if (drag.h === 'p2') { a.x2 = p.x; a.y2 = p.y; }
+    else if (drag.h === 'e') { a.rx = Math.abs(p.x - a.cx); if (!e.shiftKey && a.rx === a.ry) a.ry = a.rx; }
+    else if (drag.h === 's') { a.ry = Math.abs(p.y - a.cy); }
+    else { const r = Math.hypot(p.x - a.cx, p.y - a.cy) * Math.SQRT1_2; const k = r / Math.max(1, (a.rx + a.ry) / 2); a.rx *= k; a.ry *= k; }
+  } else if (drag.kind === 'move') {
+    const dx = p.x - drag.p0.x, dy = p.y - drag.p0.y, o = drag.orig;
+    if (a.t === 'arrow') { a.x1 = o.x1 + dx; a.y1 = o.y1 + dy; a.x2 = o.x2 + dx; a.y2 = o.y2 + dy; }
+    else { a.cx = o.cx + dx; a.cy = o.cy + dy; }
+  } else if (drag.kind === 'img') {
+    S.imgX = Math.round(drag.x0 + p.x - drag.p0.x);
+    S.imgY = Math.round(drag.y0 + p.y - drag.p0.y);
+  }
+  draw();
+});
+function endDrag() {
+  if (!drag) return;
+  if (drag.kind === 'new') {
+    const a = drag.a;
+    const tiny = a.t === 'arrow' ? Math.hypot(a.x2 - a.x1, a.y2 - a.y1) < 12 : Math.max(a.rx, a.ry) < 8;
+    if (tiny) { anns.pop(); undo.pop(); sel = -1; }
+    renderList(); renderSwatches();
+  }
+  drag = null;
+  cv.classList.remove('c-move', 'c-grabbing');
+  draw();
+}
+cv.addEventListener('pointerup', endDrag);
+cv.addEventListener('pointercancel', endDrag);
+function hover(p) {
+  if (mode !== 'select') return;
+  cv.classList.remove('c-move', 'c-grab', 'c-handle');
+  if (hitHandle(p)) cv.classList.add('c-handle');
+  else if (hitAnn(p) >= 0) cv.classList.add('c-move');
+  else { const r = imgRect(frame()); if (r && p.x >= r.x && p.x <= r.x + r.w && p.y >= r.y && p.y <= r.y + r.h) cv.classList.add('c-grab'); }
+}
+cv.addEventListener('wheel', e => {
+  if (!e.ctrlKey || !img) return;
+  e.preventDefault();
+  S.imgScale = Math.max(10, Math.min(250, S.imgScale + (e.deltaY < 0 ? 2 : -2)));
+  $('imgScale').value = S.imgScale; $('imgScalev').textContent = S.imgScale + ' %';
+  save(); draw();
+}, { passive: false });
+
+/* ---------- Klávesnice ---------- */
+document.addEventListener('keydown', e => {
+  const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) && document.activeElement.type !== 'range' && document.activeElement.type !== 'checkbox';
+  if (typing) return;
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+    if (undo.length) { anns = JSON.parse(undo.pop()); sel = -1; renderList(); renderSwatches(); draw(); }
+    e.preventDefault(); return;
+  }
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if ((e.key === 'Delete' || e.key === 'Backspace') && anns[sel]) { pushUndo(); anns.splice(sel, 1); select(-1); e.preventDefault(); }
+  else if (e.key === 'Escape') { if (anns[sel]) select(-1); setMode('select'); }
+  else if (e.key === 'v' || e.key === 'V') setMode('select');
+  else if (e.key === 'a' || e.key === 'A') setMode('arrow');
+  else if (e.key === 'c' || e.key === 'C') setMode('circle');
+  else if (anns[sel] && /^Arrow/.test(e.key)) {
+    const st = e.shiftKey ? 10 : 1, a = anns[sel];
+    const dx = e.key === 'ArrowLeft' ? -st : e.key === 'ArrowRight' ? st : 0;
+    const dy = e.key === 'ArrowUp' ? -st : e.key === 'ArrowDown' ? st : 0;
+    if (a.t === 'arrow') { a.x1 += dx; a.x2 += dx; a.y1 += dy; a.y2 += dy; } else { a.cx += dx; a.cy += dy; }
+    draw(); e.preventDefault();
+  }
+});
+
+/* ---------- Snímek ---------- */
+function loadFile(file) {
+  if (!file || !/^image\//.test(file.type)) { toast('Soubor není obrázek', true); return; }
+  const url = URL.createObjectURL(file);
+  const im = new Image();
+  im.onload = () => {
+    img = im; S.imgX = 0; S.imgY = 0; S.imgScale = 100;
+    $('dropText').textContent = file.name || 'Vložený snímek';
+    sync(); save(); draw(); toast('Snímek vložen');
+  };
+  im.onerror = () => toast('Obrázek se nepodařilo načíst', true);
+  im.src = url;
+}
+$('file').addEventListener('change', e => { loadFile(e.target.files[0]); e.target.value = ''; });
+document.addEventListener('paste', e => {
+  const it = [...(e.clipboardData || {}).items || []].find(i => i.type.indexOf('image') === 0);
+  if (it) { loadFile(it.getAsFile()); e.preventDefault(); }
+});
+['dragover', 'dragenter'].forEach(t => document.addEventListener(t, e => { e.preventDefault(); $('drop').classList.add('over'); }));
+['dragleave', 'drop'].forEach(t => document.addEventListener(t, e => { e.preventDefault(); if (t === 'drop' || !e.relatedTarget) $('drop').classList.remove('over'); }));
+document.addEventListener('drop', e => { const f = e.dataTransfer && e.dataTransfer.files[0]; if (f) loadFile(f); });
+$('bFitW').addEventListener('click', () => { S.imgScale = 100; S.imgX = 0; S.imgY = 0; sync(); save(); draw(); });
+$('bCenter').addEventListener('click', () => {
+  const f = frame(), r = imgRect(f); if (!r) return;
+  S.imgX = Math.round((f.contW - 2 * S.pad - r.w) / 2);
+  S.imgY = S.autoH ? 0 : Math.round((f.contH - 2 * S.pad - r.h) / 2);
+  draw();
+});
+$('bClearImg').addEventListener('click', () => { img = null; $('dropText').textContent = 'Vložit snímek'; sync(); draw(); });
+
+/* ---------- Export ---------- */
+function exportCanvas() {
+  const f = frame(), c = document.createElement('canvas');
+  c.width = f.W; c.height = f.H;
+  render(c.getContext('2d'), f, false);
+  return c;
+}
+function fileName() { return (S.fn || 'gisadmin-manual').replace(/[\\/:*?"<>|]+/g, '-') + '.png'; }
+$('bPng').addEventListener('click', () => {
+  exportCanvas().toBlob(b => {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = fileName();
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    toast('PNG staženo');
+  }, 'image/png');
+});
+$('bCopy').addEventListener('click', () => {
+  if (!navigator.clipboard || !window.ClipboardItem) { toast('Prohlížeč nepodporuje kopírování obrázku', true); return; }
+  exportCanvas().toBlob(b => {
+    navigator.clipboard.write([new ClipboardItem({ 'image/png': b })])
+      .then(() => toast('Obrázek zkopírován do schránky'))
+      .catch(() => toast('Kopírování se nezdařilo', true));
+  }, 'image/png');
+});
+$('bClearAnn').addEventListener('click', () => {
+  if (!anns.length) return;
+  pushUndo(); anns = []; select(-1); toast('Šipky a kruhy smazány (Ctrl+Z vrátí)');
+});
+$('bReset').addEventListener('click', () => {
+  if (!confirm('Obnovit výchozí nastavení lišty a plátna? (snímek i šipky zůstanou)')) return;
+  S = Object.assign({}, DEF, { imgX: S.imgX, imgY: S.imgY, imgScale: S.imgScale });
+  sync(); save(); draw();
+});
+
+let tt;
+function toast(msg, err) {
+  const t = $('toast'); t.textContent = msg; t.className = 'toast show' + (err ? ' err' : '');
+  clearTimeout(tt); tt = setTimeout(() => { t.className = 'toast'; }, 2200);
+}
+
+S.imgX = 0; S.imgY = 0;
+sync(); renderList(); draw();
+})();
+</script>
+</body></html>

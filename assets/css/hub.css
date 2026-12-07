@@ -1222,6 +1222,7 @@ h1.brand-title .brand-dot {
 .card.seznam-dz     { --c: #c51f1f; --bg: rgba(197, 31, 31, 0.10); }
 .card.info-obec     { --c: #ca8a04; --bg: rgba(202, 138, 4, 0.12); }
 .card.metodika-dtm  { --c: #103778; --bg: rgba(16, 55, 120, 0.12); }
+.card.manual-img    { --c: #fb923c; --bg: rgba(251, 146, 60, 0.14); }
 
 /* ---- Experimentální nástroje (světlejší barvy, jemná průhlednost, kurzíva, šedé ikony) ---- */
 .card.experimental {
