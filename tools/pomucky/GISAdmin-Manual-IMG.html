@@ -43,6 +43,14 @@ input[type=color]{width:100%;height:30px;border:1px solid var(--bd);border-radiu
 .btn.on{background:var(--o);color:#fff;border-color:var(--o)}
 .btn svg{width:15px;height:15px}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:4px 0 6px}
+.seg.three{grid-template-columns:repeat(3,1fr)}
+.seg.three .btn{padding:6px 4px;font-size:12px}
+.slot-tabs{display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:4px;margin:2px 0 8px}
+.slot-tab{display:flex;align-items:center;justify-content:center;gap:6px;padding:5px 4px;border:1px solid var(--bd);border-radius:var(--r);background:var(--panel);color:var(--muted);font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.slot-tab:hover{color:var(--fg)}
+.slot-tab.on{border-color:var(--o);background:var(--o-light);color:var(--o-fg)}
+.slot-tab i{width:8px;height:8px;border-radius:50%;border:1.5px solid currentColor;flex-shrink:0}
+.slot-tab.has i{background:#16a34a;border-color:#16a34a}
 .btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .hint{font-size:11px;color:var(--muted);margin-top:6px;line-height:1.45}
 .drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1.5px dashed var(--o-soft);border-radius:8px;padding:14px 10px;text-align:center;color:var(--muted);cursor:pointer;background:var(--o-light);transition:border-color .15s}
@@ -61,6 +69,82 @@ input[type=color]{width:100%;height:30px;border:1px solid var(--bd);border-radiu
 .ann-list .del{margin-left:auto;border:none;background:none;color:var(--muted);cursor:pointer;font-size:15px;line-height:1;padding:0 2px}
 .ann-list .del:hover{color:var(--danger)}
 .empty{font-size:11.5px;color:var(--muted);font-style:italic;margin-top:6px}
+/* ---------- Panel: postup, sbalovací sekce ---------- */
+.steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:4px 0 12px;padding:0}
+.steps li{display:flex;align-items:center;justify-content:center;gap:5px;padding:5px 2px;border-radius:999px;background:var(--bg);border:1px solid var(--bd);font-size:11px;font-weight:600;color:var(--muted);cursor:pointer;transition:border-color .15s,color .15s}
+.steps li:hover{border-color:var(--a);color:var(--fg)}
+.steps li span{display:grid;place-items:center;width:17px;height:17px;border-radius:50%;background:var(--a);color:#fff;font-size:10px;font-weight:800}
+.steps li.done{color:var(--fg)}
+.steps li.done span{font-size:0}
+.steps li.done span::after{content:"✓";font-size:11px}
+.sec{--a:#fb923c;--a-bg:rgba(251,146,60,.09);--a-fg:#c2410c;border:1px solid var(--bd);border-left:3px solid var(--a);border-radius:10px;margin-bottom:10px;background:var(--panel);overflow:hidden}
+.s-bar{--a:#3b82f6;--a-bg:rgba(59,130,246,.08);--a-fg:#1d4ed8}
+.s-img{--a:#16a34a;--a-bg:rgba(22,163,74,.08);--a-fg:#15803d}
+.s-ann{--a:#e30613;--a-bg:rgba(227,6,19,.06);--a-fg:#b91c1c}
+.s-canvas{--a:#64748b;--a-bg:rgba(100,116,139,.09);--a-fg:#475569}
+@media (prefers-color-scheme:dark){
+ .s-bar{--a-bg:rgba(59,130,246,.14);--a-fg:#93c5fd}
+ .s-img{--a-bg:rgba(22,163,74,.14);--a-fg:#86efac}
+ .s-ann{--a-bg:rgba(227,6,19,.14);--a-fg:#fca5a5}
+ .s-canvas{--a-bg:rgba(100,116,139,.16);--a-fg:#cbd5e1}}
+.sec>summary{display:flex;align-items:center;gap:10px;padding:9px 10px 9px 11px;cursor:pointer;list-style:none;background:var(--a-bg);user-select:none}
+.sec>summary::-webkit-details-marker{display:none}
+.sec>summary:hover .sec-title{color:var(--a-fg)}
+.sec[open]>summary{border-bottom:1px solid var(--bd)}
+.sec-ico{position:relative;display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--a);color:#fff;flex-shrink:0;box-shadow:0 2px 6px -2px var(--a)}
+.sec-ico svg{width:18px;height:18px}
+.sec-num{position:absolute;right:-6px;bottom:-6px;display:grid;place-items:center;width:17px;height:17px;border-radius:50%;background:var(--panel);color:var(--a-fg);font-size:10px;font-weight:800;box-shadow:0 0 0 1.5px var(--a)}
+.sec-head{flex:1;min-width:0;display:flex;flex-direction:column}
+.sec-title{font-size:13px;font-weight:700;color:var(--fg);transition:color .15s}
+.sec-sum{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chev{width:16px;height:16px;color:var(--muted);flex-shrink:0;transition:transform .2s}
+.sec[open]>summary .chev{transform:rotate(180deg)}
+.sec-body{padding:2px 12px 12px}
+.sub-h{display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--a-fg);margin:12px 0 5px}
+.sub-h>svg{width:13px;height:13px;flex-shrink:0}
+.sub-h .cb.inline{margin:0 0 0 auto;text-transform:none;letter-spacing:0;font-size:11.5px;font-weight:500;color:var(--muted)}
+.badge{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--a);color:#fff;font-size:10px;letter-spacing:0}
+.badge:empty{display:none}
+.field{display:grid;grid-template-columns:22px 1fr 104px;gap:6px;align-items:center;margin-bottom:6px}
+.field-tag{display:grid;place-items:center;width:22px;height:28px;border-radius:5px;background:var(--a-bg);color:var(--a-fg);font-size:11px;font-weight:800}
+.opt-btn{color:var(--fg);border-color:var(--bd)}
+.opt-btn:hover{border-color:var(--o)}
+.tsw{width:14px;height:14px;border-radius:4px;border:1px solid rgba(0,0,0,.18)}
+.btn.on .tsw{border-color:rgba(255,255,255,.8)}
+.cols-ico{width:26px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6}
+.btn.on .cols-ico{fill:rgba(255,255,255,.35)}
+.more{margin-top:12px;border:1px solid var(--bd);border-radius:8px;background:var(--bg)}
+.more>summary{display:flex;align-items:center;gap:7px;padding:7px 10px;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer;list-style:none}
+.more>summary::-webkit-details-marker{display:none}
+.more>summary::after{content:"+";margin-left:auto;font-size:15px;line-height:1}
+.more[open]>summary::after{content:"−"}
+.more>summary:hover{color:var(--fg)}
+.more>summary svg{width:14px;height:14px}
+.more-body{padding:0 10px 10px;border-top:1px solid var(--bd)}
+.icon-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:8px}
+.icon-btns .btn{padding:6px 4px;font-size:11.5px;gap:4px}
+.icon-btns .btn svg{width:14px;height:14px}
+.btn-danger{color:var(--danger);border-color:var(--bd)}
+.btn-danger:hover{background:rgba(198,40,40,.08)}
+#imgTools.is-empty{opacity:.45;pointer-events:none}
+.draw-btns{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.draw-btn{display:flex;align-items:center;gap:8px;padding:8px 9px;border:1.5px solid var(--bd);border-radius:8px;background:var(--panel);color:var(--fg);font:inherit;text-align:left;cursor:pointer;transition:all .15s}
+.draw-btn svg{width:20px;height:20px;color:var(--a);flex-shrink:0}
+.draw-btn span{display:flex;flex-direction:column;font-size:12px;font-weight:700;line-height:1.25}
+.draw-btn small{font-size:10.5px;font-weight:400;color:var(--muted)}
+.draw-btn:hover{border-color:var(--a)}
+.draw-btn.on{background:var(--a);border-color:var(--a);color:#fff}
+.draw-btn.on svg,.draw-btn.on small{color:#fff}
+.tip{display:flex;gap:8px;align-items:flex-start;font-size:11px;color:var(--muted);background:var(--bg);border-radius:7px;padding:7px 9px;margin-top:12px;line-height:1.5}
+.tip>svg{width:15px;height:15px;flex-shrink:0;margin-top:1px;color:var(--a)}
+.tip b{color:var(--fg)}
+kbd{display:inline-block;font:600 10px/1.4 Consolas,monospace;padding:0 4px;border:1px solid var(--bd);border-bottom-width:2px;border-radius:4px;background:var(--panel);color:var(--fg)}
+.fn-row{display:flex;align-items:center;border:1px solid var(--bd);border-radius:var(--r);background:var(--input);overflow:hidden}
+.fn-row input{border:none!important;box-shadow:none!important}
+.fn-row span{padding:0 9px;color:var(--muted);font-size:12px;border-left:1px solid var(--bd);align-self:stretch;display:grid;place-items:center;background:var(--bg)}
+.sec .swatches{margin-bottom:4px}
+.swatches input.sw-custom{width:34px;height:26px;flex:none;padding:1px;border-radius:6px}
+.sec .drop{margin-top:10px}
 /* Náhled */
 #view{display:flex;flex-direction:column;align-items:center;gap:12px;padding:18px 96px 28px 28px;min-width:0;background:repeating-conic-gradient(#e6e9e3 0% 25%,#f1f3ef 0% 50%) 0 0/20px 20px}
 @media (prefers-color-scheme:dark){#view{background:repeating-conic-gradient(#15191b 0% 25%,#1b2023 0% 50%) 0 0/20px 20px}}
@@ -89,90 +173,162 @@ input[type=color]{width:100%;height:30px;border:1px solid var(--bd);border-radiu
   <div><h1>GISAdmin Manuál IMG</h1><div class="sub">Obrázky do manuálu: lišta s popisky, snímek a šipky</div></div>
  </header>
 
- <!-- ===== LIŠTA ===== -->
- <section class="card">
-  <div class="card-title">Horní lišta</div>
-  <div class="seg" id="themeSeg">
-   <button type="button" class="btn on" data-theme="light">Světlá</button>
-   <button type="button" class="btn" data-theme="dark">Tmavá</button>
-  </div>
-  <label class="cb"><input type="checkbox" id="twoCells" checked> Dvě buňky</label>
-  <label for="t1">Levá buňka</label>
-  <div class="cell-row"><input type="text" id="t1"><select id="i1" title="Ikona za textem"></select></div>
-  <div id="cell2">
-   <label for="t2">Pravá buňka</label>
-   <div class="cell-row"><input type="text" id="t2"><select id="i2" title="Ikona za textem"></select></div>
-  </div>
-  <div class="row3">
-   <div><label for="cBand">Lišta</label><input type="color" id="cBand"></div>
-   <div><label for="cPill">Buňky</label><input type="color" id="cPill"></div>
-   <div><label for="cText">Text</label><input type="color" id="cText"></div>
-  </div>
-  <div class="lbl-row"><label for="bandH">Výška lišty</label><b id="bandHv"></b></div>
-  <input type="range" id="bandH" min="60" max="180" step="2">
-  <div class="lbl-row"><label for="fontSize">Velikost písma</label><b id="fontSizev"></b></div>
-  <input type="range" id="fontSize" min="14" max="44">
-  <div class="lbl-row"><label for="pillW">Šířka buněk</label><b id="pillWv"></b></div>
-  <input type="range" id="pillW" min="40" max="96">
- </section>
+ <!-- Postup ve 4 krocích -->
+ <ol class="steps" aria-label="Postup">
+  <li style="--a:#3b82f6"><span>1</span>Lišta</li>
+  <li style="--a:#16a34a"><span>2</span>Snímek</li>
+  <li style="--a:#e30613"><span>3</span>Šipky</li>
+  <li style="--a:#fb923c"><span>4</span>PNG</li>
+ </ol>
 
- <!-- ===== SNÍMEK ===== -->
- <section class="card">
-  <div class="card-title">Snímek obrazovky <span class="opt">PNG / JPG / WebP</span></div>
-  <label class="drop" id="drop">
-   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-   <b id="dropText">Vložit snímek</b>
-   <small>přetažením, kliknutím nebo Ctrl+V</small>
-   <input type="file" id="file" accept="image/*">
-  </label>
-  <div class="lbl-row"><label for="imgScale">Velikost</label><b id="imgScalev"></b></div>
-  <input type="range" id="imgScale" min="10" max="250">
-  <div class="btns">
-   <button type="button" class="btn" id="bFitW" title="Roztáhnout na šířku obsahu">Na šířku</button>
-   <button type="button" class="btn" id="bCenter" title="Vycentrovat snímek">Vycentrovat</button>
-   <button type="button" class="btn" id="bClearImg" title="Odebrat snímek">Odebrat</button>
-  </div>
-  <div class="hint">Snímek posunete tažením v náhledu (nástroj <b>Výběr</b>), velikost i kolečkem myši s Ctrl.</div>
- </section>
+ <!-- ===== 1. LIŠTA ===== -->
+ <details class="sec s-bar" data-sec="bar" open>
+  <summary>
+   <span class="sec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="6" y1="6.5" x2="10" y2="6.5"/><line x1="14" y1="6.5" x2="18" y2="6.5"/></svg><b class="sec-num">1</b></span>
+   <span class="sec-head"><span class="sec-title">Horní lišta</span><span class="sec-sum" id="sumBar"></span></span>
+   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+  </summary>
+  <div class="sec-body">
+   <div class="sub-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>Varianta</div>
+   <div class="seg" id="themeSeg">
+    <button type="button" class="btn opt-btn on" data-theme="light"><i class="tsw" style="background:#e3ecfb"></i>Světlá</button>
+    <button type="button" class="btn opt-btn" data-theme="dark"><i class="tsw" style="background:#1e3358"></i>Tmavá</button>
+   </div>
 
- <!-- ===== ŠIPKY A KRUHY ===== -->
- <section class="card">
-  <div class="card-title">Šipky a kruhy <span class="opt" id="annCount"></span></div>
-  <label>Barva</label>
-  <div class="swatches" id="swatches"></div>
-  <div class="lbl-row"><label for="strokeW">Tloušťka čáry</label><b id="strokeWv"></b></div>
-  <input type="range" id="strokeW" min="2" max="20">
-  <label class="cb"><input type="checkbox" id="annShadow"> Jemný stín pod šipkami</label>
-  <ul class="ann-list" id="annList"></ul>
-  <div class="empty" id="annEmpty">Zatím nic – zvolte nahoře nad náhledem <b>Šipka</b> nebo <b>Kruh</b> a táhněte myší.</div>
-  <div class="hint">Klik = výběr, táhnutí = posun, úchyty = změna. <b>Delete</b> smaže, <b>Ctrl+Z</b> vrátí.</div>
- </section>
+   <div class="sub-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>Texty v buňkách
+    <label class="cb inline"><input type="checkbox" id="twoCells" checked> dvě buňky</label></div>
+   <div class="field">
+    <span class="field-tag">L</span>
+    <input type="text" id="t1" aria-label="Levá buňka" placeholder="Text levé buňky">
+    <select id="i1" title="Ikona za textem" aria-label="Ikona levé buňky"></select>
+   </div>
+   <div class="field" id="cell2">
+    <span class="field-tag">P</span>
+    <input type="text" id="t2" aria-label="Pravá buňka" placeholder="Text pravé buňky">
+    <select id="i2" title="Ikona za textem" aria-label="Ikona pravé buňky"></select>
+   </div>
 
- <!-- ===== PLÁTNO ===== -->
- <section class="card">
-  <div class="card-title">Plátno a rámeček</div>
-  <div class="row">
-   <div><label for="cw">Šířka (px)</label><input type="number" id="cw" min="600" max="5000" step="10"></div>
-   <div><label for="ch">Výška (px)</label><input type="number" id="ch" min="300" max="5000" step="10"></div>
+   <details class="more">
+    <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>Barvy a rozměry lišty</summary>
+    <div class="more-body">
+     <div class="row3">
+      <div><label for="cBand">Lišta</label><input type="color" id="cBand"></div>
+      <div><label for="cPill">Buňky</label><input type="color" id="cPill"></div>
+      <div><label for="cText">Text</label><input type="color" id="cText"></div>
+     </div>
+     <div class="lbl-row"><label for="bandH">Výška lišty</label><b id="bandHv"></b></div>
+     <input type="range" id="bandH" min="60" max="180" step="2">
+     <div class="lbl-row"><label for="fontSize">Velikost písma</label><b id="fontSizev"></b></div>
+     <input type="range" id="fontSize" min="14" max="44">
+     <div class="lbl-row"><label for="pillW">Šířka buněk</label><b id="pillWv"></b></div>
+     <input type="range" id="pillW" min="40" max="96">
+    </div>
+   </details>
   </div>
-  <label class="cb"><input type="checkbox" id="autoH"> Výška podle snímku</label>
-  <div class="row">
-   <div><label for="cContent">Pozadí obsahu</label><input type="color" id="cContent"></div>
-   <div><label for="cBorder">Okraj rámečku</label><input type="color" id="cBorder"></div>
-  </div>
-  <div class="lbl-row"><label for="pad">Odsazení snímku</label><b id="padv"></b></div>
-  <input type="range" id="pad" min="0" max="120">
-  <div class="lbl-row"><label for="radius">Zaoblení rámečku</label><b id="radiusv"></b></div>
-  <input type="range" id="radius" min="0" max="80">
-  <label class="cb"><input type="checkbox" id="shadow"> Stín rámečku</label>
-  <label class="cb"><input type="checkbox" id="transparent"> Průhledné pozadí kolem (PNG)</label>
- </section>
+ </details>
 
- <section class="card">
-  <div class="card-title">Export</div>
-  <label for="fn">Název souboru</label>
-  <input type="text" id="fn">
- </section>
+ <!-- ===== 2. SNÍMKY ===== -->
+ <details class="sec s-img" data-sec="img" open>
+  <summary>
+   <span class="sec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2.5"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><b class="sec-num">2</b></span>
+   <span class="sec-head"><span class="sec-title">Snímky obrazovky</span><span class="sec-sum" id="sumImg"></span></span>
+   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+  </summary>
+  <div class="sec-body">
+   <div class="sub-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/><line x1="15" y1="4" x2="15" y2="20"/></svg>Rozložení</div>
+   <div class="seg three" id="colsSeg">
+    <button type="button" class="btn opt-btn" data-cols="1" title="Jeden snímek"><svg class="cols-ico" viewBox="0 0 30 18"><rect x="1" y="1" width="28" height="16" rx="2"/></svg>1</button>
+    <button type="button" class="btn opt-btn" data-cols="2" title="Dva snímky vedle sebe"><svg class="cols-ico" viewBox="0 0 30 18"><rect x="1" y="1" width="13" height="16" rx="2"/><rect x="16" y="1" width="13" height="16" rx="2"/></svg>2</button>
+    <button type="button" class="btn opt-btn" data-cols="3" title="Tři snímky vedle sebe"><svg class="cols-ico" viewBox="0 0 30 18"><rect x="1" y="1" width="8" height="16" rx="2"/><rect x="11" y="1" width="8" height="16" rx="2"/><rect x="21" y="1" width="8" height="16" rx="2"/></svg>3</button>
+   </div>
+   <div id="slotBox">
+    <div class="sub-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Upravujete sloupec</div>
+    <div class="slot-tabs" id="slotTabs"></div>
+   </div>
+   <label class="drop" id="drop">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+    <b id="dropText">Vložit snímek</b>
+    <small><kbd>Ctrl</kbd>+<kbd>V</kbd>, přetažení nebo klik</small>
+    <input type="file" id="file" accept="image/*" multiple>
+   </label>
+   <div id="imgTools">
+    <div class="lbl-row"><label for="imgScale">Velikost snímku</label><b id="imgScalev"></b></div>
+    <input type="range" id="imgScale" min="10" max="250">
+    <div class="icon-btns">
+     <button type="button" class="btn" id="bFitW" title="Roztáhnout na šířku sloupce"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="7 8 3 12 7 16"/><polyline points="17 8 21 12 17 16"/><line x1="3" y1="12" x2="21" y2="12"/></svg>Na šířku</button>
+     <button type="button" class="btn" id="bCenter" title="Vycentrovat snímek ve sloupci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/></svg>Na střed</button>
+     <button type="button" class="btn btn-danger" id="bClearImg" title="Odebrat snímek ze sloupce"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>Odebrat</button>
+    </div>
+   </div>
+   <div id="gapBox">
+    <div class="lbl-row"><label for="gap">Mezera mezi sloupci</label><b id="gapv"></b></div>
+    <input type="range" id="gap" min="0" max="120" step="2">
+   </div>
+   <div class="tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
+    <span>Snímek posunete <b>tažením</b> v náhledu, zvětšíte <kbd>Ctrl</kbd>+kolečko. Další vložený snímek jde do dalšího volného sloupce.</span></div>
+  </div>
+ </details>
+
+ <!-- ===== 3. ŠIPKY A KRUHY ===== -->
+ <details class="sec s-ann" data-sec="ann" open>
+  <summary>
+   <span class="sec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="20" x2="13" y2="11"/><polyline points="7.5 11 13 11 13 16.5"/><circle cx="17" cy="7" r="4"/></svg><b class="sec-num">3</b></span>
+   <span class="sec-head"><span class="sec-title">Šipky a kruhy</span><span class="sec-sum" id="sumAnn"></span></span>
+   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+  </summary>
+  <div class="sec-body">
+   <div class="draw-btns">
+    <button type="button" class="draw-btn" data-mode="arrow" title="Kreslit šipku (A)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="19" x2="19" y2="5"/><polyline points="9 5 19 5 19 15"/></svg><span>Přidat šipku<small>táhněte v náhledu</small></span></button>
+    <button type="button" class="draw-btn" data-mode="circle" title="Kreslit kruh (C)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="8.5"/></svg><span>Přidat kruh<small>Shift = elipsa</small></span></button>
+   </div>
+   <div class="sub-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 2a10 10 0 0 0 0 20c.9 0 1.7-.7 1.7-1.7 0-.4-.2-.8-.4-1.1a1.7 1.7 0 0 1 1.3-2.8H16a6 6 0 0 0 6-6C22 6 17.5 2 12 2z"/></svg>Barva a tloušťka</div>
+   <div class="swatches" id="swatches"></div>
+   <div class="lbl-row"><label for="strokeW">Tloušťka čáry</label><b id="strokeWv"></b></div>
+   <input type="range" id="strokeW" min="2" max="20">
+   <label class="cb"><input type="checkbox" id="annShadow"> Jemný stín pod šipkami</label>
+   <div class="sub-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>Přidané <span class="badge" id="annCount"></span></div>
+   <ul class="ann-list" id="annList"></ul>
+   <div class="empty" id="annEmpty">Zatím žádná šipka ani kruh.</div>
+   <div class="tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><line x1="6" y1="10" x2="6.01" y2="10"/><line x1="10" y1="10" x2="10.01" y2="10"/><line x1="14" y1="10" x2="14.01" y2="10"/><line x1="18" y1="10" x2="18.01" y2="10"/><line x1="7" y1="14" x2="17" y2="14"/></svg>
+    <span>Klikem vyberete, tažením posunete, úchyty upravíte. <kbd>Del</kbd> smaže, <kbd>Ctrl</kbd>+<kbd>Z</kbd> vrátí, <kbd>Esc</kbd> ukončí kreslení.</span></div>
+  </div>
+ </details>
+
+ <!-- ===== 4. PLÁTNO A EXPORT ===== -->
+ <details class="sec s-canvas" data-sec="canvas">
+  <summary>
+   <span class="sec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><b class="sec-num">4</b></span>
+   <span class="sec-head"><span class="sec-title">Plátno a export</span><span class="sec-sum" id="sumCanvas"></span></span>
+   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+  </summary>
+  <div class="sec-body">
+   <div class="sub-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Název souboru</div>
+   <div class="fn-row"><input type="text" id="fn" aria-label="Název souboru"><span>.png</span></div>
+   <div class="sub-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>Rozměr obrázku</div>
+   <div class="row">
+    <div><label for="cw">Šířka (px)</label><input type="number" id="cw" min="600" max="5000" step="10"></div>
+    <div><label for="ch">Výška (px)</label><input type="number" id="ch" min="300" max="5000" step="10"></div>
+   </div>
+   <label class="cb"><input type="checkbox" id="autoH"> Výška podle snímku</label>
+   <details class="more">
+    <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/></svg>Rámeček a pozadí</summary>
+    <div class="more-body">
+     <div class="row">
+      <div><label for="cContent">Pozadí obsahu</label><input type="color" id="cContent"></div>
+      <div><label for="cBorder">Okraj rámečku</label><input type="color" id="cBorder"></div>
+     </div>
+     <div class="lbl-row"><label for="pad">Odsazení snímku</label><b id="padv"></b></div>
+     <input type="range" id="pad" min="0" max="120">
+     <div class="lbl-row"><label for="radius">Zaoblení rámečku</label><b id="radiusv"></b></div>
+     <input type="range" id="radius" min="0" max="80">
+     <label class="cb"><input type="checkbox" id="shadow"> Stín rámečku</label>
+     <label class="cb"><input type="checkbox" id="transparent"> Průhledné pozadí kolem (PNG)</label>
+    </div>
+   </details>
+   <div class="tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+    <span>Stažení PNG a kopírování do schránky najdete v <b>oranžových tlačítkách vpravo</b> od náhledu.</span></div>
+  </div>
+ </details>
 </aside>
 
 <main id="view">
@@ -243,14 +399,16 @@ const DEF = Object.assign({
   t1: 'gisadmin.atomicon.cz', i1: 'none',
   t2: 'Uživatelský profil', i2: 'user',
   bandH: 96, fontSize: 26, pillW: 82,
-  imgScale: 100, imgX: 0, imgY: 0,
+  cols: 1, gap: 24,
   color: '#e30613', strokeW: 6, annShadow: false,
   cw: 2000, ch: 1240, autoH: true, pad: 30, radius: 40, shadow: true, transparent: true,
   fn: 'gisadmin-manual'
 }, THEMES.light);
 
 let S = load();
-let img = null;              // vložený snímek (HTMLImageElement)
+// Sloupce se snímky: každý má vlastní obrázek, velikost (% šířky sloupce) a posun
+const slots = [0, 1, 2].map(() => ({ img: null, name: '', scale: 100, x: 0, y: 0 }));
+let active = 0;              // upravovaný sloupec
 let anns = [];               // anotace: {t:'arrow',x1,y1,x2,y2,c,w} | {t:'circle',cx,cy,rx,ry,c,w}
 let sel = -1;                // index vybrané anotace
 let mode = 'select';
@@ -262,8 +420,7 @@ function load() {
   catch (e) { return Object.assign({}, DEF); }
 }
 function save() {
-  const o = Object.assign({}, S); delete o.imgX; delete o.imgY;
-  try { localStorage.setItem(STORE, JSON.stringify(o)); } catch (e) { /* plné úložiště – ignorovat */ }
+  try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (e) { /* plné úložiště – ignorovat */ }
 }
 
 /* ---------- Geometrie ---------- */
@@ -271,20 +428,44 @@ function frame() {
   const W = S.cw, m = 14;                      // okraj kolem rámečku (místo pro stín)
   const cardX = m, cardY = m, cardW = W - 2 * m;
   const contX = cardX, contY = cardY + S.bandH, contW = cardW;
+  const sw = slotW(contW);
   let H = S.ch;
-  if (S.autoH && img) {
-    const ih = img.naturalHeight * (contW - 2 * S.pad) / img.naturalWidth * S.imgScale / 100;
-    H = Math.round(contY + S.pad * 2 + ih + m + Math.max(0, S.imgY));
+  if (S.autoH && anyImg()) {
+    let mh = 0;
+    for (let i = 0; i < S.cols; i++) {
+      const s = slots[i];
+      if (s.img) mh = Math.max(mh, s.img.naturalHeight * sw / s.img.naturalWidth * s.scale / 100 + Math.max(0, s.y));
+    }
+    H = Math.round(contY + S.pad * 2 + mh + m);
     H = Math.max(300, Math.min(6000, H));
   }
   const cardH = H - 2 * m;
   return { W, H, m, cardX, cardY, cardW, cardH, contX, contY, contW, contH: cardY + cardH - contY };
 }
-function imgRect(f) {
-  if (!img) return null;
-  const w = (f.contW - 2 * S.pad) * S.imgScale / 100;
-  const h = w * img.naturalHeight / img.naturalWidth;
-  return { x: f.contX + S.pad + S.imgX, y: f.contY + S.pad + S.imgY, w, h };
+function anyImg() { for (let i = 0; i < S.cols; i++) if (slots[i].img) return true; return false; }
+function slotW(contW) { return (contW - 2 * S.pad - S.gap * (S.cols - 1)) / S.cols; }
+function slotRect(f, i) {
+  const w = slotW(f.contW);
+  return { x: f.contX + S.pad + i * (w + S.gap), y: f.contY + S.pad, w, h: f.contH - 2 * S.pad };
+}
+function imgRect(f, i) {
+  const s = slots[i];
+  if (!s || !s.img) return null;
+  const sr = slotRect(f, i);
+  const w = sr.w * s.scale / 100;
+  const h = w * s.img.naturalHeight / s.img.naturalWidth;
+  return { x: sr.x + s.x, y: sr.y + s.y, w, h };
+}
+// Sloupec pod bodem (včetně poloviny mezery a odsazení kolem)
+function slotAt(p, f) {
+  if (p.y < f.contY || p.y > f.cardY + f.cardH) return -1;
+  for (let i = 0; i < S.cols; i++) {
+    const sr = slotRect(f, i);
+    const l = i === 0 ? f.contX : sr.x - S.gap / 2;
+    const r = i === S.cols - 1 ? f.contX + f.contW : sr.x + sr.w + S.gap / 2;
+    if (p.x >= l && p.x <= r) return i;
+  }
+  return -1;
 }
 
 /* ---------- Kreslení ---------- */
@@ -349,19 +530,34 @@ function render(c, f, ui) {
   // Obsah (oříznutý do rámečku)
   c.save();
   rr(c, f.cardX, f.cardY, f.cardW, f.cardH, S.radius); c.clip();
-  const r = imgRect(f);
-  if (r) {
-    c.imageSmoothingQuality = 'high';
-    c.drawImage(img, r.x, r.y, r.w, r.h);
-  } else if (ui) {
-    c.fillStyle = 'rgba(148,163,184,.12)';
-    c.fillRect(f.contX + S.pad, f.contY + S.pad, f.contW - 2 * S.pad, f.contH - 2 * S.pad);
-    c.setLineDash([16, 12]); c.lineWidth = 3; c.strokeStyle = 'rgba(148,163,184,.7)';
-    c.strokeRect(f.contX + S.pad, f.contY + S.pad, f.contW - 2 * S.pad, f.contH - 2 * S.pad);
-    c.setLineDash([]);
-    c.fillStyle = '#94a3b8'; c.textAlign = 'center'; c.textBaseline = 'middle';
-    c.font = `600 ${Math.round(f.W / 40)}px ${FONT}`;
-    c.fillText('Sem vložte snímek obrazovky (Ctrl+V nebo přetažení)', f.W / 2, f.contY + f.contH / 2);
+  for (let i = 0; i < S.cols; i++) {
+    const sr = slotRect(f, i), r = imgRect(f, i);
+    const multi = S.cols > 1;
+    if (r) {
+      c.save();
+      if (multi) { c.beginPath(); c.rect(sr.x, sr.y, sr.w, sr.h); c.clip(); }
+      c.imageSmoothingQuality = 'high';
+      c.drawImage(slots[i].img, r.x, r.y, r.w, r.h);
+      c.restore();
+    } else if (ui) {
+      const on = multi && i === active;
+      c.fillStyle = on ? 'rgba(251,146,60,.10)' : 'rgba(148,163,184,.12)';
+      c.fillRect(sr.x, sr.y, sr.w, sr.h);
+      c.setLineDash([16, 12]); c.lineWidth = 3; c.strokeStyle = on ? 'rgba(251,146,60,.9)' : 'rgba(148,163,184,.7)';
+      c.strokeRect(sr.x, sr.y, sr.w, sr.h);
+      c.setLineDash([]);
+      c.fillStyle = on ? '#ea6c10' : '#94a3b8'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      const cx = sr.x + sr.w / 2, cy = sr.y + sr.h / 2;
+      if (multi) {
+        c.font = `700 ${Math.round(f.W / 45)}px ${FONT}`;
+        c.fillText('Snímek ' + (i + 1), cx, cy - f.W / 70);
+        c.font = `400 ${Math.round(f.W / 75)}px ${FONT}`;
+        c.fillText('Ctrl+V, přetažení nebo dvojklik', cx, cy + f.W / 70);
+      } else {
+        c.font = `600 ${Math.round(f.W / 40)}px ${FONT}`;
+        c.fillText('Sem vložte snímek obrazovky (Ctrl+V nebo přetažení)', cx, cy);
+      }
+    }
   }
   // Lišta
   c.fillStyle = S.cBand;
@@ -385,6 +581,12 @@ function render(c, f, ui) {
     a.t === 'arrow' ? drawArrow(c, a) : drawCircle(c, a);
     c.restore();
   });
+  // Rámeček upravovaného sloupce se snímkem (jen v náhledu, při více sloupcích)
+  if (ui && S.cols > 1 && slots[active].img && !anns[sel]) {
+    const sr = slotRect(f, active);
+    c.save(); c.setLineDash([14, 10]); c.lineWidth = 3; c.strokeStyle = 'rgba(251,146,60,.95)';
+    c.strokeRect(sr.x - 1.5, sr.y - 1.5, sr.w + 3, sr.h + 3); c.restore();
+  }
   // Úchyty vybrané anotace (jen v náhledu)
   if (ui && anns[sel]) {
     const hr = Math.max(8, f.W / 180);
@@ -405,12 +607,13 @@ function draw() {
     if (cv.height !== f.H) cv.height = f.H;
     render(ctx, f, true);
     $('sizeInfo').textContent = f.W + ' × ' + f.H + ' px';
+    summaries(f);
     if (S.autoH) $('ch').value = f.H;
   });
 }
 
 /* ---------- Ovládací prvky ---------- */
-const RANGES = { bandH: 'px', fontSize: 'px', pillW: ' %', imgScale: ' %', strokeW: 'px', pad: 'px', radius: 'px' };
+const RANGES = { bandH: 'px', fontSize: 'px', pillW: ' %', strokeW: 'px', pad: 'px', radius: 'px', gap: 'px' };
 function fillIcons(sel) {
   sel.innerHTML = Object.keys(ICONS).map(k => `<option value="${k}">${ICONS[k].n}</option>`).join('');
 }
@@ -422,7 +625,17 @@ function sync() {
   ['autoH', 'shadow', 'transparent', 'annShadow'].forEach(k => { $(k).checked = !!S[k]; });
   $('twoCells').checked = S.two;
   $('cell2').style.display = S.two ? '' : 'none';
-  $('ch').disabled = S.autoH && !!img;
+  $('ch').disabled = S.autoH && anyImg();
+  if (active >= S.cols) active = S.cols - 1;
+  document.querySelectorAll('#colsSeg .btn').forEach(b => b.classList.toggle('on', +b.dataset.cols === S.cols));
+  $('slotBox').style.display = $('gapBox').style.display = S.cols > 1 ? '' : 'none';
+  const tabs = $('slotTabs'); tabs.style.setProperty('--n', S.cols);
+  tabs.innerHTML = slots.slice(0, S.cols).map((s, i) =>
+    `<button type="button" class="slot-tab${i === active ? ' on' : ''}${s.img ? ' has' : ''}" data-slot="${i}" title="${s.img ? esc(s.name) : 'prázdný'}"><i></i>${i + 1}. sloupec</button>`).join('');
+  const s = slots[active];
+  $('dropText').textContent = s.img ? s.name : (S.cols > 1 ? 'Vložit snímek do ' + (active + 1) + '. sloupce' : 'Vložit snímek');
+  $('imgScale').value = s.scale; $('imgScalev').textContent = s.scale + ' %';
+  $('imgTools').classList.toggle('is-empty', !s.img);
   document.querySelectorAll('#themeSeg .btn').forEach(b => b.classList.toggle('on', b.dataset.theme === S.theme));
   renderSwatches();
 }
@@ -445,6 +658,20 @@ Object.keys(RANGES).forEach(k => bind(k, k, true));
   const v = Math.max(300, Math.min(6000, Number($(k).value) || DEF[k]));
   S[k] = v; $(k).value = v; save(); draw();
 }));
+$('imgScale').addEventListener('input', () => {
+  slots[active].scale = Number($('imgScale').value) || 100;
+  $('imgScalev').textContent = slots[active].scale + ' %'; draw();
+});
+$('colsSeg').addEventListener('click', e => {
+  const b = e.target.closest('[data-cols]'); if (!b) return;
+  S.cols = +b.dataset.cols;
+  // Při přidání sloupců rovnou nabídnout první prázdný
+  if (active < S.cols && slots[active].img) for (let i = 0; i < S.cols; i++) if (!slots[i].img) { active = i; break; }
+  sync(); save(); draw();
+});
+$('slotTabs').addEventListener('click', e => { const b = e.target.closest('[data-slot]'); if (b) setActive(+b.dataset.slot); });
+function setActive(i) { if (i === active) return; active = i; sync(); draw(); }
+function esc(t) { return String(t).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]); }
 $('autoH').addEventListener('change', () => { S.autoH = $('autoH').checked; if (!S.autoH) S.ch = frame().H; sync(); save(); draw(); });
 $('twoCells').addEventListener('change', () => { S.two = $('twoCells').checked; sync(); save(); draw(); });
 $('themeSeg').addEventListener('click', e => {
@@ -477,7 +704,7 @@ function renderList() {
     return `<li data-i="${i}" class="${i === sel ? 'on' : ''}"><span class="dot" style="background:${a.c}"></span>${name}<button type="button" class="del" data-del="${i}" title="Smazat">×</button></li>`;
   }).join('');
   $('annEmpty').style.display = anns.length ? 'none' : '';
-  $('annCount').textContent = anns.length ? anns.length + '×' : '';
+  $('annCount').textContent = anns.length || '';
 }
 $('annList').addEventListener('click', e => {
   const d = e.target.closest('[data-del]');
@@ -494,10 +721,46 @@ function pushUndo() { undo.push(JSON.stringify(anns)); if (undo.length > 60) und
 /* ---------- Režimy ---------- */
 function setMode(m) {
   mode = m;
-  document.querySelectorAll('.tool').forEach(b => b.classList.toggle('on', b.dataset.mode === m));
+  document.querySelectorAll('.tool, .draw-btn').forEach(b => b.classList.toggle('on', b.dataset.mode === m));
   cv.className = m === 'select' ? '' : 'm-' + m;
 }
 document.querySelector('.toolbar').addEventListener('click', e => { const b = e.target.closest('[data-mode]'); if (b) setMode(b.dataset.mode); });
+// Tlačítka kreslení v panelu: opakovaný klik kreslení vypne
+document.querySelector('.draw-btns').addEventListener('click', e => {
+  const b = e.target.closest('[data-mode]'); if (b) setMode(mode === b.dataset.mode ? 'select' : b.dataset.mode);
+});
+
+/* ---------- Sekce panelu: stav sbalení, souhrny, postup ---------- */
+const SEC_KEY = 'gisadmin-manual-img-sec';
+try {
+  const st = JSON.parse(localStorage.getItem(SEC_KEY) || '{}');
+  document.querySelectorAll('.sec').forEach(d => { if (d.dataset.sec in st) d.open = st[d.dataset.sec]; });
+} catch (e) { /* ignorovat */ }
+document.querySelectorAll('.sec').forEach(d => d.addEventListener('toggle', () => {
+  const st = {}; document.querySelectorAll('.sec').forEach(x => { st[x.dataset.sec] = x.open; });
+  try { localStorage.setItem(SEC_KEY, JSON.stringify(st)); } catch (e) { /* ignorovat */ }
+}));
+document.querySelector('.steps').addEventListener('click', e => {
+  const li = e.target.closest('li'); if (!li) return;
+  const i = [...li.parentNode.children].indexOf(li);
+  if (i === 3) { toast('Stáhněte PNG oranžovým tlačítkem vpravo od náhledu'); return; }
+  const d = document.querySelectorAll('.sec')[i];
+  d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+function plural(n, one, few, many) { return n + ' ' + (n === 1 ? one : n >= 2 && n <= 4 ? few : many); }
+function summaries(f) {
+  const short = t => (t || '–').length > 22 ? t.slice(0, 21) + '…' : (t || '–');
+  $('sumBar').textContent = (S.theme === 'dark' ? 'Tmavá' : 'Světlá') + ' · ' + short(S.t1) + (S.two ? ' | ' + short(S.t2) : '');
+  let n = 0; for (let i = 0; i < S.cols; i++) if (slots[i].img) n++;
+  $('sumImg').textContent = plural(S.cols, 'sloupec', 'sloupce', 'sloupců') + ' · ' + (n ? 'vloženo ' + n + ' z ' + S.cols : 'zatím bez snímku');
+  const nA = anns.filter(a => a.t === 'arrow').length, nC = anns.length - nA;
+  $('sumAnn').textContent = anns.length ? [nA && plural(nA, 'šipka', 'šipky', 'šipek'), nC && plural(nC, 'kruh', 'kruhy', 'kruhů')].filter(Boolean).join(', ') : 'zatím nic – volitelné';
+  $('sumCanvas').textContent = f.W + ' × ' + f.H + ' px · ' + fileName();
+  const steps = document.querySelectorAll('.steps li');
+  steps[0].classList.add('done');
+  steps[1].classList.toggle('done', n > 0);
+  steps[2].classList.toggle('done', anns.length > 0);
+}
 
 /* ---------- Myš na plátně ---------- */
 function pt(e) {
@@ -551,9 +814,11 @@ cv.addEventListener('pointerdown', e => {
     cv.classList.add('c-move'); return;
   }
   if (sel !== -1) select(-1);
-  const r = imgRect(frame());
-  if (r && p.x >= r.x && p.x <= r.x + r.w && p.y >= r.y && p.y <= r.y + r.h) {
-    drag = { kind: 'img', p0: p, x0: S.imgX, y0: S.imgY };
+  const f = frame(), si = slotAt(p, f);
+  if (si < 0) return;
+  setActive(si);
+  if (slots[si].img) {
+    drag = { kind: 'img', s: slots[si], p0: p, x0: slots[si].x, y0: slots[si].y };
     cv.classList.add('c-grabbing');
   }
 });
@@ -578,8 +843,8 @@ cv.addEventListener('pointermove', e => {
     if (a.t === 'arrow') { a.x1 = o.x1 + dx; a.y1 = o.y1 + dy; a.x2 = o.x2 + dx; a.y2 = o.y2 + dy; }
     else { a.cx = o.cx + dx; a.cy = o.cy + dy; }
   } else if (drag.kind === 'img') {
-    S.imgX = Math.round(drag.x0 + p.x - drag.p0.x);
-    S.imgY = Math.round(drag.y0 + p.y - drag.p0.y);
+    drag.s.x = Math.round(drag.x0 + p.x - drag.p0.x);
+    drag.s.y = Math.round(drag.y0 + p.y - drag.p0.y);
   }
   draw();
 });
@@ -602,15 +867,25 @@ function hover(p) {
   cv.classList.remove('c-move', 'c-grab', 'c-handle');
   if (hitHandle(p)) cv.classList.add('c-handle');
   else if (hitAnn(p) >= 0) cv.classList.add('c-move');
-  else { const r = imgRect(frame()); if (r && p.x >= r.x && p.x <= r.x + r.w && p.y >= r.y && p.y <= r.y + r.h) cv.classList.add('c-grab'); }
+  else { const si = slotAt(p, frame()); if (si >= 0 && slots[si].img) cv.classList.add('c-grab'); }
 }
 cv.addEventListener('wheel', e => {
-  if (!e.ctrlKey || !img) return;
+  if (!e.ctrlKey) return;
+  const si = slotAt(pt(e), frame());
+  if (si < 0 || !slots[si].img) return;
   e.preventDefault();
-  S.imgScale = Math.max(10, Math.min(250, S.imgScale + (e.deltaY < 0 ? 2 : -2)));
-  $('imgScale').value = S.imgScale; $('imgScalev').textContent = S.imgScale + ' %';
-  save(); draw();
+  const s = slots[si];
+  s.scale = Math.max(10, Math.min(250, s.scale + (e.deltaY < 0 ? 2 : -2)));
+  if (si !== active) { active = si; sync(); }
+  else { $('imgScale').value = s.scale; $('imgScalev').textContent = s.scale + ' %'; }
+  draw();
 }, { passive: false });
+cv.addEventListener('dblclick', e => {
+  if (mode !== 'select') return;
+  const si = slotAt(pt(e), frame());
+  if (si < 0 || slots[si].img) return;
+  setActive(si); $('file').click();
+});
 
 /* ---------- Klávesnice ---------- */
 document.addEventListener('keydown', e => {
@@ -636,34 +911,61 @@ document.addEventListener('keydown', e => {
 });
 
 /* ---------- Snímek ---------- */
-function loadFile(file) {
-  if (!file || !/^image\//.test(file.type)) { toast('Soubor není obrázek', true); return; }
-  const url = URL.createObjectURL(file);
-  const im = new Image();
-  im.onload = () => {
-    img = im; S.imgX = 0; S.imgY = 0; S.imgScale = 100;
-    $('dropText').textContent = file.name || 'Vložený snímek';
-    sync(); save(); draw(); toast('Snímek vložen');
-  };
-  im.onerror = () => toast('Obrázek se nepodařilo načíst', true);
-  im.src = url;
+// Načte obrázky: první do sloupce start, další do dalších volných sloupců
+// (při více souborech se počet sloupců případně zvýší, max. 3)
+function loadFiles(files, start) {
+  files = [...files].filter(f => f && /^image\//.test(f.type)).slice(0, 3);
+  if (!files.length) { toast('Soubor není obrázek', true); return; }
+  if (start == null) start = active;
+  if (files.length > 1 && S.cols < Math.min(3, start + files.length)) S.cols = Math.min(3, Math.max(S.cols, start + files.length, files.length));
+  const targets = [];
+  files.forEach((f, n) => {
+    let idx = n === 0 ? start : -1;
+    if (idx < 0) for (let i = 0; i < S.cols; i++) if (!slots[i].img && targets.indexOf(i) < 0 && i !== start) { idx = i; break; }
+    if (idx < 0) idx = Math.min(S.cols - 1, targets[targets.length - 1] + 1);
+    targets.push(idx);
+  });
+  let left = files.length;
+  files.forEach((file, n) => {
+    const im = new Image();
+    im.onload = () => {
+      Object.assign(slots[targets[n]], { img: im, name: file.name || 'Vložený snímek', scale: 100, x: 0, y: 0 });
+      if (--left === 0) {
+        // Upravovaný sloupec → další volný (pro rychlé vkládání Ctrl+V po sobě)
+        let next = -1;
+        for (let i = 0; i < S.cols; i++) if (!slots[i].img) { next = i; break; }
+        active = next >= 0 ? next : targets[targets.length - 1];
+        sync(); save(); draw();
+        toast(files.length > 1 ? 'Vloženo snímků: ' + files.length : 'Snímek vložen' + (S.cols > 1 ? ' do ' + (targets[0] + 1) + '. sloupce' : ''));
+      }
+    };
+    im.onerror = () => toast('Obrázek se nepodařilo načíst', true);
+    im.src = URL.createObjectURL(file);
+  });
 }
-$('file').addEventListener('change', e => { loadFile(e.target.files[0]); e.target.value = ''; });
+$('file').addEventListener('change', e => { loadFiles(e.target.files); e.target.value = ''; });
 document.addEventListener('paste', e => {
   const it = [...(e.clipboardData || {}).items || []].find(i => i.type.indexOf('image') === 0);
-  if (it) { loadFile(it.getAsFile()); e.preventDefault(); }
+  if (it) { loadFiles([it.getAsFile()]); e.preventDefault(); }
 });
 ['dragover', 'dragenter'].forEach(t => document.addEventListener(t, e => { e.preventDefault(); $('drop').classList.add('over'); }));
 ['dragleave', 'drop'].forEach(t => document.addEventListener(t, e => { e.preventDefault(); if (t === 'drop' || !e.relatedTarget) $('drop').classList.remove('over'); }));
-document.addEventListener('drop', e => { const f = e.dataTransfer && e.dataTransfer.files[0]; if (f) loadFile(f); });
-$('bFitW').addEventListener('click', () => { S.imgScale = 100; S.imgX = 0; S.imgY = 0; sync(); save(); draw(); });
+document.addEventListener('drop', e => {
+  const fl = e.dataTransfer && e.dataTransfer.files;
+  if (!fl || !fl.length) return;
+  // Přetažení přímo na plátno → do sloupce pod kurzorem
+  const si = e.target === cv ? slotAt(pt(e), frame()) : -1;
+  loadFiles(fl, si >= 0 ? si : undefined);
+});
+$('bFitW').addEventListener('click', () => { Object.assign(slots[active], { scale: 100, x: 0, y: 0 }); sync(); draw(); });
 $('bCenter').addEventListener('click', () => {
-  const f = frame(), r = imgRect(f); if (!r) return;
-  S.imgX = Math.round((f.contW - 2 * S.pad - r.w) / 2);
-  S.imgY = S.autoH ? 0 : Math.round((f.contH - 2 * S.pad - r.h) / 2);
+  const f = frame(), r = imgRect(f, active); if (!r) return;
+  const sr = slotRect(f, active), s = slots[active];
+  s.x = Math.round((sr.w - r.w) / 2);
+  s.y = Math.max(0, Math.round((sr.h - r.h) / 2));
   draw();
 });
-$('bClearImg').addEventListener('click', () => { img = null; $('dropText').textContent = 'Vložit snímek'; sync(); draw(); });
+$('bClearImg').addEventListener('click', () => { Object.assign(slots[active], { img: null, name: '', scale: 100, x: 0, y: 0 }); sync(); draw(); });
 
 /* ---------- Export ---------- */
 function exportCanvas() {
@@ -695,7 +997,7 @@ $('bClearAnn').addEventListener('click', () => {
 });
 $('bReset').addEventListener('click', () => {
   if (!confirm('Obnovit výchozí nastavení lišty a plátna? (snímek i šipky zůstanou)')) return;
-  S = Object.assign({}, DEF, { imgX: S.imgX, imgY: S.imgY, imgScale: S.imgScale });
+  S = Object.assign({}, DEF, { cols: S.cols });
   sync(); save(); draw();
 });
 
@@ -705,7 +1007,7 @@ function toast(msg, err) {
   clearTimeout(tt); tt = setTimeout(() => { t.className = 'toast'; }, 2200);
 }
 
-S.imgX = 0; S.imgY = 0;
+S.cols = Math.max(1, Math.min(3, +S.cols || 1));
 sync(); renderList(); draw();
 })();
 </script>
