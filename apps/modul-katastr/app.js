@@ -52,6 +52,9 @@
       attributionControl: true
     });
 
+    // Atribuce bez výchozí vlajky Leafletu – jen nenápadný odkaz
+    state.map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener" title="Mapová knihovna Leaflet">Leaflet</a>');
+
     // Měřítko vlevo dole
     L.control.scale({
       position: "bottomleft",
@@ -74,9 +77,6 @@
 
     // Vlastní měření linie a plochy se živým zobrazením
     initMeasureControl();
-
-    // Vlastní tlačítko legendy na mapě (otevírá záložku Legenda v panelu)
-    initLegendControl();
 
     // Inicializace podkladových map
     initBaseLayers();
@@ -478,60 +478,92 @@
     }
   }
 
+  var RUIAN_REST = "https://ags.cuzk.cz/arcgis/rest/services/RUIAN/MapServer/";
+
+  function escapeSearchHtml(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  // Podmínka WHERE: každé slovo dotazu musí být obsaženo v daném poli
+  function buildLikeWhere(field, query) {
+    return query.trim().split(/\s+/).filter(Boolean).map(function (w) {
+      return "UPPER(" + field + ") LIKE '%" + w.replace(/'/g, "''").toUpperCase() + "%'";
+    }).join(" AND ");
+  }
+
+  function renderSearchResults(resultsEl, items, emptyText, onPick) {
+    if (!items.length) {
+      resultsEl.innerHTML = '<div class="search-tip">' + emptyText + '</div>';
+      return;
+    }
+    resultsEl.innerHTML = items.map(function (it, idx) {
+      return '<div class="search-result-item" data-idx="' + idx + '">' +
+        '<div class="search-res-title">' + escapeSearchHtml(it.title) + '</div>' +
+        '<div class="search-res-sub">' + escapeSearchHtml(it.sub) + '</div>' +
+      '</div>';
+    }).join("");
+    resultsEl.querySelectorAll(".search-result-item").forEach(function (el) {
+      el.addEventListener("click", function () {
+        onPick(items[parseInt(this.getAttribute("data-idx"), 10)]);
+      });
+    });
+  }
+
+  function showSearchPopup(latlng, title, sub) {
+    L.popup({ minWidth: 240 })
+      .setLatLng(latlng)
+      .setContent(
+        '<div style="padding:6px 4px;">' +
+          '<div style="font-weight:700; color:#c96262; font-size:12.5px; margin-bottom:4px;">' + escapeSearchHtml(title) + '</div>' +
+          '<div style="font-size:11px; color:var(--text-muted);">' + escapeSearchHtml(sub) + '</div>' +
+        '</div>'
+      )
+      .openOn(state.map);
+  }
+
+  // Vyhledání adresního místa přes RÚIAN (MapServer/1)
   function fetchAdresaResults(query, resultsEl) {
     resultsEl.innerHTML = '<div class="search-tip">Hledám adresu v registru RÚIAN...</div>';
-    var url = "https://geoportal.cuzk.cz/geocoding/autoconf.aspx?query=" + encodeURIComponent(query);
+    var url = RUIAN_REST + "1/query?where=" + encodeURIComponent(buildLikeWhere("adresa", query)) +
+      "&outFields=adresa,kod,psc&returnGeometry=true&outSR=4326&resultRecordCount=12&f=json";
 
     fetch(url)
-      .then(function (res) { return res.json(); })
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
       .then(function (data) {
-        renderAdresaResults(data, resultsEl);
+        if (data && data.error) throw new Error(data.error.message || "Chyba dotazu");
+        var items = (data.features || []).filter(function (f) { return f.geometry; }).map(function (f) {
+          var att = f.attributes || {};
+          return {
+            title: att.adresa || "Adresní místo",
+            sub: "Kód RÚIAN: " + att.kod + (att.psc ? " • PSČ: " + att.psc : ""),
+            latlng: L.latLng(f.geometry.y, f.geometry.x)
+          };
+        });
+        renderSearchResults(resultsEl, items, "Nebyly nalezeny žádné adresy odpovídající dotazu.", function (it) {
+          state.map.setView(it.latlng, 18);
+          showSearchPopup(it.latlng, it.title, "Adresní místo RÚIAN");
+        });
       })
       .catch(function (err) {
         console.warn("Chyba vyhledání adresy:", err);
-        resultsEl.innerHTML = '<div class="search-tip" style="color:#ef4444;">Chyba při komunikaci s vyhledávačem ČÚZK.</div>';
+        resultsEl.innerHTML = '<div class="search-tip" style="color:#ef4444;">Chyba při komunikaci s RÚIAN ČÚZK.</div>';
       });
   }
 
-  function renderAdresaResults(data, resultsEl) {
-    var items = (data && data.results) ? data.results : [];
-    if (items.length === 0) {
-      resultsEl.innerHTML = '<div class="search-tip">Nebyly nalezeny žádné adresy odpovídající dotazu.</div>';
-      return;
-    }
-
-    var html = "";
-    items.slice(0, 10).forEach(function (it, idx) {
-      html +=
-        '<div class="search-result-item" data-idx="' + idx + '">' +
-          '<div class="result-title">' + (it.label || it.name || "Adresa") + '</div>' +
-          '<div class="result-subtitle">' + (it.type || "Adresní místo RÚIAN") + '</div>' +
-        '</div>';
-    });
-
-    resultsEl.innerHTML = html;
-
-    resultsEl.querySelectorAll(".search-result-item").forEach(function (el) {
-      el.addEventListener("click", function () {
-        var idx = parseInt(this.getAttribute("data-idx"), 10);
-        var chosen = items[idx];
-        if (chosen && chosen.x !== undefined && chosen.y !== undefined) {
-          var latlng = jtskToWgs84(chosen.y, chosen.x);
-          if (latlng) {
-            state.map.setView(latlng, 18);
-            L.popup({ minWidth: 240 })
-              .setLatLng(latlng)
-              .setContent(
-                '<div style="padding:6px 4px;">' +
-                  '<div style="font-weight:700; color:#c96262; font-size:12.5px; margin-bottom:4px;">' + (chosen.label || "Nalezená adresa") + '</div>' +
-                  '<div style="font-size:11px; color:#64748b;">RÚIAN adresní místo</div>' +
-                '</div>'
-              )
-              .openOn(state.map);
-          }
-        }
-      });
-    });
+  // Najde kód KÚ podle názvu (RÚIAN MapServer/7) – vrací první shodu
+  async function findKuKodByName(name) {
+    var url = RUIAN_REST + "7/query?where=" + encodeURIComponent(buildLikeWhere("nazev", name)) +
+      "&outFields=kod,nazev&returnGeometry=false&resultRecordCount=10&f=json";
+    var res = await fetch(url);
+    var data = await res.json();
+    var feats = (data && data.features) || [];
+    if (!feats.length) return null;
+    var exact = feats.find(function (f) { return String(f.attributes.nazev).toUpperCase() === name.trim().toUpperCase(); });
+    return parseInt((exact || feats[0]).attributes.kod, 10);
   }
 
   // Vyhledání parcely
@@ -575,10 +607,10 @@
     try {
       var kuKod = parseInt(kuVal, 10);
       if (isNaN(kuKod) || kuKod.toString().length < 5) {
-        var kuRes = await fetch("https://geoportal.cuzk.cz/geocoding/autoconf.aspx?query=" + encodeURIComponent(kuVal) + "&type=ku");
-        var kuData = await kuRes.json();
-        if (kuData && kuData.results && kuData.results.length > 0) {
-          kuKod = parseInt(kuData.results[0].id || kuData.results[0].kod, 10);
+        kuKod = await findKuKodByName(kuVal);
+        if (!kuKod) {
+          resultsEl.innerHTML = '<div class="search-tip" style="color:#c96262;">Katastrální území „' + escapeSearchHtml(kuVal) + '“ nebylo nalezeno.</div>';
+          return;
         }
       }
 
@@ -696,60 +728,34 @@
     }
   }
 
+  // Vyhledání katastrálního území přes RÚIAN (MapServer/7) – název nebo kód
   function fetchKuResults(query, resultsEl) {
     resultsEl.innerHTML = '<div class="search-tip">Vyhledávám katastrální území...</div>';
-    var url = "https://geoportal.cuzk.cz/geocoding/autoconf.aspx?query=" + encodeURIComponent(query) + "&type=ku";
+    var q = query.trim();
+    var where = /^\d{5,6}$/.test(q) ? "kod=" + q : buildLikeWhere("nazev", q);
+    var url = RUIAN_REST + "7/query?where=" + encodeURIComponent(where) +
+      "&outFields=kod,nazev&returnGeometry=true&outSR=4326&maxAllowableOffset=0.0005&resultRecordCount=10&f=geojson";
 
     fetch(url)
-      .then(function (res) { return res.json(); })
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
       .then(function (data) {
-        renderKuResults(data, resultsEl);
+        if (data && data.error) throw new Error(data.error.message || "Chyba dotazu");
+        var items = (data.features || []).filter(function (f) { return f.geometry; }).map(function (f) {
+          var p = f.properties || {};
+          return { title: p.nazev || "Katastrální území", sub: "Kód KÚ: " + p.kod, bounds: L.geoJSON(f).getBounds() };
+        });
+        renderSearchResults(resultsEl, items, "Nebylo nalezeno žádné odpovídající katastrální území.", function (it) {
+          state.map.fitBounds(it.bounds, { padding: [40, 40] });
+          showSearchPopup(it.bounds.getCenter(), it.title, it.sub);
+        });
       })
       .catch(function (err) {
         console.warn("Chyba vyhledání KÚ:", err);
-        resultsEl.innerHTML = '<div class="search-tip" style="color:#ef4444;">Chyba při komunikaci s ČÚZK.</div>';
+        resultsEl.innerHTML = '<div class="search-tip" style="color:#ef4444;">Chyba při komunikaci s RÚIAN ČÚZK.</div>';
       });
-  }
-
-  function renderKuResults(data, resultsEl) {
-    var items = (data && data.results) ? data.results : [];
-    if (items.length === 0) {
-      resultsEl.innerHTML = '<div class="search-tip">Nebylo nalezeno žádné odpovídající katastrální území.</div>';
-      return;
-    }
-
-    var html = "";
-    items.slice(0, 10).forEach(function (it, idx) {
-      html +=
-        '<div class="search-result-item" data-idx="' + idx + '">' +
-          '<div class="result-title">' + (it.label || it.name || "KÚ") + '</div>' +
-          '<div class="result-subtitle">Kód KÚ: ' + (it.id || it.kod || "—") + '</div>' +
-        '</div>';
-    });
-
-    resultsEl.innerHTML = html;
-
-    resultsEl.querySelectorAll(".search-result-item").forEach(function (el) {
-      el.addEventListener("click", function () {
-        var idx = parseInt(this.getAttribute("data-idx"), 10);
-        var chosen = items[idx];
-        if (chosen && chosen.x !== undefined && chosen.y !== undefined) {
-          var latlng = jtskToWgs84(chosen.y, chosen.x);
-          if (latlng) {
-            state.map.setView(latlng, 15);
-            L.popup({ minWidth: 240 })
-              .setLatLng(latlng)
-              .setContent(
-                '<div style="padding:6px 4px;">' +
-                  '<div style="font-weight:700; color:#c96262; font-size:13px; margin-bottom:4px;">' + (chosen.label || "Katastrální území") + '</div>' +
-                  '<div style="font-size:11px; color:#64748b;">Kód KÚ: <b>' + (chosen.id || chosen.kod || "—") + '</b></div>' +
-                '</div>'
-              )
-              .openOn(state.map);
-          }
-        }
-      });
-    });
   }
 
   // --------------------------------------------------------------------------
@@ -1437,13 +1443,21 @@
     state.overlayLayers.stavebni_objekty_ruian = createCuzkWms(ruianWms, "StavebniObjekt", 0.85, "ČÚZK RÚIAN", null, 14);
 
     // 4. Katastrální a správní členění
-    state.overlayLayers.prehledka_kat_uz = createCuzkWms(kmUrl, "prehledka_kat_uz", 0.85, "ČÚZK Katastrální území", null, 9);
+    // Hranice KÚ – vlastní vektorová vrstva z RÚIAN (assets/js/ku-hranice.js) místo WMS
+    state.overlayLayers.prehledka_kat_uz = new L.KuBoundaryLayer({
+      opacity: 0.85,
+      style: { color: "#b91c1c", labelColor: "#7f1d1d" } // červená dle motivu Katastru
+    });
     state.overlayLayers.hranice_obce = createCuzkWms(uxUrl, "AU.4thOrder.Obec.AdministrativeBoundary", 0.85, "ČÚZK Hranice obcí", null, 8);
     state.overlayLayers.hranice_mestske_casti = createCuzkWms(uxUrl, "UX.MOMC.Boundary", 0.85, "ČÚZK MOMC", null, 9);
     state.overlayLayers.hranice_okresu = createCuzkWms(uxUrl, "AU.3rdOrder.Okres.AdministrativeBoundary,AU.2ndOrder.Kraj.AdministrativeBoundary", 0.85, "ČÚZK Okresy a kraje", null, 6);
 
     // 5. Adresní místa a ulice
-    state.overlayLayers.adresni_mista = createCuzkWms(ruianWms, "AdresniMisto", 0.9, "ČÚZK RÚIAN Adresy", null, 15);
+    // Adresní místa – vlastní canvas vrstva z RÚIAN (assets/js/adresni-mista.js) místo WMS
+    state.overlayLayers.adresni_mista = new L.AddressPointLayer({
+      opacity: 0.9,
+      style: { color: "#b91c1c" } // červená dle motivu Katastru
+    });
     state.overlayLayers.ulicni_sit = createCuzkWms(ruianWms, "Ulice", 0.85, "ČÚZK RÚIAN Ulice", null, 12);
 
     // 6. Cenové údaje, bonita a věcná břemena
@@ -1579,27 +1593,6 @@
       });
     }
 
-    // 5. Rychlý skok do měst (zoom 16)
-    var CITIES = {
-      praha: [50.0878, 14.4205],
-      brno: [49.1951, 16.6068],
-      ostrava: [49.8209, 18.2625],
-      plzen: [49.7475, 13.3776],
-      liberec: [50.7663, 15.0543],
-      olomouc: [49.5938, 17.2509],
-      hradec: [50.2104, 15.8252],
-      cb: [48.9745, 14.4743]
-    };
-
-    document.querySelectorAll(".quick-jump-chips .chip-btn").forEach(function (chip) {
-      chip.addEventListener("click", function () {
-        var cityKey = this.getAttribute("data-city");
-        var coords = CITIES[cityKey];
-        if (coords) {
-          state.map.setView(coords, 16);
-        }
-      });
-    });
   }
 
   function toggleSingleLayer(key, enable) {
@@ -1662,7 +1655,7 @@
   }
 
   // --------------------------------------------------------------------------
-  // Legenda a značkový klíč katastru nemovitostí (ČÚZK & RÚIAN)
+  // Legenda a znakový klíč katastru nemovitostí (ČÚZK & RÚIAN)
   // Dle vyhlášky č. 357/2013 Sb. o katastru nemovitostí (katastrální vyhláška)
   // --------------------------------------------------------------------------
 
@@ -1671,33 +1664,34 @@
       title: "Katastrální mapa (kompletní)",
       provider: "ČÚZK • KN",
       category: "Katastrální mapa",
-      color: "#c96262",
+      color: "#000000",
       desc: "Kompletní katastrální mapa dle vyhlášky č. 357/2013 Sb. (hranice parcel, parcelní čísla, budovy, vnitřní kresba a břemena).",
       docUrl: "https://services.cuzk.cz/doc/znackovy-klic.pdf",
-      docTitle: "Značkový klíč ČÚZK (PDF)",
+      docTitle: "Znakový klíč ČÚZK (PDF)",
       items: [
-        { type: "line", color: "#16a34a", width: 2.2, label: "Hranice parcel určené číselně (kód kvality 3, přesnost 0,14 m)" },
-        { type: "line", color: "#1e293b", width: 1.8, label: "Hranice parcel určené z dřívějších map (kód kvality 4–8)" },
-        { type: "line", color: "#64748b", width: 1.5, dash: "4,3", label: "Hranice sporná, neujasněná nebo prozatímní" },
-        { type: "text", text: "142/5", color: "#0f172a", label: "Parcelní číslo pozemkové parcely" },
-        { type: "text", text: "st. 89", color: "#b91c1c", label: "Parcelní číslo stavební parcely (s předponou st.)" },
-        { type: "polygon", color: "#b91c1c", fill: "rgba(185,28,28,0.25)", border: "#b91c1c", width: 1.8, label: "Budova zděná, betonová nebo kamenná" },
-        { type: "polygon", color: "#ca8a04", fill: "rgba(202,138,4,0.25)", border: "#ca8a04", width: 1.8, label: "Budova dřevěná nebo lehká konstrukce" },
-        { type: "polygon", color: "#78716c", fill: "transparent", border: "#78716c", width: 1.5, dash: "4,3", label: "Rozestavěná, podzemní stavba nebo přístřešek" },
-        { type: "point", color: "#dc2626", border: "#991b1b", radius: 4, label: "Definiční bod parcely / budovy" },
-        { type: "line", color: "#ea580c", width: 1.8, dash: "5,3", label: "Věcné břemeno (služebnost) k části pozemku" }
+        { type: "line", color: "#000000", width: 2.2, label: "Hranice parcel určené číselně (kód kvality 3, přesnost 0,14 m)" },
+        { type: "line", color: "#000000", width: 1.8, label: "Hranice parcel určené z dřívějších map (kód kvality 4–8)" },
+        { type: "line", color: "#000000", width: 1.5, dash: "4,3", label: "Hranice sporná, neujasněná nebo prozatímní" },
+        { type: "text", text: "142/5", color: "#000000", label: "Parcelní číslo pozemkové parcely" },
+        { type: "text", text: "st. 89", color: "#000000", label: "Parcelní číslo stavební parcely (s předponou st.)" },
+        { type: "polygon", color: "#000000", fill: "transparent", border: "#000000", width: 1.8, label: "Budova zděná, betonová nebo kamenná" },
+        { type: "polygon", color: "#000000", fill: "transparent", border: "#000000", width: 1.8, label: "Budova dřevěná nebo lehká konstrukce" },
+        { type: "polygon", color: "#000000", fill: "transparent", border: "#000000", width: 1.5, dash: "4,3", label: "Rozestavěná, podzemní stavba nebo přístřešek" },
+        { type: "point", color: "#000000", border: "#000000", radius: 4, label: "Definiční bod parcely / budovy" },
+        { type: "line", color: "#000000", width: 1.8, dash: "5,3", label: "Věcné břemeno (služebnost) k části pozemku" }
       ]
     },
     hranice_parcel_barevne: {
       title: "Hranice parcel (barevně dle kvality)",
       provider: "ČÚZK • KN",
       category: "Parcely a hranice",
-      color: "#16a34a",
+      color: "#ff0000",
+      swatch: "linear-gradient(135deg, #ff0000 0 50%, #00ff00 50%)",
       desc: "Rozlišení původu a střední souřadnicové chyby lomových bodů dle přílohy č. 11 vyhlášky č. 357/2013 Sb.",
       docUrl: "https://services.cuzk.cz/doc/znackovy-klic.pdf",
-      docTitle: "Značkový klíč ČÚZK (PDF)",
+      docTitle: "Znakový klíč ČÚZK (PDF)",
       items: [
-        { type: "line", color: "#16a34a", width: 2.5, label: "Zelená plná: Kód charakteristiky kvality 3 (střední chyba m_xy = 0,14 m, geodetické zaměření S-JTSK)" },
+        { type: "line", color: "#00ff00", width: 2.5, label: "Zelená plná: Kód charakteristiky kvality 3 (střední chyba m_xy = 0,14 m, geodetické zaměření S-JTSK)" },
         { type: "line", color: "#1e293b", width: 2, label: "Černá plná: Kód kvality 4–8 (střední chyba 0,26 m až >1 m, digitalizováno z dřívějších operátů)" },
         { type: "line", color: "#e11d48", width: 2, dash: "5,3", label: "Červená / čárkovaná: Sporná, neujasněná nebo prozatímní hranice" }
       ]
@@ -1706,43 +1700,43 @@
       title: "Parcelní čísla",
       provider: "ČÚZK • KN",
       category: "Parcely a hranice",
-      color: "#1e293b",
+      color: "#000000",
       desc: "Popisy parcel v katastrální mapě s rozlišením parcel pozemkových a stavebních.",
       docUrl: "https://www.cuzk.cz/Katastr-nemovitosti/Digitalizace-a-vedeni-katastralnich-map.aspx",
       docTitle: "ČÚZK – Vedení katastrálních map",
       items: [
-        { type: "text", text: "854/2", color: "#0f172a", label: "Pozemková parcela (kmenové číslo / poddělení)" },
-        { type: "text", text: "st. 116", color: "#b91c1c", label: "Stavební parcela (zastavěná plocha a nádvoří)" },
-        { type: "text", text: "854", color: "#475569", label: "Pozemková parcela s jednoduchým kmenovým číslem" }
+        { type: "text", text: "854/2", color: "#000000", label: "Pozemková parcela (kmenové číslo / poddělení)" },
+        { type: "text", text: "st. 116", color: "#000000", label: "Stavební parcela (zastavěná plocha a nádvoří)" },
+        { type: "text", text: "854", color: "#000000", label: "Pozemková parcela s jednoduchým kmenovým číslem" }
       ]
     },
     obrazy_parcel: {
       title: "Vnitřní kresba a hranice parcel",
       provider: "ČÚZK • KN",
       category: "Parcely a hranice",
-      color: "#c96262",
-      desc: "Značkový klíč druhů pozemků uvnitř parcel a hranice způsobu využití.",
+      color: "#000000",
+      desc: "Znakový klíč druhů pozemků uvnitř parcel a hranice způsobu využití.",
       docUrl: "https://services.cuzk.cz/doc/znackovy-klic.pdf",
-      docTitle: "Značkový klíč ČÚZK (PDF)",
+      docTitle: "Znakový klíč ČÚZK (PDF)",
       items: [
-        { type: "line", color: "#475569", width: 1.2, label: "Tenká černá čára: Hranice druhu pozemku uvnitř parcely" },
-        { type: "icon", icon: "sprout", color: "#15803d", label: "Orná půda (kód 2) / Chmelnice (3) / Vinice (4)" },
-        { type: "icon", icon: "tree", color: "#16a34a", label: "Zahrada (kód 5) / Ovocný sad (kód 6)" },
-        { type: "icon", icon: "grass", color: "#65a30d", label: "Trvalý travní porost – louka, pastvina (kód 7)" },
-        { type: "icon", icon: "forest", color: "#14532d", label: "Lesní pozemek (kód 10)" },
-        { type: "icon", icon: "water", color: "#0284c7", label: "Vodní plocha – tok, nádrž, rybník (kód 11)" },
-        { type: "icon", icon: "house", color: "#b91c1c", label: "Zastavěná plocha a nádvoří (kód 13)" },
-        { type: "icon", icon: "layers", color: "#64748b", label: "Ostatní plocha – komunikace, zeleň, manipulační plocha (kód 14)" }
+        { type: "line", color: "#000000", width: 1.2, label: "Tenká černá čára: Hranice druhu pozemku uvnitř parcely" },
+        { type: "icon", icon: "sprout", color: "#000000", label: "Orná půda (kód 2) / Chmelnice (3) / Vinice (4)" },
+        { type: "icon", icon: "tree", color: "#000000", label: "Zahrada (kód 5) / Ovocný sad (kód 6)" },
+        { type: "icon", icon: "grass", color: "#000000", label: "Trvalý travní porost – louka, pastvina (kód 7)" },
+        { type: "icon", icon: "forest", color: "#000000", label: "Lesní pozemek (kód 10)" },
+        { type: "icon", icon: "water", color: "#000000", label: "Vodní plocha – tok, nádrž, rybník (kód 11)" },
+        { type: "icon", icon: "house", color: "#000000", label: "Zastavěná plocha a nádvoří (kód 13)" },
+        { type: "icon", icon: "layers", color: "#000000", label: "Ostatní plocha – komunikace, zeleň, manipulační plocha (kód 14)" }
       ]
     },
     def_parcely: {
       title: "Definiční body parcel",
       provider: "ČÚZK • KN",
       category: "Parcely a hranice",
-      color: "#0284c7",
+      color: "#0000ff",
       desc: "Centroidy parcel v informačním systému katastru nemovitostí (ISKN/RÚIAN).",
       items: [
-        { type: "point", color: "#0284c7", border: "#0369a1", radius: 4.5, label: "Definiční bod parcely (prostorové těžiště pro atributy ISKN)" }
+        { type: "point", color: "#0000ff", border: "#0000aa", radius: 4.5, label: "Definiční bod parcely (prostorové těžiště pro atributy ISKN)" }
       ]
     },
     podrobne_body: {
@@ -1752,7 +1746,7 @@
       color: "#d97706",
       desc: "Lomové body hranic parcel s třídou přesnosti určení dle vyhlášky č. 357/2013 Sb.",
       docUrl: "https://services.cuzk.cz/doc/znackovy-klic.pdf",
-      docTitle: "Značkový klíč ČÚZK (PDF)",
+      docTitle: "Znakový klíč ČÚZK (PDF)",
       items: [
         { type: "point", color: "#ef4444", border: "#991b1b", radius: 4.5, label: "Červený bod: 3. třída přesnosti (kód 3, m_xy = 0,14 m – geodeticky zaměřeno)" },
         { type: "point", color: "#2563eb", border: "#1e40af", radius: 4.5, label: "Modrý bod: 4. třída přesnosti (kód 4, m_xy = 0,26 m)" },
@@ -1774,135 +1768,136 @@
       title: "Budovy v katastrální mapě (KN)",
       provider: "ČÚZK • KN",
       category: "Budovy a stavby",
-      color: "#854d0e",
+      color: "#fea4fe",
       desc: "Budovy evidované v katastru nemovitostí s vyznačením druhu svislé konstrukce.",
       docUrl: "https://services.cuzk.cz/doc/znackovy-klic.pdf",
-      docTitle: "Značkový klíč ČÚZK (PDF)",
+      docTitle: "Znakový klíč ČÚZK (PDF)",
       items: [
-        { type: "polygon", color: "#b91c1c", fill: "rgba(185,28,28,0.25)", border: "#b91c1c", width: 2, label: "Zděná, betonová nebo kamenná budova (červeno-hnědý obvod / šrafura)" },
-        { type: "polygon", color: "#ca8a04", fill: "rgba(202,138,4,0.25)", border: "#ca8a04", width: 2, label: "Dřevěná budova nebo lehká montovaná konstrukce" },
-        { type: "polygon", color: "#78716c", fill: "transparent", border: "#78716c", width: 1.5, dash: "4,3", label: "Rozestavěná stavba, podzemní objekt nebo kryté stání" }
+        { type: "polygon", color: "#e070e0", fill: "rgba(254,164,254,0.55)", border: "#e070e0", width: 2, label: "Zděná, betonová nebo kamenná budova" },
+        { type: "polygon", color: "#e070e0", fill: "rgba(254,164,254,0.55)", border: "#e070e0", width: 2, label: "Dřevěná budova nebo lehká montovaná konstrukce" },
+        { type: "polygon", color: "#e070e0", fill: "rgba(254,164,254,0.55)", border: "#e070e0", width: 1.5, dash: "4,3", label: "Rozestavěná stavba, podzemní objekt nebo kryté stání" }
       ]
     },
     def_budovy: {
       title: "Definiční body budov (čísla domovní)",
       provider: "ČÚZK • KN",
       category: "Budovy a stavby",
-      color: "#dc2626",
+      color: "#ff0000",
       desc: "Centroidy stavebních objektů s čísly popisnými nebo evidenčními v ISKN.",
       items: [
-        { type: "point", color: "#dc2626", border: "#991b1b", radius: 4, label: "Definiční bod budovy (vazba na číslo popisné / evidenční)" }
+        { type: "point", color: "#ff0000", border: "#aa0000", radius: 4, label: "Definiční bod budovy (vazba na číslo popisné / evidenční)" }
       ]
     },
     stavebni_objekty_ruian: {
       title: "Stavební objekty (RÚIAN)",
       provider: "ČÚZK • RÚIAN",
       category: "Budovy a stavby",
-      color: "#9333ea",
+      color: "#ff0000",
       desc: "Polygony všech stavebních objektů evidovaných v RÚIAN včetně detailních atributů.",
       wmsLegendUrl: "https://ags.cuzk.cz/arcgis/services/RUIAN/MapServer/WMSServer?SERVICE=WMS&REQUEST=GetLegendGraphic&VERSION=1.3.0&FORMAT=image/png&LAYER=StavebniObjekt",
       items: [
-        { type: "polygon", color: "#9333ea", fill: "rgba(147,51,234,0.22)", border: "#7e22ce", width: 1.8, label: "Stavební objekt evidovaný v registru RÚIAN" }
+        { type: "polygon", color: "#ff0000", fill: "rgba(255,0,0,0.12)", border: "#ff0000", width: 1.8, label: "Stavební objekt evidovaný v registru RÚIAN" }
       ]
     },
     prehledka_kat_uz: {
       title: "Katastrální území (hranice KÚ)",
-      provider: "ČÚZK • KN",
+      provider: "ČÚZK • RÚIAN",
       category: "Správní členění",
-      color: "#4f46e5",
-      desc: "Hranice základních územních a evidenčních jednotek katastru nemovitostí.",
+      color: "#b91c1c",
+      desc: "Hranice katastrálních území vykreslené vlastním stylem jako vektor z RÚIAN (ArcGIS REST). Načítají se od přiblížení 12, názvy KÚ od přiblížení 13.",
       items: [
-        { type: "line", color: "#7c3aed", width: 2.5, label: "Fialová plná linie: Hranice katastrálního území (KÚ)" },
-        { type: "text", text: "Olomouc [710504]", color: "#6d28d9", label: "Název KÚ a 6místný identifikační kód ČÚZK" }
+        { type: "line", color: "#b91c1c", width: 2.4, dash: "8,3,1.5,3", label: "Hranice katastrálního území (KÚ)" },
+        { type: "text", text: "Olomouc-město", color: "#7f1d1d", label: "Název katastrálního území" }
       ]
     },
     hranice_obce: {
       title: "Hranice obcí a měst",
       provider: "ČÚZK • INSPIRE AU",
       category: "Správní členění",
-      color: "#2563eb",
+      color: "#ff0000",
       desc: "Územně správní jednotka 4. řádu (obec, městys, město, statutární město).",
       items: [
-        { type: "line", color: "#059669", width: 2.5, label: "Smaragdová linie: Administrativní hranice obce" }
+        { type: "line", color: "#ff0000", width: 2.5, label: "Červená linie: Administrativní hranice obce" }
       ]
     },
     hranice_mestske_casti: {
       title: "Městské části / obvody (MOMC)",
       provider: "ČÚZK • INSPIRE UX",
       category: "Správní členění",
-      color: "#0891b2",
+      color: "#66ff66",
       desc: "Městské obvody a městské části statutárních měst a hlavního města Prahy.",
       items: [
-        { type: "line", color: "#0891b2", width: 2, dash: "6,3", label: "Tyrkysovo-modrá čerchovaná linie: Hranice městského obvodu nebo části" }
+        { type: "line", color: "#66ff66", width: 2, dash: "6,3", label: "Světle zelená linie: Hranice městského obvodu nebo části" }
       ]
     },
     hranice_okresu: {
       title: "Hranice okresů a krajů",
       provider: "ČÚZK • INSPIRE AU",
       category: "Správní členění",
-      color: "#334155",
+      color: "#ff0000",
       desc: "Vyšší územní samosprávné celky (VÚSC) a okresy České republiky.",
       items: [
-        { type: "line", color: "#1d4ed8", width: 2.2, label: "Modrá linie: Hranice okresu (LAU 1)" },
-        { type: "line", color: "#581c87", width: 3.5, label: "Purpurová silná linie: Hranice samosprávného kraje (VÚSC / NUTS 3)" }
+        { type: "line", color: "#ff0000", width: 2.2, label: "Červená linie: Hranice okresu (LAU 1)" },
+        { type: "line", color: "#ff0000", width: 3.5, label: "Červená silná linie: Hranice samosprávného kraje (VÚSC / NUTS 3)" }
       ]
     },
     adresni_mista: {
       title: "Adresní místa (RÚIAN)",
       provider: "ČÚZK • RÚIAN",
       category: "Adresy a ulice",
-      color: "#16a34a",
-      desc: "Bodové reprezentace očíslovaných vchodů do stavebních objektů z registru RÚIAN.",
-      wmsLegendUrl: "https://ags.cuzk.cz/arcgis/services/RUIAN/MapServer/WMSServer?SERVICE=WMS&REQUEST=GetLegendGraphic&VERSION=1.3.0&FORMAT=image/png&LAYER=AdresniMisto",
+      color: "#b91c1c",
+      desc: "Adresní místa z RÚIAN kreslená vlastním stylem (bod + číslo popisné/orientační). Načítají se od přiblížení 17; překrývající se čísla se vynechají.",
       items: [
-        { type: "point", color: "#ea580c", border: "#9a3412", radius: 4.5, label: "Adresní bod (číslo popisné, evidenční, orientační)" }
+        { type: "point", color: "#b91c1c", border: "#ffffff", radius: 3, label: "Adresní místo" },
+        { type: "text", text: "1234/5a", color: "#b91c1c", label: "Číslo popisné (evidenční) / orientační s písmenem" }
       ]
     },
     ulicni_sit: {
       title: "Uliční síť a názvy ulic (RÚIAN)",
       provider: "ČÚZK • RÚIAN",
       category: "Adresy a ulice",
-      color: "#ca8a04",
+      color: "#00c5ff",
       desc: "Geometrické osy pojmenovaných ulic a veřejných prostranství z registru RÚIAN.",
       wmsLegendUrl: "https://ags.cuzk.cz/arcgis/services/RUIAN/MapServer/WMSServer?SERVICE=WMS&REQUEST=GetLegendGraphic&VERSION=1.3.0&FORMAT=image/png&LAYER=Ulice",
       items: [
-        { type: "line", color: "#2563eb", width: 2.5, label: "Modrá osa ulice s oficiálním názvem prostranství" }
+        { type: "line", color: "#00c5ff", width: 2.5, label: "Světle modrá osa ulice s oficiálním názvem prostranství" }
       ]
     },
     cenove_udaje: {
       title: "Nemovitosti s cenovými údaji (prodeje KN)",
       provider: "ČÚZK • KN",
       category: "Ceny a bonita",
-      color: "#ea580c",
+      color: "#91feab",
       desc: "Nemovitosti, u kterých byla v katastru zapsána dosažená kupní cena z kupních smluv.",
       items: [
-        { type: "point", color: "#db2777", border: "#9d174d", radius: 4.5, label: "Nemovitost s evidovaným cenovým údajem z kupní smlouvy" },
-        { type: "polygon", color: "#ec4899", fill: "rgba(236,72,153,0.22)", border: "#db2777", width: 1.8, label: "Parcela nebo budova s evidovanou kupní cenou" }
+        { type: "point", color: "#70065c", border: "#70065c", radius: 4.5, label: "Nemovitost s evidovaným cenovým údajem z kupní smlouvy" },
+        { type: "polygon", color: "#91feab", fill: "rgba(145,254,171,0.6)", border: "#3ffb52", width: 1.8, label: "Parcela nebo budova s evidovanou kupní cenou" }
       ]
     },
     bpej: {
       title: "Bonitované půdně ekologické jednotky (BPEJ)",
       provider: "ČÚZK • VÚMOP",
       category: "Ceny a bonita",
-      color: "#15803d",
+      color: "#ff00c5",
       desc: "Bonita zemědělského půdního fondu (ZPF) vyjádřená 5místným kódem.",
       wmsLegendUrl: "https://ags.cuzk.cz/arcgis/services/RUIAN/MapServer/WMSServer?SERVICE=WMS&REQUEST=GetLegendGraphic&VERSION=1.3.0&FORMAT=image/png&LAYER=BonitovanaPudneEkologickaJednotka",
       items: [
-        { type: "line", color: "#15803d", width: 2, label: "Zelená polygonová hranice areálu půdní jednotky" },
-        { type: "text", text: "2.15.00", color: "#166534", label: "5místný kód: 1. klim. region • 2.-3. hlavní půdní jednotka • 4. sklon/expozice • 5. skeletovitost a hloubka" }
+        { type: "line", color: "#ff00c5", width: 2, label: "Růžová polygonová hranice areálu půdní jednotky" },
+        { type: "text", text: "2.15.00", color: "#c0009a", label: "5místný kód: 1. klim. region • 2.-3. hlavní půdní jednotka • 4. sklon/expozice • 5. skeletovitost a hloubka" }
       ]
     },
     vecna_bremena: {
       title: "Věcná břemena a služebnosti",
       provider: "ČÚZK • KN",
       category: "Ceny a bonita",
-      color: "#7c3aed",
+      color: "#0000ff",
+      swatch: "linear-gradient(135deg, #0000ff 0 25%, #00ffff 25% 50%, #ff00ff 50% 75%, #ff0000 75%)",
       desc: "Průběh a rozsah věcných břemen (služebností inženýrských sítí, chůze, jízdy) k částem parcel.",
       docUrl: "https://services.cuzk.cz/doc/znackovy-klic.pdf",
-      docTitle: "Značkový klíč ČÚZK (PDF)",
+      docTitle: "Znakový klíč ČÚZK (PDF)",
       items: [
-        { type: "line", color: "#ea580c", width: 2, dash: "6,3", label: "Oranžová čerchovaná čára: Průběh osy nebo hranice věcného břemene (služebnosti)" },
-        { type: "polygon", color: "#ea580c", fill: "rgba(234,88,12,0.22)", border: "#c2410c", width: 1.8, label: "Oranžově vymezená plocha: Rozsah věcného břemene k části pozemku" }
+        { type: "line", color: "#0000ff", width: 2, dash: "6,3", label: "Průběh osy nebo hranice věcného břemene (služebnosti)" },
+        { type: "polygon", color: "#ff00ff", fill: "rgba(255,0,255,0.15)", border: "#ff00ff", width: 1.8, label: "Rozsah věcného břemene k části pozemku" }
       ]
     }
   };
@@ -2001,7 +1996,7 @@
     if (isInline) {
       return (
         '<div class="inline-legend-inner">' +
-          '<div style="font-size:10.5px; font-weight:700; color:' + (def.color || "#c96262") + '; margin-bottom:4px;">' +
+          '<div style="font-size:10.5px; font-weight:700; color:var(--text-main); margin-bottom:4px;">' +
             def.title + ' <span style="font-size:9px; font-weight:600; color:var(--text-muted);">(' + def.provider + ')</span>' +
           '</div>' +
           '<div style="font-size:9.5px; color:var(--text-muted); margin-bottom:6px; line-height:1.35;">' + def.desc + '</div>' +
@@ -2020,7 +2015,7 @@
     var docLinkHtml = def.docUrl
       ? '<a href="' + def.docUrl + '" target="_blank" rel="noopener noreferrer" class="legend-doc-link">' +
           '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>' +
-          '<span>' + (def.docTitle || "Značkový klíč (PDF)") + '</span>' +
+          '<span>' + (def.docTitle || "Znakový klíč (PDF)") + '</span>' +
         '</a>'
       : '<span style="font-size:9.5px; color:var(--text-muted);">' + def.provider + '</span>';
 
@@ -2028,7 +2023,7 @@
       '<div class="legend-card" data-legend-card="' + layerKey + '">' +
         '<div class="legend-card-header">' +
           '<div class="legend-card-title-group">' +
-            '<span class="legend-card-dot" style="background-color:' + (def.color || "#c96262") + ';"></span>' +
+            '<span class="legend-card-dot" style="background:' + (def.swatch || def.color || "#c96262") + ';"></span>' +
             '<span class="legend-card-title">' + def.title + '</span>' +
           '</div>' +
           '<span class="legend-card-provider">' + def.provider + '</span>' +
@@ -2300,43 +2295,6 @@
     updateLegendBadge();
   }
 
-  function initLegendControl() {
-    var LegendControl = L.Control.extend({
-      options: { position: "topleft" },
-      onAdd: function () {
-        var container = L.DomUtil.create("div", "leaflet-bar leaflet-control legend-control");
-        container.innerHTML =
-          '<button type="button" id="btn-legend-map-toggle" class="legend-toggle-btn" title="Legenda vrstev katastru (vyhláška č. 357/2013 Sb.)" aria-label="Legenda katastru">' +
-            '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
-              '<rect x="3" y="3" width="18" height="18" rx="2"></rect>' +
-              '<line x1="8" y1="7" x2="16" y2="7"></line>' +
-              '<line x1="8" y1="12" x2="16" y2="12"></line>' +
-              '<line x1="8" y1="17" x2="12" y2="17"></line>' +
-            '</svg>' +
-          '</button>';
-
-        L.DomEvent.disableClickPropagation(container);
-        L.DomEvent.disableScrollPropagation(container);
-
-        return container;
-      }
-    });
-
-    state.map.addControl(new LegendControl());
-
-    var btnLegend = document.getElementById("btn-legend-map-toggle");
-    if (btnLegend) {
-      btnLegend.addEventListener("click", function (e) {
-        e.stopPropagation();
-        if (state.currentTab === "legend") {
-          switchToSidebarTab("layers");
-        } else {
-          switchToSidebarTab("legend");
-        }
-      });
-    }
-  }
-
   // --------------------------------------------------------------------------
   // Události mapy & Stavový řádek
   // --------------------------------------------------------------------------
@@ -2477,7 +2435,30 @@
       return;
     }
 
+    // Dotazování na parcelu funguje jen se zapnutou WMS vrstvou parcel
+    if (!isParcelWmsActive()) {
+      L.popup({ minWidth: 260, maxWidth: 300 })
+        .setLatLng(latlng)
+        .setContent(
+          '<div class="dtm-popup-empty">' +
+            '<div style="font-size:12px; font-weight:700; color:var(--text-main);">Vrstva parcel není zapnutá</div>' +
+            '<div style="font-size:11px; color:var(--text-muted); margin-top:4px;">Pro dotaz na parcelu zapněte v pravém panelu Katastrální mapu nebo některou z vrstev Parcely a hranice (DKM).</div>' +
+          '</div>'
+        )
+        .openOn(state.map);
+      return;
+    }
+
     executeParcelQuery(latlng);
+  }
+
+  // Je v mapě zapnutá některá WMS vrstva parcel (katastrální mapa / DKM)?
+  var PARCEL_WMS_KEYS = ["kn_komplet", "hranice_parcel_barevne", "parcelni_cisla", "obrazy_parcel", "def_parcely"];
+  function isParcelWmsActive() {
+    return PARCEL_WMS_KEYS.some(function (key) {
+      var lyr = state.overlayLayers[key];
+      return lyr && state.map.hasLayer(lyr);
+    });
   }
 
   // --------------------------------------------------------------------------
@@ -2766,7 +2747,7 @@
           (props.id ?
           '<div class="dtm-prop-row">' +
             '<span class="dtm-prop-k">ID v RÚIAN:</span>' +
-            '<span class="dtm-prop-v" style="font-family:\'JetBrains Mono\',monospace; font-size:11px;">' + props.id + '</span>' +
+            '<span class="dtm-prop-v" style="font-size:11px;">' + props.id + '</span>' +
           '</div>' : '') +
         '</div>' +
 

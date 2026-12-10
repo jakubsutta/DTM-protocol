@@ -54,20 +54,6 @@
     return wmsList.join(",");
   }
 
-  // Základní konfigurace měst pro rychlý skok
-  var CITY_BOOKMARKS = {
-    praha: { name: "Praha", coords: [50.0875, 14.4214], zoom: 16 },
-    brno: { name: "Brno", coords: [49.1951, 16.6068], zoom: 16 },
-    ostrava: { name: "Ostrava", coords: [49.8356, 18.2923], zoom: 16 },
-    plzen: { name: "Plzeň", coords: [49.7475, 13.3776], zoom: 16 },
-    liberec: { name: "Liberec", coords: [50.7671, 15.0562], zoom: 16 },
-    olomouc: { name: "Olomouc", coords: [49.5938, 17.2509], zoom: 16 },
-    pardubice: { name: "Pardubice", coords: [50.0385, 15.7792], zoom: 16 },
-    hradec: { name: "Hradec Králové", coords: [50.2092, 15.8328], zoom: 16 },
-    budejovice: { name: "Č. Budějovice", coords: [48.9745, 14.4743], zoom: 16 },
-    zlin: { name: "Zlín", coords: [49.2243, 17.6627], zoom: 16 }
-  };
-
   // Aplikační stav
   var state = {
     map: null,
@@ -106,6 +92,9 @@
       attributionControl: true
     });
 
+    // Atribuce bez výchozí vlajky Leafletu – jen nenápadný odkaz
+    state.map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener" title="Mapová knihovna Leaflet">Leaflet</a>');
+
     // Měřítko vlevo dole
     L.control.scale({
       position: "bottomleft",
@@ -131,9 +120,6 @@
     // Tlačítko měření (vzdálenost / linie, plocha) pod vyhledáváním
     initMeasureControl();
 
-    // Tlačítko legendy na mapě pod měřením
-    initLegendControl();
-
     // Inicializace překryvných vrstev DTM a KN
     initOverlayLayers();
 
@@ -143,7 +129,7 @@
     // Nastavení UI ovládacích prvků v pevném panelu vrstev
     setupUIControls();
 
-    // Inicializace systému legendy a značkového klíče DTM
+    // Inicializace systému legendy a znakového klíče DTM
     initLegendSystem();
   }
 
@@ -2039,6 +2025,18 @@
       }
     );
 
+    // 6. Hranice katastrálních území – vlastní vektorová vrstva z RÚIAN (assets/js/ku-hranice.js)
+    state.overlayLayers.ku_hranice = new L.KuBoundaryLayer({
+      opacity: 1,
+      style: { color: "#1d4ed8", labelColor: "#1e3a8a" } // modrá dle motivu DTM
+    });
+
+    // 7. Adresní místa – vlastní canvas vrstva z RÚIAN (assets/js/adresni-mista.js)
+    state.overlayLayers.adresni_mista = new L.AddressPointLayer({
+      opacity: 1,
+      style: { color: "#1d4ed8" } // modrá dle motivu DTM
+    });
+
     // Výchozí stav: všechny vrstvy vypnuté
     updateGroupLayer("dtm_di");
     updateGroupLayer("dtm_ti");
@@ -2300,34 +2298,34 @@
     var cat = feature._categoryKey;
 
     if (cat === "dtm_ti") {
-      if (title.indexOf("vodovod") !== -1 || title.indexOf("voda") !== -1 || title.indexOf("přivaděč") !== -1 || title.indexOf("hydrant") !== -1) return "#0284c7"; // modrá voda
-      if (title.indexOf("kanaliz") !== -1 || title.indexOf("stok") !== -1 || title.indexOf("šacht") !== -1 || title.indexOf("čov") !== -1) return "#78350f"; // hnědá kanalizace
-      if (title.indexOf("elektr") !== -1 || title.indexOf("kabel") !== -1 || title.indexOf("vedení vn") !== -1 || title.indexOf("vedení nn") !== -1 || title.indexOf("osvětlen") !== -1 || title.indexOf("trafo") !== -1) return "#dc2626"; // červené elektro
-      if (title.indexOf("plyn") !== -1 || title.indexOf("hup") !== -1) return "#ca8a04"; // žlutý plyn
-      if (title.indexOf("tepl") !== -1 || title.indexOf("horkovod") !== -1 || title.indexOf("parovod") !== -1) return "#ea580c"; // oranžové teplo
-      if (title.indexOf("komunikac") !== -1 || title.indexOf("sdělovac") !== -1 || title.indexOf("optik") !== -1 || title.indexOf("ek") !== -1) return "#16a34a"; // zelená optika / EK
-      if (title.indexOf("produkt") !== -1 || title.indexOf("ropovod") !== -1) return "#9333ea"; // fialový produktovod
-      return "#2563eb";
+      if (title.indexOf("vodovod") !== -1 || title.indexOf("voda") !== -1 || title.indexOf("přivaděč") !== -1 || title.indexOf("hydrant") !== -1) return "#0058e0"; // modrá voda
+      if (title.indexOf("kanaliz") !== -1 || title.indexOf("stok") !== -1 || title.indexOf("šacht") !== -1 || title.indexOf("čov") !== -1) return "#905800"; // hnědá kanalizace
+      if (title.indexOf("elektronick") !== -1 || title.indexOf("komunikac") !== -1 || title.indexOf("sdělovac") !== -1 || title.indexOf("optik") !== -1) return "#c000f8"; // fialová elektronické komunikace
+      if (title.indexOf("elektr") !== -1 || title.indexOf("kabel") !== -1 || title.indexOf("vedení vn") !== -1 || title.indexOf("vedení nn") !== -1 || title.indexOf("osvětlen") !== -1 || title.indexOf("trafo") !== -1) return "#e00000"; // červené elektro
+      if (title.indexOf("plyn") !== -1 || title.indexOf("hup") !== -1) return "#3cb800"; // zelený plyn
+      if (title.indexOf("tepl") !== -1 || title.indexOf("horkovod") !== -1 || title.indexOf("parovod") !== -1) return "#f87800"; // oranžové teplo
+      if (title.indexOf("produkt") !== -1 || title.indexOf("ropovod") !== -1) return "#700048"; // vínový produktovod
+      return "#475569";
     }
 
     if (cat === "dtm_di") {
-      if (title.indexOf("dráh") !== -1 || title.indexOf("kolej") !== -1 || title.indexOf("tramvaj") !== -1 || title.indexOf("železnic") !== -1 || title.indexOf("vlečk") !== -1) return "#7c3aed"; // fialová dráha
-      if (title.indexOf("letiš") !== -1 || title.indexOf("vzlet") !== -1 || title.indexOf("přístav") !== -1 || title.indexOf("vodní") !== -1) return "#0284c7"; // modrá letiště/voda
-      return "#ea521f"; // oranžová silnice
+      if (title.indexOf("dráh") !== -1 || title.indexOf("kolej") !== -1 || title.indexOf("tramvaj") !== -1 || title.indexOf("železnic") !== -1 || title.indexOf("vlečk") !== -1) return "#7070b8"; // šedofialová dráha
+      if (title.indexOf("letiš") !== -1 || title.indexOf("vzlet") !== -1 || title.indexOf("přístav") !== -1 || title.indexOf("vodní") !== -1) return "#808080"; // šedé letiště
+      return "#000000"; // černá pozemní komunikace
     }
 
     if (cat === "dtm_pripojky") {
-      if (title.indexOf("plyn") !== -1) return "#ca8a04";
-      if (title.indexOf("el") !== -1) return "#dc2626";
-      if (title.indexOf("kan") !== -1) return "#78350f";
-      if (title.indexOf("vod") !== -1) return "#0284c7";
-      return "#0284c7";
+      if (title.indexOf("plyn") !== -1) return "#3cb800";
+      if (title.indexOf("elektr") !== -1) return "#e00000";
+      if (title.indexOf("kanaliz") !== -1) return "#905800";
+      if (title.indexOf("vod") !== -1) return "#0058e0";
+      return "#475569";
     }
 
     if (cat && cat.indexOf("zps") !== -1) {
-      if (title.indexOf("budov") !== -1) return "#e11d48";
-      if (title.indexOf("zeleň") !== -1 || title.indexOf("vegetac") !== -1) return "#16a34a";
-      if (title.indexOf("doprav") !== -1 || title.indexOf("komunikac") !== -1) return "#d97706";
+      if (title.indexOf("budov") !== -1) return "#808080"; // šedé budovy
+      if (title.indexOf("zeleň") !== -1 || title.indexOf("vegetac") !== -1) return "#6aa84f"; // zelená vegetace
+      if (title.indexOf("doprav") !== -1 || title.indexOf("komunikac") !== -1) return "#000000"; // černé komunikace
       return "#64748b";
     }
 
@@ -2533,7 +2531,7 @@
       activeTargets.push({
         key: "dtm_ti",
         title: "Technická infrastruktura (TI)",
-        color: "#2563eb",
+        color: "#475569",
         layer: state.overlayLayers.dtm_ti
       });
     }
@@ -2542,7 +2540,7 @@
       activeTargets.push({
         key: "dtm_di",
         title: "Dopravní infrastruktura (DI)",
-        color: "#ea521f",
+        color: "#1a1a1a",
         layer: state.overlayLayers.dtm_di
       });
     }
@@ -2551,7 +2549,7 @@
       activeTargets.push({
         key: "dtm_pripojky",
         title: "Přípojka TI",
-        color: "#0284c7",
+        color: "#475569",
         layer: state.overlayLayers.dtm_pripojky
       });
     }
@@ -2560,7 +2558,7 @@
       activeTargets.push({
         key: "dtm_zps_lb",
         title: "ZPS linie a body",
-        color: "#475569",
+        color: "#000000",
         layer: state.overlayLayers.dtm_zps_lb
       });
     }
@@ -2569,7 +2567,7 @@
       activeTargets.push({
         key: "dtm_zps_pl_bar",
         title: "ZPS plochy barevně",
-        color: "#16a34a",
+        color: "#5f9f4a",
         layer: state.overlayLayers.dtm_zps_pl_bar
       });
     }
@@ -2578,7 +2576,7 @@
       activeTargets.push({
         key: "dtm_zps_pl_seda",
         title: "ZPS plochy šedě",
-        color: "#64748b",
+        color: "#808080",
         layer: state.overlayLayers.dtm_zps_pl_seda
       });
     }
@@ -2661,8 +2659,8 @@
     });
 
     // Dotaz na RÚIAN parcelu s geometrií polygonu (ČÚZK ArcGIS REST layer 5)
-    var ruianUrl = buildRuianQueryUrl(latlng);
-    var ruianPromise = fetch(ruianUrl)
+    // – jen pokud je zapnutá WMS vrstva katastrální mapy (parcel)
+    var ruianPromise = !isKnActive ? Promise.resolve([]) : fetch(buildRuianQueryUrl(latlng))
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
@@ -3403,19 +3401,6 @@
       }
     });
 
-    // 3. Rychlé skoky na města (chips)
-    document.querySelectorAll(".chip-btn").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var cityKey = this.getAttribute("data-city");
-        var target = CITY_BOOKMARKS[cityKey];
-        if (target && state.map) {
-          state.map.flyTo(target.coords, target.zoom, {
-            duration: 1.2
-          });
-        }
-      });
-    });
-
     // 4. Reset vrstev (výchozí stav – všechny vrstvy vypnuté)
     var btnReset = document.getElementById("btn-reset-layers");
     if (btnReset) {
@@ -3426,6 +3411,8 @@
         activateLayer("dtm_zps_pl_bar", false);
         activateLayer("dtm_zps_pl_seda", false);
         activateLayer("kn", false);
+        activateLayer("ku_hranice", false);
+        activateLayer("adresni_mista", false);
 
         // Vypnout všechny podskupiny DI
         state.activeSublayers.dtm_di.clear();
@@ -3474,8 +3461,8 @@
   }
 
   // ==========================================================================
-  // SUBSYSTÉM: LEGENDA A ZNAČKOVÝ KLÍČ DTM (ČÚZK IS DMVS, DI, TI, ZPS, KN)
-  // Používá výhradně oficiální grafické značkové klíče ze serveru ČÚZK IS DMVS
+  // SUBSYSTÉM: LEGENDA A ZNAKOVÝ KLÍČ DTM (ČÚZK IS DMVS, DI, TI, ZPS, KN)
+  // Používá výhradně oficiální grafické znakové klíče ze serveru ČÚZK IS DMVS
   // ==========================================================================
 
   var DTM_LEGEND_DATA = {
@@ -3484,7 +3471,7 @@
       title: "Dopravní infrastruktura (DI)",
       provider: "ČÚZK • IS DMVS",
       category: "Dopravní infrastruktura",
-      color: "#ea521f",
+      color: "#1a1a1a",
       desc: "Kompletní dopravní sítě a objekty v souladu s vyhláškou č. 393/2020 Sb. a datovým modelem JVF DTM.",
       docUrl: "https://www.cuzk.cz/Katastr-nemovitosti/Digitalni-technicka-mapa.aspx",
       docTitle: "ČÚZK – Digitální technická mapa ČR",
@@ -3495,7 +3482,7 @@
       title: "Pozemní komunikace",
       provider: "ČÚZK • IS DMVS",
       category: "Dopravní infrastruktura",
-      color: "#ea521f",
+      color: "#000000",
       desc: "Dálnice, silnice I.–III. třídy, místní a účelové komunikace, chodníky, cyklostezky a parkoviště.",
       docUrl: "https://www.cuzk.cz/Katastr-nemovitosti/Digitalni-technicka-mapa.aspx",
       docTitle: "ČÚZK – DTM ČR",
@@ -3506,7 +3493,7 @@
       title: "Drážní doprava",
       provider: "ČÚZK • IS DMVS",
       category: "Dopravní infrastruktura",
-      color: "#7c3aed",
+      color: "#a0a0d8",
       desc: "Celostátní a regionální železniční tratě, vlečky, tramvajové a trolejbusové trasy, lanové dráhy a metro.",
       docUrl: "https://www.cuzk.cz/Katastr-nemovitosti/Digitalni-technicka-mapa.aspx",
       docTitle: "ČÚZK – DTM ČR",
@@ -3517,7 +3504,7 @@
       title: "Letecká a vodní doprava",
       provider: "ČÚZK • IS DMVS",
       category: "Dopravní infrastruktura",
-      color: "#0284c7",
+      color: "#a8a8a8",
       desc: "Vzletové a přistávací dráhy, pojezdové dráhy letišť, plavební toky, plavební komory a přístavy.",
       docUrl: "https://www.cuzk.cz/Katastr-nemovitosti/Digitalni-technicka-mapa.aspx",
       docTitle: "ČÚZK – DTM ČR",
@@ -3529,7 +3516,8 @@
       title: "Technická infrastruktura (TI)",
       provider: "ČÚZK • IS DMVS",
       category: "Technická infrastruktura",
-      color: "#2563eb",
+      color: "#475569",
+      swatch: "linear-gradient(135deg, #0058e0 0 25%, #e00000 25% 50%, #48e000 50% 75%, #905800 75%)",
       desc: "Všechny inženýrské sítě a technologie dle vyhlášky č. 393/2020 Sb. a datového modelu JVF DTM.",
       docUrl: "https://www.cuzk.cz/Katastr-nemovitosti/Digitalni-technicka-mapa.aspx",
       docTitle: "ČÚZK – DTM ČR",
@@ -3540,7 +3528,7 @@
       title: "Vodovod",
       provider: "ČÚZK • IS DMVS",
       category: "Technická infrastruktura",
-      color: "#0284c7",
+      color: "#0058e0",
       desc: "Dálkové vodovodní řady, rozvodné sítě pitné a užitkové vody, šoupata, hydranty, vodojemy a úpravny vody.",
       docUrl: "https://www.cuzk.cz/Katastr-nemovitosti/Digitalni-technicka-mapa.aspx",
       docTitle: "ČÚZK – DTM ČR",
@@ -3551,7 +3539,7 @@
       title: "Kanalizace",
       provider: "ČÚZK • IS DMVS",
       category: "Technická infrastruktura",
-      color: "#78350f",
+      color: "#905800",
       desc: "Splašková, dešťová a jednotná kanalizace, gravitační a tlakové stoky, revizní šachty, uliční vpusti a ČOV.",
       docUrl: "https://www.cuzk.cz/Katastr-nemovitosti/Digitalni-technicka-mapa.aspx",
       docTitle: "ČÚZK – DTM ČR",
@@ -3562,7 +3550,7 @@
       title: "Elektroenergetika",
       provider: "ČÚZK • IS DMVS",
       category: "Technická infrastruktura",
-      color: "#dc2626",
+      color: "#e00000",
       desc: "Vedení VVN, VN a NN, kabelové trasy v zemi, venkovní vedení, stožáry, trafostanice a distribuční skříně.",
       docUrl: "https://www.cuzk.cz/Katastr-nemovitosti/Digitalni-technicka-mapa.aspx",
       docTitle: "ČÚZK – DTM ČR",
@@ -3573,7 +3561,7 @@
       title: "Plynárenství",
       provider: "ČÚZK • IS DMVS",
       category: "Technická infrastruktura",
-      color: "#ca8a04",
+      color: "#48e000",
       desc: "Vysokotlaké (VTL), středotlaké (STL) a nízkotlaké (NTL) plynovody, uzávěry, HUP a regulační stanice plynu.",
       docUrl: "https://www.cuzk.cz/Katastr-nemovitosti/Digitalni-technicka-mapa.aspx",
       docTitle: "ČÚZK – DTM ČR",
@@ -3584,7 +3572,7 @@
       title: "Teplárenství",
       provider: "ČÚZK • IS DMVS",
       category: "Technická infrastruktura",
-      color: "#ea580c",
+      color: "#f87800",
       desc: "Parovody, horkovody a teplovody (napájecí i vratná větev), šachty, armaturní komory a výměníkové stanice.",
       docUrl: "https://www.cuzk.cz/Katastr-nemovitosti/Digitalni-technicka-mapa.aspx",
       docTitle: "ČÚZK – DTM ČR",
@@ -3595,7 +3583,7 @@
       title: "Elektronické komunikace",
       provider: "ČÚZK • IS DMVS",
       category: "Technická infrastruktura",
-      color: "#16a34a",
+      color: "#c000f8",
       desc: "Optické a metalické kabely, kabelovody, chráničky HDPE, kabelové komory, rozvaděče a vysílače.",
       docUrl: "https://www.cuzk.cz/Katastr-nemovitosti/Digitalni-technicka-mapa.aspx",
       docTitle: "ČÚZK – DTM ČR",
@@ -3606,7 +3594,7 @@
       title: "Produktovody",
       provider: "ČÚZK • IS DMVS",
       category: "Technická infrastruktura",
-      color: "#9333ea",
+      color: "#700048",
       desc: "Ropovody, produktovody pohonných hmot, technické plyny, bioplynovody a potrubní pošta.",
       docUrl: "https://www.cuzk.cz/Katastr-nemovitosti/Digitalni-technicka-mapa.aspx",
       docTitle: "ČÚZK – DTM ČR",
@@ -3618,7 +3606,8 @@
       title: "Přípojky TI",
       provider: "ČÚZK • IS DMVS",
       category: "Přípojky technické infrastruktury",
-      color: "#9333ea",
+      color: "#475569",
+      swatch: "linear-gradient(135deg, #e00000 0 25%, #48e000 25% 50%, #0058e0 50% 75%, #905800 75%)",
       desc: "Domovní a areálové přípojky inženýrských sítí (voda, kanalizace, elektro, plyn, teplo a telekomunikace).",
       docUrl: "https://www.cuzk.cz/Katastr-nemovitosti/Digitalni-technicka-mapa.aspx",
       docTitle: "ČÚZK – DTM ČR",
@@ -3630,7 +3619,7 @@
       title: "ZPS – Linie a body",
       provider: "ČÚZK • IS DMVS",
       category: "Základní prostorová složka",
-      color: "#475569",
+      color: "#000000",
       desc: "Polohopisné hrany, obrubníky, oplocení, opěrné zdi, terénní stupně a podrobné body ZPS s geodetickým ověřením.",
       docUrl: "https://www.cuzk.cz/Katastr-nemovitosti/Digitalni-technicka-mapa.aspx",
       docTitle: "ČÚZK – DTM ČR",
@@ -3641,7 +3630,8 @@
       title: "ZPS – Plochy (barevné)",
       provider: "ČÚZK • IS DMVS",
       category: "Základní prostorová složka",
-      color: "#16a34a",
+      color: "#9ccf8a",
+      swatch: "linear-gradient(135deg, #cfe8c4 0 34%, #e8c890 34% 67%, #c4e2f2 67%)",
       desc: "Polygony využití a povrchů dle JVF DTM (budovy, komunikace, chodníky, trávníky, zeleň, vodní toky).",
       docUrl: "https://www.cuzk.cz/Katastr-nemovitosti/Digitalni-technicka-mapa.aspx",
       docTitle: "ČÚZK – DTM ČR",
@@ -3652,7 +3642,7 @@
       title: "ZPS – Plochy (šedé)",
       provider: "ČÚZK • IS DMVS",
       category: "Základní prostorová složka",
-      color: "#64748b",
+      color: "#b0b0b0",
       desc: "Kartograficky optimalizovaný šedotónový podklad polohopisu pro maximální kontrast inženýrských sítí TI a DI.",
       docUrl: "https://www.cuzk.cz/Katastr-nemovitosti/Digitalni-technicka-mapa.aspx",
       docTitle: "ČÚZK – DTM ČR",
@@ -3664,10 +3654,34 @@
       title: "Katastrální mapa (ČÚZK)",
       provider: "ČÚZK • KN",
       category: "Katastr nemovitostí",
-      color: "#c51f1f",
-      desc: "Katastrální mapa zobrazuje hranice katastrálních území, parcelní hranice a parcelní čísla. Oficiální značkový klíč je stanoven přílohou vyhlášky č. 357/2013 Sb. o katastru nemovitostí (katastrální vyhláška).",
+      color: "#000000",
+      desc: "Katastrální mapa zobrazuje hranice katastrálních území, parcelní hranice a parcelní čísla. Oficiální znakový klíč je stanoven přílohou vyhlášky č. 357/2013 Sb. o katastru nemovitostí (katastrální vyhláška).",
       docUrl: "https://services.cuzk.cz/doc/znackovy-klic.pdf",
-      docTitle: "Oficiální značkový klíč ČÚZK (PDF)"
+      docTitle: "Oficiální znakový klíč ČÚZK (PDF)"
+    },
+
+    ku_hranice: {
+      title: "Hranice katastrálních území",
+      provider: "ČÚZK • RÚIAN",
+      category: "Katastr nemovitostí",
+      color: "#1d4ed8",
+      desc: "Hranice katastrálních území vykreslené vlastním stylem jako vektor z RÚIAN (ArcGIS REST). Načítají se od přiblížení 12, názvy KÚ od přiblížení 13.",
+      items: [
+        { type: "line", color: "#1d4ed8", width: 2.4, dash: "8,3,1.5,3", label: "Hranice katastrálního území (KÚ)" },
+        { type: "text", text: "Olomouc-město", color: "#1e3a8a", label: "Název katastrálního území" }
+      ]
+    },
+
+    adresni_mista: {
+      title: "Adresní místa (čísla domů)",
+      provider: "ČÚZK • RÚIAN",
+      category: "Adresy",
+      color: "#1d4ed8",
+      desc: "Adresní místa z RÚIAN kreslená vlastním stylem (bod + číslo popisné/orientační). Načítají se od přiblížení 17; překrývající se čísla se vynechají.",
+      items: [
+        { type: "point", color: "#1d4ed8", border: "#ffffff", radius: 3, label: "Adresní místo" },
+        { type: "text", text: "1234/5a", color: "#1d4ed8", label: "Číslo popisné (evidenční) / orientační s písmenem" }
+      ]
     }
   };
 
@@ -3682,7 +3696,7 @@
 
     html += '<div class="legend-card-header">';
     html += '  <div class="legend-card-title-group">';
-    html += '    <span class="legend-card-dot" style="background-color: ' + def.color + ';"></span>';
+    html += '    <span class="legend-card-dot" style="background: ' + (def.swatch || def.color) + ';"></span>';
     html += '    <div class="legend-card-title">' + def.title + '</div>';
     html += '  </div>';
     html += '  <span class="legend-card-provider">' + def.provider + '</span>';
@@ -3692,10 +3706,25 @@
       html += '<div class="legend-card-desc">' + def.desc + '</div>';
     }
 
+    // Vlastní ukázky symbolů (vrstvy kreslené aplikací, např. hranice KÚ)
+    if (def.items && def.items.length) {
+      html += '<div class="legend-own-items">';
+      def.items.forEach(function (item) {
+        var sym = item.type === "line"
+          ? '<svg width="34" height="14" viewBox="0 0 34 14"><line x1="2" y1="7" x2="32" y2="7" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.8"/>' +
+            '<line x1="2" y1="7" x2="32" y2="7" stroke="' + item.color + '" stroke-width="' + (item.width || 2) + '"' + (item.dash ? ' stroke-dasharray="' + item.dash + '"' : "") + ' stroke-linecap="round"/></svg>'
+          : item.type === "point"
+            ? '<svg width="34" height="14" viewBox="0 0 34 14"><circle cx="17" cy="7" r="' + (item.radius || 3) + '" fill="' + item.color + '" stroke="' + (item.border || "#ffffff") + '" stroke-width="1.2"/></svg>'
+            : '<span style="font-size:10px; font-weight:800; color:' + item.color + ';">' + item.text + '</span>';
+        html += '<div class="legend-own-row"><span class="legend-own-sym">' + sym + '</span><span>' + item.label + '</span></div>';
+      });
+      html += '</div>';
+    }
+
     // Oficiální WMS grafika přímo ze serveru ČÚZK IS DMVS
     if (def.wmsLegendUrl) {
       html += '<div class="legend-wms-graphic-wrap">';
-      html += '  <span class="legend-wms-label">Oficiální značkový klíč ČÚZK IS DMVS</span>';
+      html += '  <span class="legend-wms-label">Oficiální znakový klíč ČÚZK IS DMVS</span>';
       html += '  <img src="' + def.wmsLegendUrl + '" alt="Oficiální WMS legenda ' + def.title + '" class="legend-wms-graphic-img" loading="lazy" />';
       html += '</div>';
     }
@@ -3708,7 +3737,7 @@
       html += '      <polyline points="15 3 21 3 21 9"></polyline>';
       html += '      <line x1="10" y1="14" x2="21" y2="3"></line>';
       html += '    </svg>';
-      html += '    <span>' + (def.docTitle || "Oficiální značkový klíč ČÚZK") + '</span>';
+      html += '    <span>' + (def.docTitle || "Oficiální znakový klíč ČÚZK") + '</span>';
       html += '  </a>';
       html += '</div>';
     }
@@ -3766,7 +3795,7 @@
     html += '    </svg>';
     html += '  </div>';
     html += '  <div class="legend-empty-title">Žádná vrstva není zapnutá</div>';
-    html += '  <div class="legend-empty-text">Zapněte požadované sítě a vrstvy v záložce Vrstvy nebo si prohlédněte celý značkový klíč.</div>';
+    html += '  <div class="legend-empty-text">Zapněte požadované sítě a vrstvy v záložce Vrstvy nebo si prohlédněte celý znakový klíč.</div>';
     html += '  <div style="display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;">';
     html += '    <button type="button" class="btn-legend-switch-tab" id="btn-empty-switch-layers">';
     html += '      <span>Vybrat vrstvy</span>';
@@ -3921,7 +3950,7 @@
         var btn = document.createElement("button");
         btn.type = "button";
         btn.className = "btn-layer-legend";
-        btn.title = "Zobrazit značkový klíč a legendu pro " + def.title;
+        btn.title = "Zobrazit znakový klíč a legendu pro " + def.title;
         btn.innerHTML = legendSvg;
 
         if (switchCtrl) {
@@ -4007,7 +4036,7 @@
         var btn = document.createElement("button");
         btn.type = "button";
         btn.className = "btn-sublayer-legend";
-        btn.title = "Zobrazit značkový klíč pro " + def.title;
+        btn.title = "Zobrazit znakový klíč pro " + def.title;
         btn.innerHTML = legendSvg;
 
         item.appendChild(btn);
@@ -4072,44 +4101,6 @@
 
     // Inicializace odznáčku aktivních vrstev
     updateLegendBadge();
-  }
-
-  // Tlačítko legendy na Leaflet mapě (vlevo pod měřením)
-  function initLegendControl() {
-    if (!state.map) return;
-
-    var LegendControl = L.Control.extend({
-      options: { position: "topleft" },
-      onAdd: function () {
-        var container = L.DomUtil.create("div", "leaflet-bar legend-control");
-        var btn = L.DomUtil.create("button", "legend-toggle-btn", container);
-        btn.id = "btn-legend-map-toggle";
-        btn.type = "button";
-        btn.title = "Zobrazit legendu vrstev a značkový klíč DTM";
-        btn.innerHTML = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
-          '<rect x="3" y="3" width="18" height="18" rx="2"></rect>' +
-          '<line x1="8" y1="7" x2="16" y2="7"></line>' +
-          '<line x1="8" y1="12" x2="16" y2="12"></line>' +
-          '<line x1="8" y1="17" x2="12" y2="17"></line>' +
-        '</svg>';
-
-        L.DomEvent.disableClickPropagation(container);
-        L.DomEvent.disableScrollPropagation(container);
-
-        L.DomEvent.on(btn, "click", function (e) {
-          L.DomEvent.preventDefault(e);
-          if (state.currentTab === "legend") {
-            switchToSidebarTab("layers");
-          } else {
-            switchToSidebarTab("legend");
-          }
-        });
-
-        return container;
-      }
-    });
-
-    state.map.addControl(new LegendControl());
   }
 
   // Spuštění po načtení DOMu

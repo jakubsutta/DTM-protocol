@@ -1291,11 +1291,11 @@
                         </svg>
                         Novinky
                     </span>
-                    <span class="changelog-date" title="Zobrazit historii změn">7. 12. 2026</span>
+                    <span class="changelog-date" title="Zobrazit historii změn">10. 12. 2026</span>
                 </div>
                 <ul class="changelog-list">
-                    <li><span class="changelog-arrow">→</span><span class="changelog-text">nový nástroj Export vrstev SHP</span></li>
-                    <li><span class="changelog-arrow">→</span><span class="changelog-text">přejmenování a třídění vrstev z GISAdminu</span></li>
+                    <li><span class="changelog-arrow">→</span><span class="changelog-text">Modul DTM a Katastr: hranice KÚ a čísla domů</span></li>
+                    <li><span class="changelog-arrow">→</span><span class="changelog-text">barvy podle znakového klíče, opravené vyhledávání</span></li>
                 </ul>
                 <button type="button" class="changelog-more-btn" id="changelog-open-modal" aria-label="Zobrazit starší novinky a historii změn">
                     <span>Zobrazit celou historii (13 verzí)</span>
@@ -2125,11 +2125,27 @@
                 </button>
             </div>
             <div class="changelog-modal-body">
-                <!-- 7. 12. 2026 -->
+                <!-- 10. 12. 2026 -->
                 <div class="changelog-timeline-item is-current">
                     <div class="changelog-timeline-header">
-                        <span class="changelog-timeline-date">7. 12. 2026</span>
+                        <span class="changelog-timeline-date">10. 12. 2026</span>
                         <span class="changelog-timeline-tag">Aktuální verze</span>
+                    </div>
+                    <ul class="changelog-timeline-list">
+                        <li><span class="tl-arrow">→</span><strong>Modul DTM a Modul Katastr – hranice katastrálních území:</strong> Nová vlastní vrstva z RÚIAN místo WMS – čerchovaná hranice s bílým lemem a čitelnými názvy KÚ (bez kódu). V Modulu DTM modrá, v Modulu Katastr červená.</li>
+                        <li><span class="tl-arrow">→</span><strong>Modul DTM a Modul Katastr – adresní místa:</strong> Čísla domů (popisná/orientační) jako vlastní rychlá vrstva z RÚIAN od přiblížení 17; překrývající se čísla se skryjí.</li>
+                        <li><span class="tl-arrow">→</span><strong>Vrstvy a znakový klíč:</strong> Barvy skupin a vrstev odpovídají oficiální legendě DMVS a katastrální mapy (např. komunikace černě), skupiny mají místo barevných teček ikony, opraven název „znakový klíč“.</li>
+                        <li><span class="tl-arrow">→</span><strong>Dotaz na parcelu:</strong> Kliknutím do mapy se parcela zjišťuje jen při zapnuté vrstvě parcel katastrální mapy.</li>
+                        <li><span class="tl-arrow">→</span><strong>Mapa:</strong> Nový vzhled měřítka a atribuce, odstraněn rychlý skok na města a tlačítko legendy v mapě, zarovnaný nadpis v hlavičce, všude písmo Inter (bez neproporcionálního písma).</li>
+                        <li><span class="tl-arrow">→</span><strong>Modul Katastr – vyhledávání:</strong> Opravený vzhled panelu a hledání adres, katastrálních území i parcel nově přes RÚIAN ČÚZK.</li>
+                    </ul>
+                </div>
+
+                <!-- 7. 12. 2026 -->
+                <div class="changelog-timeline-item">
+                    <div class="changelog-timeline-header">
+                        <span class="changelog-timeline-date">7. 12. 2026</span>
+                        <span class="changelog-timeline-tag tag-past">Verze</span>
                     </div>
                     <ul class="changelog-timeline-list">
                         <li><span class="tl-arrow">→</span><strong>Nový nástroj – Export vrstev SHP</strong> (sekce 4): Načte ZIP exportovaný z GISAdminu, zobrazí vrstvy v mapě (OSM, ZTM nebo Ortofoto ČÚZK) s atributy pod plnými názvy z <em>atributy.csv</em> a vyexportuje je do ZIPu s vlastními názvy a složkami. Názvy se vybírají z předvoleb (<em>KOM-osy_{obec}</em>, <em>HRB-hroby_{obec}</em>…), obec se doplní z dat a vrstvy z GISAdminu se k předvolbám přiřadí automaticky.</li>

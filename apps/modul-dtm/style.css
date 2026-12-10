@@ -4,6 +4,8 @@
    ========================================================================== */
 
 :root {
+  /* Bez monospace písma – i prvky z design-systému používají Inter */
+  --font-mono: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --header-height: 52px;
   --sidebar-width: 360px;
   --brand-primary: #103778;
@@ -151,6 +153,8 @@ html, body {
 .brand-title {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
 }
 
 .app-header .brand-title strong {
@@ -863,7 +867,8 @@ html, body {
 }
 
 .group-count-badge {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
   font-size: 9.5px;
   font-weight: 700;
   padding: 1px 5px;
@@ -1019,11 +1024,23 @@ html, body {
   user-select: none;
 }
 
-.layer-color-pill {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
+/* Ikona skupiny / vrstvy v panelu (místo barevné tečky) */
+.layer-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
   flex-shrink: 0;
+  color: #103778;
+}
+
+.layer-icon svg {
+  display: block;
+}
+
+[data-theme="dark"] .layer-icon {
+  color: #7ea6e6;
 }
 
 .layer-title {
@@ -1119,36 +1136,12 @@ input:checked + .slider-round:before {
 }
 
 .opacity-val {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
   font-size: 10px;
   width: 32px;
   text-align: right;
   flex-shrink: 0;
-}
-
-/* Quick Jump Section */
-.quick-jump-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-}
-
-.chip-btn {
-  font-size: 11px;
-  font-weight: 500;
-  color: var(--text-sub);
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: 5px;
-  padding: 3px 8px;
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-
-.chip-btn:hover {
-  color: var(--text-main);
-  border-color: var(--border-focus);
-  background: var(--bg-card-hover);
 }
 
 /* Sidebar Footer */
@@ -1417,7 +1410,8 @@ input:checked + .slider-round:before {
 }
 
 .dtm-prop-v.code {
-  font-family: monospace;
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
   font-size: 10px;
   background: rgba(0, 0, 0, 0.04);
   padding: 1px 4px;
@@ -1497,7 +1491,8 @@ input:checked + .slider-round:before {
 .dtm-attr-table td.attr-val {
   color: var(--text-main);
   word-break: break-all;
-  font-family: monospace;
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
   font-size: 9.5px;
 }
 
@@ -1746,7 +1741,8 @@ input:checked + .slider-round:before {
 }
 
 .elevation-num {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
   font-size: 26px;
   font-weight: 800;
   color: #0284c7;
@@ -1851,7 +1847,8 @@ input:checked + .slider-round:before {
 }
 
 .coord-v {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
   font-size: 10.5px;
   font-weight: 600;
   color: var(--text-main);
@@ -1912,7 +1909,8 @@ input:checked + .slider-round:before {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
   font-size: 11.5px;
   font-weight: 700;
   color: var(--text-main) !important;
@@ -2457,17 +2455,90 @@ input:checked + .slider-round:before {
   border-color: #ef4444;
 }
 
+/* --------------------------------------------------------------------------
+   Měřítko a atribuce (vlastní vzhled místo výchozího Leafletu)
+   -------------------------------------------------------------------------- */
+.leaflet-control-scale.leaflet-control {
+  margin: 0 0 10px 10px;
+  padding: 5px 9px 4px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(203, 213, 225, 0.9);
+  border-radius: 7px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14);
+  backdrop-filter: blur(6px);
+}
+
 .leaflet-control-scale-line {
-  background: rgba(255, 255, 255, 0.85) !important;
-  border-color: #334155 !important;
+  background: transparent !important;
+  border: 2px solid #103778 !important;
+  border-top: none !important;
   color: #0f172a !important;
-  font-weight: 600 !important;
+  font-family: inherit;
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2 !important;
+  padding: 0 4px 2px !important;
+  text-align: center;
+  white-space: nowrap;
+  text-shadow: none !important;
+}
+
+[data-theme="dark"] .leaflet-control-scale.leaflet-control {
+  background: rgba(15, 23, 42, 0.88);
+  border-color: rgba(71, 85, 105, 0.8);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
 }
 
 [data-theme="dark"] .leaflet-control-scale-line {
-  background: rgba(15, 23, 42, 0.85) !important;
-  border-color: #94a3b8 !important;
-  color: #f8fafc !important;
+  border-color: #7ea6e6 !important;
+  color: #f1f5f9 !important;
+}
+
+.leaflet-container .leaflet-control-attribution {
+  margin: 0 10px 10px 0;
+  padding: 3px 9px;
+  max-width: min(520px, 60vw);
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(203, 213, 225, 0.9);
+  border-radius: 999px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
+  backdrop-filter: blur(6px);
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #475569;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Dlouhá atribuce je zkrácená „…“, po najetí myší se zobrazí celá */
+.leaflet-container .leaflet-control-attribution:hover {
+  white-space: normal;
+  border-radius: 8px;
+}
+
+.leaflet-container .leaflet-control-attribution a {
+  color: #103778;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.leaflet-container .leaflet-control-attribution a:hover {
+  text-decoration: underline;
+}
+
+[data-theme="dark"] .leaflet-container .leaflet-control-attribution {
+  background: rgba(15, 23, 42, 0.85);
+  border-color: rgba(71, 85, 105, 0.8);
+  color: #cbd5e1;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="dark"] .leaflet-container .leaflet-control-attribution a {
+  color: #7ea6e6;
 }
 
 /* --------------------------------------------------------------------------
@@ -2792,7 +2863,7 @@ input:checked + .slider-round:before {
 }
 
 /* --------------------------------------------------------------------------
-   Legenda a Značkový klíč DTM (ČÚZK IS DMVS & JVF DTM)
+   Legenda a znakový klíč DTM (ČÚZK IS DMVS & JVF DTM)
    -------------------------------------------------------------------------- */
 
 /* Tlačítka pro rozbalení inline legendy u vrstev a podvrstev */
@@ -3034,7 +3105,8 @@ input:checked + .slider-round:before {
 .legend-text-preview {
   font-size: 10.5px;
   font-weight: 700;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
   padding: 1px 3px;
   border-radius: 3px;
   background: rgba(0, 0, 0, 0.04);
@@ -3157,63 +3229,49 @@ input:checked + .slider-round:before {
   background: #1d4ed8;
 }
 
-/* --------------------------------------------------------------------------
-   Legend Leaflet Control (Tlačítko na mapě)
-   -------------------------------------------------------------------------- */
-.legend-control {
-  position: relative;
-  border: none !important;
-  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.25) !important;
-  border-radius: 6px !important;
-  margin-top: 6px !important;
-  background: #ffffff;
+/* Obrys barevných teček vrstev – černé i světlé barvy z legendy ČÚZK jsou vidět v obou režimech */
+.sublayer-color-dot,
+.legend-card-dot,
+.dtm-badge-dot {
+  box-shadow: 0 0 0 1px rgba(100, 116, 139, 0.45);
 }
 
-[data-theme="dark"] .legend-control {
-  background: #1e293b;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45) !important;
+[data-theme="dark"] .sublayer-color-dot,
+[data-theme="dark"] .legend-card-dot,
+[data-theme="dark"] .dtm-badge-dot {
+  box-shadow: 0 0 0 1px rgba(203, 213, 225, 0.7);
 }
 
-.legend-toggle-btn {
-  width: 32px;
-  height: 32px;
+/* V tmavém režimu by tmavé barvy sítí (černá, vínová…) v textu štítku splynuly s pozadím */
+[data-theme="dark"] .dtm-popup-badge {
+  color: var(--text-main) !important;
+}
+
+/* Vlastní ukázky symbolů v legendě (vrstvy kreslené aplikací) */
+.legend-own-items {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.legend-own-row {
   display: flex;
   align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  color: var(--text-main);
+}
+
+.legend-own-sym {
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
-  background: #ffffff;
-  color: #103778;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: all 0.15s ease;
-  padding: 0;
-}
-
-.legend-toggle-btn:hover {
-  background: #eff6ff;
-  color: #0c2b5e;
-}
-
-.legend-toggle-btn.is-active {
-  background: #103778 !important;
-  color: #ffffff !important;
-  box-shadow: 0 0 0 2px rgba(16, 55, 120, 0.35);
-}
-
-[data-theme="dark"] .legend-toggle-btn {
-  background: #1e293b;
-  color: #60a5fa;
-}
-
-[data-theme="dark"] .legend-toggle-btn:hover {
-  background: #334155;
-  color: #93c5fd;
-}
-
-[data-theme="dark"] .legend-toggle-btn.is-active {
-  background: #3b82f6 !important;
-  color: #ffffff !important;
-  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.45);
+  width: 64px;
+  height: 22px;
+  flex-shrink: 0;
+  border-radius: 4px;
+  background: #f1f5f9;
 }
 
 /* Responsive */

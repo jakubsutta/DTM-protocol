@@ -6,10 +6,10 @@
   <title>Modul Katastr – Katastrální mapa, parcely a RÚIAN</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
 
-  <!-- Fonty Inter & JetBrains Mono -->
+  <!-- Font Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Leaflet CSS -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" />
@@ -17,7 +17,7 @@
   <!-- Shared Atomicon Design System -->
   <link rel="stylesheet" href="../../assets/css/design-system.css">
   <!-- Modul Katastr Styles -->
-  <link rel="stylesheet" href="style.css?v=20261121e">
+  <link rel="stylesheet" href="style.css?v=20261210e">
 </head>
 <body>
 
@@ -115,14 +115,14 @@
                 <line x1="12" y1="16" x2="12" y2="12"></line>
                 <line x1="12" y1="8" x2="12.01" y2="8"></line>
               </svg>
-              <span>Katastrální mapa od zoomu 14+. Kliknutím do mapy zobrazíte parcelu v KN.</span>
+              <span>Katastrální mapa od zoomu 14+. Kliknutím do mapy zobrazíte parcelu v KN (jen se zapnutou vrstvou parcel).</span>
             </div>
 
             <!-- Vrstva: Celková katastrální mapa -->
             <div class="layer-card is-active" data-layer="kn_komplet">
               <div class="layer-card-main">
                 <label class="layer-label-group">
-                  <span class="layer-color-pill" style="background-color: #c96262;"></span>
+                  <span class="layer-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="1.5"/><path d="M3 12h8v9"/><path d="M11 12l5-9"/><path d="M11 12h10"/></svg></span>
                   <span class="layer-title">Katastrální mapa (kompletní)</span>
                 </label>
                 <label class="switch-control" title="Zapnout / vypnout kompletní katastrální mapu">
@@ -141,7 +141,7 @@
             <div class="layer-group-card" data-group="kn_parcely">
               <div class="layer-group-header" title="Klikněte pro rozbalení / sbalení vrstev parcel">
                 <div class="layer-group-left">
-                  <span class="layer-color-pill" style="background-color: #d87373;"></span>
+                  <span class="layer-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="1.5"/><path d="M3 12h8v9"/><path d="M11 12l5-9"/><path d="M11 12h10"/></svg></span>
                   <span class="layer-title">Parcely a hranice (DKM)</span>
                   <span class="group-count-badge" id="badge-count-parcely">0/5</span>
                 </div>
@@ -166,28 +166,28 @@
                 <div class="sublayer-item" data-sublayer="hranice_parcel_barevne">
                   <label class="sublayer-label">
                     <input type="checkbox" class="sublayer-checkbox">
-                    <span class="sublayer-color-dot" style="background-color: #16a34a;"></span>
+                    <span class="sublayer-color-dot" style="background: linear-gradient(135deg, #ff0000 0 50%, #00ff00 50%);"></span>
                     <span class="sublayer-name">Hranice parcel (barevně dle kvality)</span>
                   </label>
                 </div>
                 <div class="sublayer-item" data-sublayer="parcelni_cisla">
                   <label class="sublayer-label">
                     <input type="checkbox" class="sublayer-checkbox">
-                    <span class="sublayer-color-dot" style="background-color: #1e293b;"></span>
+                    <span class="sublayer-color-dot" style="background-color: #000000;"></span>
                     <span class="sublayer-name">Parcelní čísla</span>
                   </label>
                 </div>
                 <div class="sublayer-item" data-sublayer="obrazy_parcel">
                   <label class="sublayer-label">
                     <input type="checkbox" class="sublayer-checkbox">
-                    <span class="sublayer-color-dot" style="background-color: #c96262;"></span>
+                    <span class="sublayer-color-dot" style="background-color: #000000;"></span>
                     <span class="sublayer-name">Vnitřní kresba a hranice parcel</span>
                   </label>
                 </div>
                 <div class="sublayer-item" data-sublayer="def_parcely">
                   <label class="sublayer-label">
                     <input type="checkbox" class="sublayer-checkbox">
-                    <span class="sublayer-color-dot" style="background-color: #0284c7;"></span>
+                    <span class="sublayer-color-dot" style="background-color: #0000ff;"></span>
                     <span class="sublayer-name">Definiční body parcel</span>
                   </label>
                 </div>
@@ -205,7 +205,7 @@
             <div class="layer-card" data-layer="rst_kn">
               <div class="layer-card-main">
                 <label class="layer-label-group">
-                  <span class="layer-color-pill" style="background-color: #78716c;"></span>
+                  <span class="layer-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg></span>
                   <span class="layer-title">Rastrová katastrální mapa (KM-D / dřívější)</span>
                 </label>
                 <label class="switch-control" title="Zapnout / vypnout rastr dřívějších map">
@@ -231,7 +231,7 @@
             <div class="layer-group-card" data-group="kn_budovy">
               <div class="layer-group-header" title="Klikněte pro rozbalení / sbalení vrstev budov">
                 <div class="layer-group-left">
-                  <span class="layer-color-pill" style="background-color: #854d0e;"></span>
+                  <span class="layer-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/></svg></span>
                   <span class="layer-title">Budovy a stavební objekty</span>
                   <span class="group-count-badge" id="badge-count-budovy">0/3</span>
                 </div>
@@ -256,21 +256,21 @@
                 <div class="sublayer-item" data-sublayer="polygony_budov">
                   <label class="sublayer-label">
                     <input type="checkbox" class="sublayer-checkbox">
-                    <span class="sublayer-color-dot" style="background-color: #854d0e;"></span>
+                    <span class="sublayer-color-dot" style="background-color: #fea4fe;"></span>
                     <span class="sublayer-name">Budovy v katastrální mapě (KN)</span>
                   </label>
                 </div>
                 <div class="sublayer-item" data-sublayer="def_budovy">
                   <label class="sublayer-label">
                     <input type="checkbox" class="sublayer-checkbox">
-                    <span class="sublayer-color-dot" style="background-color: #dc2626;"></span>
+                    <span class="sublayer-color-dot" style="background-color: #ff0000;"></span>
                     <span class="sublayer-name">Definiční body budov (čísla domovní)</span>
                   </label>
                 </div>
                 <div class="sublayer-item" data-sublayer="stavebni_objekty_ruian">
                   <label class="sublayer-label">
                     <input type="checkbox" class="sublayer-checkbox">
-                    <span class="sublayer-color-dot" style="background-color: #9333ea;"></span>
+                    <span class="sublayer-color-dot" style="background-color: #ff0000;"></span>
                     <span class="sublayer-name">Stavební objekty (RÚIAN)</span>
                   </label>
                 </div>
@@ -288,7 +288,7 @@
             <div class="layer-group-card" data-group="kn_cleneni">
               <div class="layer-group-header" title="Klikněte pro rozbalení / sbalení hranic">
                 <div class="layer-group-left">
-                  <span class="layer-color-pill" style="background-color: #4f46e5;"></span>
+                  <span class="layer-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 6-3 11H6L3 9z" stroke-dasharray="3.5 2.5"/><circle cx="12" cy="12" r="1.3"/></svg></span>
                   <span class="layer-title">Katastrální a správní hranice</span>
                   <span class="group-count-badge" id="badge-count-cleneni">0/4</span>
                 </div>
@@ -313,28 +313,28 @@
                 <div class="sublayer-item" data-sublayer="prehledka_kat_uz">
                   <label class="sublayer-label">
                     <input type="checkbox" class="sublayer-checkbox">
-                    <span class="sublayer-color-dot" style="background-color: #4f46e5;"></span>
+                    <span class="sublayer-color-dot" style="background-color: #b91c1c;"></span>
                     <span class="sublayer-name">Katastrální území (hranice KÚ)</span>
                   </label>
                 </div>
                 <div class="sublayer-item" data-sublayer="hranice_obce">
                   <label class="sublayer-label">
                     <input type="checkbox" class="sublayer-checkbox">
-                    <span class="sublayer-color-dot" style="background-color: #2563eb;"></span>
+                    <span class="sublayer-color-dot" style="background-color: #ff0000;"></span>
                     <span class="sublayer-name">Hranice obcí a měst</span>
                   </label>
                 </div>
                 <div class="sublayer-item" data-sublayer="hranice_mestske_casti">
                   <label class="sublayer-label">
                     <input type="checkbox" class="sublayer-checkbox">
-                    <span class="sublayer-color-dot" style="background-color: #0891b2;"></span>
+                    <span class="sublayer-color-dot" style="background-color: #66ff66;"></span>
                     <span class="sublayer-name">Městské části / obvody (MOMC)</span>
                   </label>
                 </div>
                 <div class="sublayer-item" data-sublayer="hranice_okresu">
                   <label class="sublayer-label">
                     <input type="checkbox" class="sublayer-checkbox">
-                    <span class="sublayer-color-dot" style="background-color: #334155;"></span>
+                    <span class="sublayer-color-dot" style="background-color: #ff0000;"></span>
                     <span class="sublayer-name">Hranice okresů a krajů</span>
                   </label>
                 </div>
@@ -352,7 +352,7 @@
             <div class="layer-card" data-layer="adresni_mista">
               <div class="layer-card-main">
                 <label class="layer-label-group">
-                  <span class="layer-color-pill" style="background-color: #16a34a;"></span>
+                  <span class="layer-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
                   <span class="layer-title">Adresní místa (čísla popisná / orientační)</span>
                 </label>
                 <label class="switch-control" title="Zapnout / vypnout adresní místa RÚIAN">
@@ -370,7 +370,7 @@
             <div class="layer-card" data-layer="ulicni_sit">
               <div class="layer-card-main">
                 <label class="layer-label-group">
-                  <span class="layer-color-pill" style="background-color: #ca8a04;"></span>
+                  <span class="layer-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 13v8"/><path d="M12 3v3"/><path d="M4 6h13l3 3.5-3 3.5H4z"/></svg></span>
                   <span class="layer-title">Uliční síť a názvy ulic</span>
                 </label>
                 <label class="switch-control" title="Zapnout / vypnout uliční síť">
@@ -396,7 +396,7 @@
             <div class="layer-card" data-layer="cenove_udaje">
               <div class="layer-card-main">
                 <label class="layer-label-group">
-                  <span class="layer-color-pill" style="background-color: #ea580c;"></span>
+                  <span class="layer-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2H2v10l9.3 9.3a1 1 0 0 0 1.4 0l7.6-7.6a1 1 0 0 0 0-1.4Z"/><circle cx="7" cy="7" r="1.5"/></svg></span>
                   <span class="layer-title">Nemovitosti s cenovými údaji (prodeje KN)</span>
                 </label>
                 <label class="switch-control" title="Zapnout / vypnout orientační vrstvu evidovaných kupních cen">
@@ -414,7 +414,7 @@
             <div class="layer-card" data-layer="bpej">
               <div class="layer-card-main">
                 <label class="layer-label-group">
-                  <span class="layer-color-pill" style="background-color: #15803d;"></span>
+                  <span class="layer-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg></span>
                   <span class="layer-title">BPEJ (Bonita půdy &amp; ZPF)</span>
                 </label>
                 <label class="switch-control" title="Zapnout / vypnout bonitované půdně ekologické jednotky">
@@ -432,7 +432,7 @@
             <div class="layer-card" data-layer="vecna_bremena">
               <div class="layer-card-main">
                 <label class="layer-label-group">
-                  <span class="layer-color-pill" style="background-color: #7c3aed;"></span>
+                  <span class="layer-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span>
                   <span class="layer-title">Věcná břemena (linie a plochy)</span>
                 </label>
                 <label class="switch-control" title="Zapnout / vypnout věcná břemena z katastrální mapy">
@@ -447,27 +447,12 @@
               </div>
             </div>
           </div>
-
-          <!-- 6. Rychlý skok do měst -->
-          <div class="layer-section">
-            <div class="section-label">Rychlý skok do území (zoom 16)</div>
-            <div class="quick-jump-chips">
-              <button type="button" class="chip-btn" data-city="praha">Praha</button>
-              <button type="button" class="chip-btn" data-city="brno">Brno</button>
-              <button type="button" class="chip-btn" data-city="ostrava">Ostrava</button>
-              <button type="button" class="chip-btn" data-city="plzen">Plzeň</button>
-              <button type="button" class="chip-btn" data-city="liberec">Liberec</button>
-              <button type="button" class="chip-btn" data-city="olomouc">Olomouc</button>
-              <button type="button" class="chip-btn" data-city="hradec">Hradec Králové</button>
-              <button type="button" class="chip-btn" data-city="cb">Č. Budějovice</button>
-            </div>
-          </div>
         </div>
 
         <!-- Záložka: Legenda -->
         <div id="pane-legend" class="sidebar-pane" style="display: none;">
           <div class="legend-header-meta">
-            <div class="legend-meta-title">Značkový klíč a legenda katastru</div>
+            <div class="legend-meta-title">Znakový klíč a legenda katastru</div>
             <div class="legend-meta-desc">V souladu s vyhláškou č. 357/2013 Sb. a oficiálními WMS službami ČÚZK</div>
           </div>
           <div id="legend-list-container" class="legend-list-container">
@@ -491,9 +476,13 @@
   <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
   <!-- Proj4 JS pro přesný přepočet do S-JTSK (EPSG:5514) -->
   <script src="https://cdn.jsdelivr.net/npm/proj4@2/dist/proj4.js"></script>
+  <!-- Vlastní vektorová vrstva hranic katastrálních území (RÚIAN) -->
+  <script src="../../assets/js/ku-hranice.js?v=20261210c"></script>
+  <!-- Vlastní vrstva adresních míst (RÚIAN, canvas) -->
+  <script src="../../assets/js/adresni-mista.js?v=20261210a"></script>
   <!-- Shared Atomicon Core (Theme manager) -->
   <script src="../../assets/js/atomicon-core.js"></script>
   <!-- App JS -->
-  <script src="app.js?v=20261121e"></script>
+  <script src="app.js?v=20261210f"></script>
 </body>
 </html>
