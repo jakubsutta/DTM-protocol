@@ -1239,50 +1239,65 @@ function parsePasportVoRows(rawRows, fileName) {
     const colPrikon = findCol(['prikon']);
     const colTypStozaru = findCol(['typ stozar', 'typ storar']);
     const colPocet = findCol(['pocet svitidel', 'pocet (ks)', h => h === 'pocet']);
+    const colSb = findCol(['cislo sb', h => h === 'sb']);
 
     const svitidlaMap = new Map();
     const stozaryMap = new Map();
     let totalImportedSvitidel = 0;
     let dataRowCount = 0;
 
+    // 1) Načtení řádků. Export pasportu má jeden řádek na jedno svítidlo; sloupec
+    //    „Počet svítidel“ udává počet svítidel na celém světelném bodě (SB) a opakuje
+    //    se u každého jeho řádku – proto se NESMÍ sčítat po řádcích.
+    const entries = [];
     for (let i = headerRowIdx + 1; i < rawRows.length; i++) {
         const row = rawRows[i];
         if (!row || !Array.isArray(row)) continue;
         const hasContent = row.some(c => c !== null && c !== undefined && String(c).trim() !== '');
         if (!hasContent) continue;
 
-        let typSvitidla = colTypSvitidla !== -1 ? String(row[colTypSvitidla] ?? '').trim() : '';
-        let druhSvitidla = colDruhSvitidla !== -1 ? String(row[colDruhSvitidla] ?? '').trim() : '';
-        let typZdroje = colTypZdroje !== -1 ? String(row[colTypZdroje] ?? '').trim() : '';
-        let prikon = colPrikon !== -1 ? String(row[colPrikon] ?? '').trim() : '';
-        let typStozaru = colTypStozaru !== -1 ? String(row[colTypStozaru] ?? '').trim() : '';
-
-        let count = 1;
-        if (colPocet !== -1) {
-            const parsedCount = parseInt(String(row[colPocet] ?? '').trim(), 10);
-            if (!isNaN(parsedCount) && parsedCount > 0) {
-                count = parsedCount;
-            }
-        }
-
-        totalImportedSvitidel += count;
-        dataRowCount++;
-
         // Pravidla z požadavku:
         // Pokud jsou buňky prázdné, propíše se "Neuvedeno". U Hodnoty Příkon (W) se propíše "-"
-        if (!typSvitidla) typSvitidla = 'Neuvedeno';
-        if (!druhSvitidla) druhSvitidla = 'Neuvedeno';
-        if (!typZdroje) typZdroje = 'Neuvedeno';
-        if (!prikon) prikon = '-';
-        if (!typStozaru) typStozaru = 'Neuvedeno';
-
-        // Agregace svítidel (Tabulka 1)
-        const keySvitidla = JSON.stringify([typSvitidla, druhSvitidla, typZdroje, prikon]);
-        svitidlaMap.set(keySvitidla, (svitidlaMap.get(keySvitidla) || 0) + count);
-
-        // Agregace stožárů (Tabulka 2)
-        stozaryMap.set(typStozaru, (stozaryMap.get(typStozaru) || 0) + count);
+        const cell = idx => idx !== -1 ? String(row[idx] ?? '').trim() : '';
+        const parsedCount = parseInt(cell(colPocet), 10);
+        entries.push({
+            sb: cell(colSb),
+            pocetNaSb: !isNaN(parsedCount) && parsedCount > 0 ? parsedCount : 1,
+            typSvitidla: cell(colTypSvitidla) || 'Neuvedeno',
+            druhSvitidla: cell(colDruhSvitidla) || 'Neuvedeno',
+            typZdroje: cell(colTypZdroje) || 'Neuvedeno',
+            prikon: cell(colPrikon) || '-',
+            typStozaru: cell(colTypStozaru) || 'Neuvedeno'
+        });
+        dataRowCount++;
     }
+
+    // 2) Seskupení podle světelného bodu (Číslo SB). Řádek bez čísla SB = samostatný bod.
+    const sbGroups = new Map();
+    entries.forEach((e, i) => {
+        const key = e.sb ? 'sb:' + e.sb : 'row:' + i;
+        if (!sbGroups.has(key)) sbGroups.set(key, []);
+        sbGroups.get(key).push(e);
+    });
+
+    sbGroups.forEach(group => {
+        // Svítidla (Tabulka 1): každý řádek = 1 svítidlo. Pokud má bod méně řádků, než
+        // udává „Počet svítidel“ (souhrnný formát – 1 řádek na bod), chybějící svítidla
+        // se doplní podle prvního řádku bodu.
+        const declared = Math.max(...group.map(e => e.pocetNaSb));
+        const missing = Math.max(0, declared - group.length);
+        group.forEach((e, idx) => {
+            const count = 1 + (idx === 0 ? missing : 0);
+            const keySvitidla = JSON.stringify([e.typSvitidla, e.druhSvitidla, e.typZdroje, e.prikon]);
+            svitidlaMap.set(keySvitidla, (svitidlaMap.get(keySvitidla) || 0) + count);
+            totalImportedSvitidel += count;
+        });
+
+        // Stožáry (Tabulka 2): jeden nosič na světelný bod, bez ohledu na počet svítidel
+        const typStozaru = group[0].typStozaru;
+        stozaryMap.set(typStozaru, (stozaryMap.get(typStozaru) || 0) + 1);
+    });
+    const sbCount = sbGroups.size;
 
     // Převod na pole a defaultní seřazení dle Počet (ks) sestupně
     voTableData = Array.from(svitidlaMap.entries()).map(([k, pocet]) => {
@@ -1310,7 +1325,7 @@ function parsePasportVoRows(rawRows, fileName) {
                 </div>
                 <div style="margin-top:4px; line-height:1.45; color:#2e7d32; font-size:10.5px;">
                     <strong>Soubor:</strong> ${escapeHtml(fileName || 'data')}<br>
-                    <strong>Načteno:</strong> ${dataRowCount} záznamů (celkem ${totalImportedSvitidel} ks svítidel)<br>
+                    <strong>Načteno:</strong> ${dataRowCount} záznamů – ${sbCount} světelných bodů, celkem ${totalImportedSvitidel} ks svítidel<br>
                     <strong>Výsledek:</strong> Tab. 1: ${voTableData.length} typů svítidel | Tab. 2: ${voTable2Data.length} typů stožárů
                 </div>
             </div>
