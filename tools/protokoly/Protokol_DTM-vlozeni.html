@@ -49,6 +49,10 @@
     .file-entry { display: grid; grid-template-columns: 1fr auto; gap: 6px; align-items: start; background: #ffffff; border-radius: 4px; border: 1px solid #ea521f; padding: 8px 10px; margin-bottom: 8px; }
     .file-entry input, .file-entry select { background: #edb19c; border: 1px solid #ea521f; border-radius: 3px; color: #000; font-size: 11px; padding: 5px 8px; margin-bottom: 4px; }
     .file-entry input:focus, .file-entry select:focus { border-color: #bd3103; }
+    /* řádek souboru: Typ objektu přes celou šířku, pod ním ID podání + obsahová část */
+    .file-fields { display: grid; grid-template-columns: 1fr 66px; gap: 4px; min-width: 0; }
+    .file-fields input, .file-fields select { width: 100%; margin-bottom: 0; }
+    .file-fields input[id^="ftyp-"] { grid-column: 1 / -1; }
     .file-remove { background: none; border: none; color: #546e7a; cursor: pointer; font-size: 16px; padding: 2px 4px; align-self: center; } .file-remove:hover { color: #ff0000; }
 
     /* ---- Preview panel ---- */
@@ -138,7 +142,7 @@
             <div class="field"><label>Datum vložení</label><input type="date" id="datumVlozeni"></div>
             <div class="field"><label>Verze JVF DTM</label><input type="text" id="verzeJvf" value="1.4.3"></div>
         </div>
-        <div class="field"><label>ID RDTI (rozsah editace DTI)</label><input type="text" id="idRdti" placeholder="např. RDTI000123" spellcheck="false"></div>
+        <div class="field"><label>Identifikátor RDTI</label><input type="text" id="idRdti" placeholder="např. RDTI000123" spellcheck="false"></div>
         <div class="field"><label>Poznámka</label><textarea id="poznamka"></textarea></div>
 
         <div class="section-label">Vložené soubory</div>
@@ -188,7 +192,7 @@
                         <tr><td>Mapový klient</td><td id="p-urlKlient">—</td></tr>
                         <tr><td>Datum vložení</td><td id="p-datumVlozeni2">—</td></tr>
                         <tr><td>Verze JVF DTM</td><td id="p-verzeJvf">1.4.3</td></tr>
-                        <tr><td>ID RDTI</td><td id="p-idRdti" class="mono" style="font-weight:600;color:#1a5276;">—</td></tr>
+                        <tr><td>Identifikátor RDTI</td><td id="p-idRdti" class="mono" style="font-weight:600;color:#1a5276;">—</td></tr>
                     </table>
                     <div class="map-box" id="map-container"></div>
                 </div>
@@ -197,8 +201,8 @@
             <div class="prot-section">
                 <div class="prot-section-title">Vložené soubory a ID podání</div>
                 <table class="files-table">
-                    <thead><tr><th>Název souboru</th><th>ID podání</th><th>Typ objektu</th><th>Obsahová část</th><th>Stav</th></tr></thead>
-                    <tbody id="p-files"><tr><td colspan="5" style="color:#b0bec5;font-size:11px;padding:10px;">Přidejte soubory...</td></tr></tbody>
+                    <thead><tr><th>Typ objektu</th><th>ID podání</th><th>Obsahová část</th><th>Stav</th></tr></thead>
+                    <tbody id="p-files"><tr><td colspan="4" style="color:#b0bec5;font-size:11px;padding:10px;">Přidejte soubory...</td></tr></tbody>
                 </table>
             </div>
 
@@ -374,9 +378,8 @@ function addFile() {
     fileCount++; const id = fileCount;
     const div = document.createElement('div'); div.className = 'file-entry'; div.id = 'file-' + id;
     div.innerHTML = `<div class="file-fields">
-        <input type="text" placeholder="Název souboru" oninput="updatePreview()" id="fname-${id}">
-        <input type="text" placeholder="ID podání (např. POD-123)" oninput="updatePreview()" id="fid-${id}">
         <input type="text" placeholder="Typ objektu" oninput="updatePreview()" id="ftyp-${id}">
+        <input type="text" placeholder="ID podání (např. POD-123)" oninput="updatePreview()" id="fid-${id}">
         <select onchange="updatePreview()" id="fcast-${id}"><option value="TI">TI</option><option value="DI">DI</option><option value="ZPS">ZPS</option></select>
         </div><button class="file-remove" onclick="removeFile(${id})">×</button>`;
     document.getElementById('files-container').appendChild(div); updatePreview();
@@ -416,11 +419,11 @@ function updatePreview() {
 
     const tbody = document.getElementById('p-files'); const entries = document.querySelectorAll('.file-entry');
     document.getElementById('p-countBadge').textContent = 'Počet souborů: ' + entries.length;
-    if (entries.length === 0) { tbody.innerHTML = '<tr><td colspan="5" style="color:#b0bec5;font-size:11px;padding:10px;">Přidejte soubory ve formuláři →</td></tr>'; } else {
+    if (entries.length === 0) { tbody.innerHTML = '<tr><td colspan="4" style="color:#b0bec5;font-size:11px;padding:10px;">Přidejte soubory ve formuláři →</td></tr>'; } else {
         let rows = '';
         entries.forEach(entry => {
             const id = entry.id.replace('file-', '');
-            rows += `<tr><td class="mono">${val('fname-'+id) || '—'}</td><td class="mono" style="font-weight:600;color:#1a5276;">${val('fid-'+id) || '—'}</td><td>${val('ftyp-'+id) || '—'}</td><td>${val('fcast-'+id) || 'TI'}</td><td><span class="chip">Vloženo</span></td></tr>`;
+            rows += `<tr><td>${val('ftyp-'+id) || '—'}</td><td class="mono" style="font-weight:600;color:#1a5276;">${val('fid-'+id) || '—'}</td><td>${val('fcast-'+id) || 'TI'}</td><td><span class="chip">Vloženo</span></td></tr>`;
         }); tbody.innerHTML = rows;
     }
     document.getElementById('p-generated').textContent = 'Vygenerováno: ' + new Date().toLocaleString('cs-CZ');
