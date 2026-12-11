@@ -1,0 +1,455 @@
+/* ==========================================================================
+   Prohlídka rozcestníku (assets/js/tour.js) + tlačítko v hlavičce
+   Vzhled vychází z prvků webu: tlačítka panelu (.panel-btn), nabídka
+   Vzhled (.theme-menu) a modál Novinek (.changelog-modal-*).
+   ========================================================================== */
+
+/* ---- Tlačítko „Prohlídka“ vpravo v hlavičce (jako .panel-btn) ---- */
+.tour-start {
+    flex-shrink: 0;
+    position: relative;
+    height: 29px;
+    padding: 0 10px 0 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    color: #334155;
+    background: rgba(255, 255, 255, 0.75);
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.tour-start svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    color: #ea521f;
+}
+
+.tour-start:hover {
+    background: #ffffff;
+    color: #0f172a;
+    border-color: #cbd5e1;
+}
+
+.tour-start:focus-visible {
+    outline: 2px solid #ea521f;
+    outline-offset: 2px;
+}
+
+/* nový uživatel: tečka, dokud prohlídku poprvé nespustí */
+.tour-start.tour-start-new::after {
+    content: "";
+    position: absolute;
+    top: -3px;
+    right: -3px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #ea521f;
+    border: 2px solid #ffffff;
+}
+
+body.dark-theme .tour-start {
+    background: #1e293b;
+    border-color: #334155;
+    color: #cbd5e1;
+}
+
+body.dark-theme .tour-start:hover {
+    background: #334155;
+    border-color: #475569;
+    color: #f1f5f9;
+}
+
+body.dark-theme .tour-start svg {
+    color: #ff6b3d;
+}
+
+body.dark-theme .tour-start.tour-start-new::after {
+    border-color: #0f172a;
+}
+
+/* hlavička se pod 1080 px skládá do sloupce → tlačítko do pravého horního rohu */
+@media (max-width: 1080px) {
+    .header-inner {
+        position: relative;
+    }
+
+    .tour-start {
+        position: absolute;
+        top: 10px;
+        right: 14px;
+    }
+}
+
+@media (max-width: 640px) {
+    .tour-start {
+        padding: 0;
+        width: 29px;
+        justify-content: center;
+    }
+
+    .tour-start .tour-start-label {
+        display: none;
+    }
+}
+
+/* ---- Překryv a zvýraznění prvku ---- */
+.tour-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: none;
+}
+
+.tour-overlay.is-open {
+    display: block;
+}
+
+.tour-spot {
+    position: fixed;
+    border-radius: 10px;
+    box-shadow:
+        0 0 0 2px #ea521f,
+        0 0 0 9999px rgba(15, 23, 42, 0.55);
+    pointer-events: none;
+    transition: top 0.25s ease, left 0.25s ease, width 0.25s ease, height 0.25s ease;
+}
+
+.tour-overlay.is-centered .tour-spot {
+    box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.55);
+}
+
+body.dark-theme .tour-spot {
+    box-shadow:
+        0 0 0 2px #ff6b3d,
+        0 0 0 9999px rgba(2, 6, 23, 0.7);
+}
+
+body.dark-theme .tour-overlay.is-centered .tour-spot {
+    box-shadow: 0 0 0 9999px rgba(2, 6, 23, 0.7);
+}
+
+/* ---- Bublina (jako nabídka Vzhled / modál Novinek) ---- */
+.tour-pop {
+    position: fixed;
+    width: 340px;
+    max-width: calc(100vw - 24px);
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    color: #334155;
+    border: 1px solid #e2e8f0;
+    border-radius: 11px;
+    box-shadow: 0 12px 30px -6px rgba(15, 23, 42, 0.22), 0 4px 10px rgba(15, 23, 42, 0.05);
+    overflow: hidden;
+    transition: top 0.25s ease, left 0.25s ease;
+}
+
+body.dark-theme .tour-pop {
+    background: #1e293b;
+    color: #cbd5e1;
+    border-color: #334155;
+    box-shadow: 0 12px 30px -6px rgba(0, 0, 0, 0.6);
+}
+
+.tour-pop-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 10px 10px 12px;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+body.dark-theme .tour-pop-head {
+    background: #0f172a;
+    border-bottom-color: #334155;
+}
+
+/* maskot – zmenšený, statický (SVG z assets/js/jenda.js) */
+.tour-mascot {
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: rgba(234, 82, 31, 0.10);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.tour-mascot svg {
+    width: 22px;
+    height: auto;
+    display: block;
+}
+
+body.dark-theme .tour-mascot {
+    background: rgba(255, 107, 61, 0.14);
+}
+
+.tour-heading {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.tour-count {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #64748b;
+}
+
+.tour-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.25;
+}
+
+body.dark-theme .tour-count {
+    color: #94a3b8;
+}
+
+body.dark-theme .tour-title {
+    color: #f1f5f9;
+}
+
+.tour-close {
+    flex-shrink: 0;
+    align-self: flex-start;
+    width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: #64748b;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.tour-close svg {
+    width: 15px;
+    height: 15px;
+}
+
+.tour-close:hover {
+    background: #e2e8f0;
+    color: #0f172a;
+}
+
+body.dark-theme .tour-close:hover {
+    background: #334155;
+    color: #f1f5f9;
+}
+
+/* ---- Obsah ---- */
+.tour-body {
+    padding: 11px 14px 12px;
+    font-size: 12.5px;
+    line-height: 1.5;
+    max-height: min(46vh, 320px);
+    overflow-y: auto;
+}
+
+.tour-body p {
+    margin: 0;
+}
+
+.tour-body p + .tour-tools {
+    margin-top: 8px;
+}
+
+.tour-body b {
+    font-weight: 600;
+    color: #0f172a;
+}
+
+body.dark-theme .tour-body b {
+    color: #f1f5f9;
+}
+
+.tour-tools {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.tour-tools li {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    padding: 6px 0;
+    border-top: 1px solid #f1f5f9;
+}
+
+.tour-tools li:first-child {
+    border-top: none;
+    padding-top: 0;
+}
+
+.tour-tools li:last-child {
+    padding-bottom: 0;
+}
+
+.tour-tool-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.tour-tool-desc {
+    font-size: 11.5px;
+    color: #64748b;
+    line-height: 1.4;
+}
+
+body.dark-theme .tour-tools li {
+    border-top-color: #334155;
+}
+
+body.dark-theme .tour-tool-name {
+    color: #f1f5f9;
+}
+
+body.dark-theme .tour-tool-desc {
+    color: #94a3b8;
+}
+
+/* ---- Patička s tlačítky ---- */
+.tour-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 10px 8px 14px;
+    border-top: 1px solid #e2e8f0;
+}
+
+body.dark-theme .tour-foot {
+    border-top-color: #334155;
+}
+
+.tour-foot-right {
+    display: flex;
+    gap: 6px;
+}
+
+.tour-skip {
+    border: none;
+    background: transparent;
+    padding: 0;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    color: #64748b;
+    cursor: pointer;
+}
+
+.tour-skip:hover {
+    color: #0f172a;
+}
+
+body.dark-theme .tour-skip:hover {
+    color: #f1f5f9;
+}
+
+.tour-btn {
+    height: 29px;
+    min-width: 64px;
+    padding: 0 12px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    color: #334155;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.tour-btn:hover:not(:disabled) {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+    color: #0f172a;
+}
+
+.tour-btn:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+.tour-next {
+    background: #ea521f;
+    border-color: #ea521f;
+    color: #ffffff;
+}
+
+.tour-next:hover:not(:disabled) {
+    background: #d4461a;
+    border-color: #d4461a;
+    color: #ffffff;
+}
+
+.tour-btn:focus-visible,
+.tour-skip:focus-visible,
+.tour-close:focus-visible {
+    outline: 2px solid #ea521f;
+    outline-offset: 2px;
+}
+
+body.dark-theme .tour-btn {
+    background: #1e293b;
+    border-color: #334155;
+    color: #cbd5e1;
+}
+
+body.dark-theme .tour-btn:hover:not(:disabled) {
+    background: #334155;
+    border-color: #475569;
+    color: #f1f5f9;
+}
+
+body.dark-theme .tour-next {
+    background: #ea521f;
+    border-color: #ea521f;
+    color: #ffffff;
+}
+
+body.dark-theme .tour-next:hover:not(:disabled) {
+    background: #d4461a;
+    border-color: #d4461a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tour-spot,
+    .tour-pop {
+        transition: none;
+    }
+}
+
+@media print {
+    .tour-overlay,
+    .tour-start {
+        display: none !important;
+    }
+}

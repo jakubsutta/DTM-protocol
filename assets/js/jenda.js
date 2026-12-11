@@ -142,6 +142,10 @@
         return '<svg viewBox="' + viewBox + '" shape-rendering="crispEdges" aria-hidden="true">' + ART + '</svg>';
     }
 
+    // Statická verze maskota (mávající ruka, bez animace) – používá ji prohlídka (assets/js/tour.js)
+    window.JENDA_MASCOT_SVG = '<svg viewBox="0 0 20 28" shape-rendering="crispEdges" aria-hidden="true">' +
+        rects(POLE) + bodyRects() + rects(ARM_UP) + '</svg>';
+
     // ---------- STYLY ----------
     var css = [
         '.jenda-root{position:fixed;left:22px;bottom:0;z-index:900;font-family:inherit;pointer-events:none;}',

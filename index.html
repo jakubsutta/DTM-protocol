@@ -7,6 +7,7 @@
     <link rel="icon" href="favicon.svg?v=20261125d" type="image/svg+xml">
     <title>J.E.N.D.A. – Jednoduché Efektivní Nástroje Do Atomiconu</title>
     <link rel="stylesheet" href="assets/css/hub.css?v=20261207b">
+    <link rel="stylesheet" href="assets/css/tour.css?v=20261211b">
     <script>
         // Vzhled hned při načtení (před vykreslením), aby neproblikla jiná fotka na pozadí:
         // <html data-mode="light|dark" data-bg="olomouc|lugano|…">. Zbytek logiky je dole u nabídky Vzhled.
@@ -386,6 +387,16 @@
                                     class="has-tooltip tooltip-bara" data-tooltip="kubickova@atomicon.cz">Báře</a>.</span>
                         </div>
                     </div>
+
+                    <!-- Interaktivní prohlídka rozcestníku (assets/js/tour.js) -->
+                    <button type="button" class="tour-start" id="tour-start"
+                        title="Spustit prohlídku rozcestníku – co kde najdeš" aria-label="Spustit prohlídku rozcestníku">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+                        </svg>
+                        <span class="tour-start-label">Prohlídka</span>
+                    </button>
                 </div>
             </header>
 
@@ -1291,14 +1302,14 @@
                         </svg>
                         Novinky
                     </span>
-                    <span class="changelog-date" title="Zobrazit historii změn">10. 12. 2026</span>
+                    <span class="changelog-date" title="Zobrazit historii změn">11. 12. 2026</span>
                 </div>
                 <ul class="changelog-list">
-                    <li><span class="changelog-arrow">→</span><span class="changelog-text">Modul DTM a Katastr: hranice KÚ a čísla domů</span></li>
-                    <li><span class="changelog-arrow">→</span><span class="changelog-text">barvy podle znakového klíče, opravené vyhledávání</span></li>
+                    <li><span class="changelog-arrow">→</span><span class="changelog-text">Nová prohlídka rozcestníku (tlačítko Prohlídka)</span></li>
+                    <li><span class="changelog-arrow">→</span><span class="changelog-text">popis všech sekcí, nástrojů a panelu krok za krokem</span></li>
                 </ul>
                 <button type="button" class="changelog-more-btn" id="changelog-open-modal" aria-label="Zobrazit starší novinky a historii změn">
-                    <span>Zobrazit celou historii (13 verzí)</span>
+                    <span>Zobrazit celou historii (14 verzí)</span>
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <polyline points="9 18 15 12 9 6"></polyline>
                     </svg>
@@ -2125,11 +2136,23 @@
                 </button>
             </div>
             <div class="changelog-modal-body">
-                <!-- 10. 12. 2026 -->
+                <!-- 11. 12. 2026 -->
                 <div class="changelog-timeline-item is-current">
                     <div class="changelog-timeline-header">
-                        <span class="changelog-timeline-date">10. 12. 2026</span>
+                        <span class="changelog-timeline-date">11. 12. 2026</span>
                         <span class="changelog-timeline-tag">Aktuální verze</span>
+                    </div>
+                    <ul class="changelog-timeline-list">
+                        <li><span class="tl-arrow">→</span><strong>Prohlídka rozcestníku:</strong> Nové tlačítko <strong>Prohlídka</strong> vpravo v hlavičce spustí interaktivní návod – postupně zvýrazní každou ze 7 sekcí (s popisem všech nástrojů), kartu nástroje, hledání, přepínače zobrazení a vzhledu a jednotlivé části panelu (Oblíbené, Novinky, Dashboard, Další nástroje, Modul DTM a Katastr). Provází maskot J.E.N.D.A.</li>
+                        <li><span class="tl-arrow">→</span><strong>Ovládání prohlídky:</strong> Tlačítka Zpět / Další / Přeskočit nebo šipky a Esc. Funguje i v tmavém režimu a na mobilu; spustit jde také odkazem <em>index.html#prohlidka</em>.</li>
+                    </ul>
+                </div>
+
+                <!-- 10. 12. 2026 -->
+                <div class="changelog-timeline-item">
+                    <div class="changelog-timeline-header">
+                        <span class="changelog-timeline-date">10. 12. 2026</span>
+                        <span class="changelog-timeline-tag tag-past">Verze</span>
                     </div>
                     <ul class="changelog-timeline-list">
                         <li><span class="tl-arrow">→</span><strong>Modul DTM a Modul Katastr – hranice katastrálních území:</strong> Nová vlastní vrstva z RÚIAN místo WMS – čerchovaná hranice s bílým lemem a čitelnými názvy KÚ (bez kódu). V Modulu DTM modrá, v Modulu Katastr červená.</li>
@@ -2333,7 +2356,8 @@
         </div>
     </div>
 
-    <script src="assets/js/jenda.js?v=20261203a"></script>
+    <script src="assets/js/jenda.js?v=20261211a"></script>
+    <script src="assets/js/tour.js?v=20261211b"></script>
 </body>
 
 </html>
