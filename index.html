@@ -8,6 +8,7 @@
     <title>J.E.N.D.A. – Jednoduché Efektivní Nástroje Do Atomiconu</title>
     <link rel="stylesheet" href="assets/css/hub.css?v=20261207b">
     <link rel="stylesheet" href="assets/css/tour.css?v=20261211b">
+    <link rel="stylesheet" href="assets/css/hub-v2.css?v=20261212a">
     <script>
         // Vzhled hned při načtení (před vykreslením), aby neproblikla jiná fotka na pozadí:
         // <html data-mode="light|dark" data-bg="olomouc|lugano|…">. Zbytek logiky je dole u nabídky Vzhled.
@@ -21,6 +22,18 @@
             if (['olomouc', 'lugano', 'como', 'yellowstone', 'cartoon', 'forest', 'office', 'beach', 'gradient'].indexOf(bg) === -1) bg = 'olomouc';
             document.documentElement.setAttribute('data-mode', theme);
             document.documentElement.setAttribute('data-bg', bg);
+
+            // Nový vzhled (zkušební) – jen pro toho, kdo ho zapnul tlačítkem „Nový vzhled“.
+            // Styly: assets/css/hub-v2.css, logika: assets/js/hub-v2.js.
+            var ui = null, panel = null;
+            try { ui = localStorage.getItem('jenda_ui'); panel = localStorage.getItem('jenda_v2_panel'); } catch (e) { /* bez úložiště */ }
+            if (ui === 'v2') {
+                var html = document.documentElement;
+                html.setAttribute('data-ui', 'v2');
+                if (panel === 'closed' || window.innerWidth <= 1100) html.classList.add('v2-panel-closed');
+                // pojistka: stránku ukázat i v případě, že se hub-v2.js nenačte
+                setTimeout(function () { html.classList.add('v2-ready'); }, 2000);
+            }
         })();
     </script>
 </head>
@@ -2357,7 +2370,8 @@
     </div>
 
     <script src="assets/js/jenda.js?v=20261211a"></script>
-    <script src="assets/js/tour.js?v=20261211b"></script>
+    <script src="assets/js/tour.js?v=20261212a"></script>
+    <script src="assets/js/hub-v2.js?v=20261212a"></script>
 </body>
 
 </html>

@@ -112,14 +112,15 @@
             text: 'Po najetí myší se v rohu karty objeví hvězdička – přidá nástroj do <b>Oblíbených</b> v panelu.'
         },
         {
-            target: '.panel-search-box',
+            target: '.panel-search-box, .v2-search-btn',
             title: 'Hledání',
             text: 'Filtruje karty podle názvu a popisu. Zkratka <b>Ctrl+F</b>.'
         },
         {
-            target: '.panel-header-controls',
+            target: '.panel-header-controls, .v2-look-pane',
             title: 'Zobrazení a vzhled',
-            text: '<b>Seznam / Karty</b> přepíná kompaktní a dlaždicové zobrazení, <b>Vzhled</b> světlý / tmavý režim a pozadí.'
+            text: '<b>Seznam / Karty</b> přepíná kompaktní a dlaždicové zobrazení, <b>Vzhled</b> světlý / tmavý režim a pozadí.',
+            textV2: 'Světlý / tmavý režim, pozadí a zobrazení <b>Karty / Seznam</b>. Tady se dá vrátit i původní vzhled rozcestníku.'
         },
         {
             target: '.panel-favorites-section',
@@ -152,9 +153,10 @@
             text: 'Mapa katastru nemovitostí: parcely, budovy, katastrální území, adresy a RÚIAN.'
         },
         {
-            target: '.jenda-teaser, .jenda-figure',
+            target: '.jenda-teaser, .jenda-figure, .v2-jenda-btn',
             title: 'Tady bydlím',
-            text: 'Vlevo dole mě najdeš i mimo prohlídku. Klikni na mě a občas něco prozradím.'
+            text: 'Vlevo dole mě najdeš i mimo prohlídku. Klikni na mě a občas něco prozradím.',
+            textV2: 'V hlavičce vedle hledání mě najdeš i mimo prohlídku. Klikni na mě a občas něco prozradím.'
         },
         {
             target: '#tour-start',
@@ -182,6 +184,10 @@
 
     function findTarget(sel) {
         if (!sel) return null;
+        // nový vzhled (hub-v2.js): prvek může být ve schované záložce / zavřeném panelu
+        if (window.jendaTourReveal) {
+            try { window.jendaTourReveal(sel); } catch (e) { /* nevadí */ }
+        }
         var list = document.querySelectorAll(sel);
         for (var i = 0; i < list.length; i++) {
             if (isVisible(list[i])) return list[i];
@@ -281,7 +287,8 @@
 
         titleEl.textContent = s.title;
         // texty jsou pevně v kódu (STEPS), ne z uživatelského vstupu
-        var html = s.text ? '<p>' + s.text + '</p>' : '';
+        var text = (document.documentElement.getAttribute('data-ui') === 'v2' && s.textV2) || s.text;
+        var html = text ? '<p>' + text + '</p>' : '';
         if (s.tools) {
             html += '<ul class="tour-tools">' + s.tools.map(function (t) {
                 return '<li><span class="tour-tool-name">' + t[0] + '</span><span class="tour-tool-desc">' + t[1] + '</span></li>';
