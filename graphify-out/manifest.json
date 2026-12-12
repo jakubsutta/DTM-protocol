@@ -1,0 +1,548 @@
+{
+  ".claude/launch.json": {
+    "mtime": 1797096565.88191,
+    "seen": 1797098753.9806662,
+    "ast_hash": "525266105ed744aeb809b8135edbd847",
+    "semantic_hash": "525266105ed744aeb809b8135edbd847"
+  },
+  "apps/city-info/css/styles.css": {
+    "mtime": 1795266829.2446969,
+    "seen": 1797098753.98067,
+    "ast_hash": "5becb78e1017060dac94596cb630a305",
+    "semantic_hash": "5becb78e1017060dac94596cb630a305"
+  },
+  "apps/city-info/js/app.js": {
+    "mtime": 1795547108.2159383,
+    "seen": 1797098753.980672,
+    "ast_hash": "e5c93db02acfc188756a7ca8cb71ce90",
+    "semantic_hash": "e5c93db02acfc188756a7ca8cb71ce90"
+  },
+  "apps/city-info/js/ares.js": {
+    "mtime": 1795266829.2462132,
+    "seen": 1797098753.980673,
+    "ast_hash": "8d3c97644f6f49f3386d6b77d26ce540",
+    "semantic_hash": "8d3c97644f6f49f3386d6b77d26ce540"
+  },
+  "apps/city-info/js/config.js": {
+    "mtime": 1795266829.2463567,
+    "seen": 1797098753.980674,
+    "ast_hash": "6a5b5b01daf1c7ab035ab5b59ecdab49",
+    "semantic_hash": "6a5b5b01daf1c7ab035ab5b59ecdab49"
+  },
+  "apps/city-info/js/contacts.js": {
+    "mtime": 1795266829.2465472,
+    "seen": 1797098753.980675,
+    "ast_hash": "00f623a22ef55d92bd86499724eff9d4",
+    "semantic_hash": "00f623a22ef55d92bd86499724eff9d4"
+  },
+  "apps/city-info/js/helpers.js": {
+    "mtime": 1795266829.2467213,
+    "seen": 1797098753.9806762,
+    "ast_hash": "9cbd0bde025a4d1f6d91b3c2230178a8",
+    "semantic_hash": "9cbd0bde025a4d1f6d91b3c2230178a8"
+  },
+  "apps/city-info/js/map.js": {
+    "mtime": 1795266829.2476423,
+    "seen": 1797098753.9806771,
+    "ast_hash": "1ac5fc917bd86ca5b7b0f30e12c2f7f4",
+    "semantic_hash": "1ac5fc917bd86ca5b7b0f30e12c2f7f4"
+  },
+  "apps/city-info/js/render.js": {
+    "mtime": 1795266829.2478476,
+    "seen": 1797098753.9806771,
+    "ast_hash": "8c3d30c677f58cbaa0e2fff0c3d96ef6",
+    "semantic_hash": "8c3d30c677f58cbaa0e2fff0c3d96ef6"
+  },
+  "apps/city-info/js/search.js": {
+    "mtime": 1795547170.430681,
+    "seen": 1797098753.9806778,
+    "ast_hash": "eed7ea96f4a637ca8b0b63496a0ff58e",
+    "semantic_hash": "eed7ea96f4a637ca8b0b63496a0ff58e"
+  },
+  "apps/city-info/js/tabs.js": {
+    "mtime": 1795266829.2481375,
+    "seen": 1797098753.9806788,
+    "ast_hash": "04d874ba893896435cb7c8cb695a9dab",
+    "semantic_hash": "04d874ba893896435cb7c8cb695a9dab"
+  },
+  "apps/jvf-validator/jvf_checks.js": {
+    "mtime": 1797094845.4916687,
+    "seen": 1797098753.98068,
+    "ast_hash": "6e64b59d61299a7ce6fd1e8ae92ef0e3",
+    "semantic_hash": "6e64b59d61299a7ce6fd1e8ae92ef0e3"
+  },
+  "apps/jvf-validator/jvf_model_143.js": {
+    "mtime": 1794766849.7044013,
+    "seen": 1797098753.980681,
+    "ast_hash": "0a927b2f4a63852d05c073e038698716",
+    "semantic_hash": "0a927b2f4a63852d05c073e038698716"
+  },
+  "apps/jvf-validator/jvf_model_1502.js": {
+    "mtime": 1795452807.0084257,
+    "seen": 1797098753.980681,
+    "ast_hash": "9c2dbc892e1dcc8ce20da9d7c2d7d99a",
+    "semantic_hash": "9c2dbc892e1dcc8ce20da9d7c2d7d99a"
+  },
+  "apps/jvf-validator/jvf_syntax.js": {
+    "mtime": 1795452807.0090435,
+    "seen": 1797098753.980682,
+    "ast_hash": "f82c4cc4870ce537bed8cb653076926c",
+    "semantic_hash": "f82c4cc4870ce537bed8cb653076926c"
+  },
+  "apps/map-generator/css/style.css": {
+    "mtime": 1797094845.4928977,
+    "seen": 1797098753.980683,
+    "ast_hash": "804f417736164f692548677667e52b98",
+    "semantic_hash": "804f417736164f692548677667e52b98"
+  },
+  "apps/map-generator/js/app.js": {
+    "mtime": 1797094845.4954267,
+    "seen": 1797098753.980684,
+    "ast_hash": "75fcf5ddf054bdc7713c3b6e8037a7a4",
+    "semantic_hash": "75fcf5ddf054bdc7713c3b6e8037a7a4"
+  },
+  "apps/map-generator/js/config.js": {
+    "mtime": 1797094845.496231,
+    "seen": 1797098753.980684,
+    "ast_hash": "03864f9789ac8573123c25a4de54acbf",
+    "semantic_hash": "03864f9789ac8573123c25a4de54acbf"
+  },
+  "apps/map-generator/js/data.js": {
+    "mtime": 1797094845.4975982,
+    "seen": 1797098753.980685,
+    "ast_hash": "d67ce353b783b4822d72fa693345dbf2",
+    "semantic_hash": "d67ce353b783b4822d72fa693345dbf2"
+  },
+  "apps/map-generator/js/labels.js": {
+    "mtime": 1797094845.4981563,
+    "seen": 1797098753.9806862,
+    "ast_hash": "81971e93ef7469f885d8fe1d92943b33",
+    "semantic_hash": "81971e93ef7469f885d8fe1d92943b33"
+  },
+  "apps/map-generator/js/layout.js": {
+    "mtime": 1797094845.4984276,
+    "seen": 1797098753.9806871,
+    "ast_hash": "8492c1b28388d2fde5c637b3b0ee26d1",
+    "semantic_hash": "8492c1b28388d2fde5c637b3b0ee26d1"
+  },
+  "apps/map-generator/js/legend.js": {
+    "mtime": 1797094845.498984,
+    "seen": 1797098753.9806871,
+    "ast_hash": "c40cb42a4790d62cfb199953bf46ab09",
+    "semantic_hash": "c40cb42a4790d62cfb199953bf46ab09"
+  },
+  "apps/map-generator/js/map.js": {
+    "mtime": 1797094845.499468,
+    "seen": 1797098753.9806879,
+    "ast_hash": "710ee3c492bf7d0d510fa7aabd474796",
+    "semantic_hash": "710ee3c492bf7d0d510fa7aabd474796"
+  },
+  "apps/map-generator/js/panel.js": {
+    "mtime": 1797094845.4996297,
+    "seen": 1797098753.9806888,
+    "ast_hash": "53cc0b364c4f0a7eb7f4c86b3aa69b0e",
+    "semantic_hash": "53cc0b364c4f0a7eb7f4c86b3aa69b0e"
+  },
+  "apps/map-generator/js/renderers.js": {
+    "mtime": 1797094845.4999032,
+    "seen": 1797098753.98069,
+    "ast_hash": "04ee198a8b02f71baba03ee025412999",
+    "semantic_hash": "04ee198a8b02f71baba03ee025412999"
+  },
+  "apps/metodika-dtm/app.js": {
+    "mtime": 1795453044.595094,
+    "seen": 1797098753.980691,
+    "ast_hash": "ef30f24f154ca2b09cb888b7b3f3250c",
+    "semantic_hash": "ef30f24f154ca2b09cb888b7b3f3250c"
+  },
+  "apps/metodika-dtm/dtm-data.js": {
+    "mtime": 1795266829.2487779,
+    "seen": 1797098753.980691,
+    "ast_hash": "495a1f7c791276eab07d1fc2af8f341a",
+    "semantic_hash": "495a1f7c791276eab07d1fc2af8f341a"
+  },
+  "apps/metodika-dtm/style.css": {
+    "mtime": 1795266829.249279,
+    "seen": 1797098753.980692,
+    "ast_hash": "2261c23f142263f211e3903b39823f89",
+    "semantic_hash": "2261c23f142263f211e3903b39823f89"
+  },
+  "apps/modul-dtm/app.js": {
+    "mtime": 1797094845.501275,
+    "seen": 1797098753.980693,
+    "ast_hash": "9fcdee75c953a320e553395b7f93f762",
+    "semantic_hash": "9fcdee75c953a320e553395b7f93f762"
+  },
+  "apps/modul-dtm/style.css": {
+    "mtime": 1797094845.5027933,
+    "seen": 1797098753.980693,
+    "ast_hash": "9c0ec7c3995759b612ff404978110bec",
+    "semantic_hash": "9c0ec7c3995759b612ff404978110bec"
+  },
+  "apps/modul-katastr/app.js": {
+    "mtime": 1797094845.5037103,
+    "seen": 1797098753.980694,
+    "ast_hash": "c0754da1d93743a64c50a22e646658af",
+    "semantic_hash": "c0754da1d93743a64c50a22e646658af"
+  },
+  "apps/modul-katastr/style.css": {
+    "mtime": 1797094845.5049372,
+    "seen": 1797098753.980695,
+    "ast_hash": "84448b55d213ca60bfabfca2f891e16e",
+    "semantic_hash": "84448b55d213ca60bfabfca2f891e16e"
+  },
+  "assets/css/design-system.css": {
+    "mtime": 1795266829.2574487,
+    "seen": 1797098753.980695,
+    "ast_hash": "b3cca6c17490cd690b9e9923a9c4c16e",
+    "semantic_hash": "b3cca6c17490cd690b9e9923a9c4c16e"
+  },
+  "assets/css/hub-v2.css": {
+    "mtime": 1797097767.356248,
+    "seen": 1797098753.980696,
+    "ast_hash": "6f98f7baaddb32fa8693f4bd9b9211b4",
+    "semantic_hash": "6f98f7baaddb32fa8693f4bd9b9211b4"
+  },
+  "assets/css/hub.css": {
+    "mtime": 1797097379.9054868,
+    "seen": 1797098753.9806972,
+    "ast_hash": "02108b57dd292d09e72064b763018718",
+    "semantic_hash": "02108b57dd292d09e72064b763018718"
+  },
+  "assets/css/preview-actions.css": {
+    "mtime": 1797094845.5059354,
+    "seen": 1797098753.980698,
+    "ast_hash": "19145c2d6cb3beb6ff5f4b34eeb66547",
+    "semantic_hash": "19145c2d6cb3beb6ff5f4b34eeb66547"
+  },
+  "assets/css/tour.css": {
+    "mtime": 1797094845.5060923,
+    "seen": 1797098753.980698,
+    "ast_hash": "aac9e9b3cbec8de457e6e435c15da299",
+    "semantic_hash": "aac9e9b3cbec8de457e6e435c15da299"
+  },
+  "assets/js/adresni-mista.js": {
+    "mtime": 1797094845.5293121,
+    "seen": 1797098753.9806988,
+    "ast_hash": "f0d24a9352eec57ca26e19703e11f6ac",
+    "semantic_hash": "f0d24a9352eec57ca26e19703e11f6ac"
+  },
+  "assets/js/atomicon-core.js": {
+    "mtime": 1795266829.2576416,
+    "seen": 1797098753.9807,
+    "ast_hash": "b11c73e5a7918bca1a2c581c62413e95",
+    "semantic_hash": "b11c73e5a7918bca1a2c581c62413e95"
+  },
+  "assets/js/hub-v2.js": {
+    "mtime": 1797097754.5797763,
+    "seen": 1797098753.980701,
+    "ast_hash": "f32662885dfe33d79c6aebf35d4d94ad",
+    "semantic_hash": "f32662885dfe33d79c6aebf35d4d94ad"
+  },
+  "assets/js/jenda.js": {
+    "mtime": 1797097128.7708921,
+    "seen": 1797098753.980701,
+    "ast_hash": "c2a33d0cdac3e7bd6a52bbab1f615fd9",
+    "semantic_hash": "c2a33d0cdac3e7bd6a52bbab1f615fd9"
+  },
+  "assets/js/ku-hranice.js": {
+    "mtime": 1797094845.530238,
+    "seen": 1797098753.980702,
+    "ast_hash": "87532a21a110aaec5939e95ec1381905",
+    "semantic_hash": "87532a21a110aaec5939e95ec1381905"
+  },
+  "assets/js/pasport/ares.js": {
+    "mtime": 1795456275.473073,
+    "seen": 1797098753.9807029,
+    "ast_hash": "34e04603270d091664fab5b940eae4bb",
+    "semantic_hash": "34e04603270d091664fab5b940eae4bb"
+  },
+  "assets/js/pasport/backup.js": {
+    "mtime": 1795455875.7240117,
+    "seen": 1797098753.980704,
+    "ast_hash": "308f8192b4379243607ce19379b59a66",
+    "semantic_hash": "308f8192b4379243607ce19379b59a66"
+  },
+  "assets/js/pasport/checks.js": {
+    "mtime": 1795455922.1514595,
+    "seen": 1797098753.980704,
+    "ast_hash": "3282e4de46e9dbdf5df2a8eb5b18e903",
+    "semantic_hash": "3282e4de46e9dbdf5df2a8eb5b18e903"
+  },
+  "assets/js/pasport/core.js": {
+    "mtime": 1795455827.1365297,
+    "seen": 1797098753.980705,
+    "ast_hash": "551ed64dd292d0d4a83faea03c5120bc",
+    "semantic_hash": "551ed64dd292d0d4a83faea03c5120bc"
+  },
+  "assets/js/pasport/docx.js": {
+    "mtime": 1795456531.5019207,
+    "seen": 1797098753.980706,
+    "ast_hash": "0ccac137fe14ab0067dfda6423bc359c",
+    "semantic_hash": "0ccac137fe14ab0067dfda6423bc359c"
+  },
+  "assets/js/preview-actions.js": {
+    "mtime": 1797094845.5303345,
+    "seen": 1797098753.980706,
+    "ast_hash": "f0857f5ab4771f80ac4edf32026afa2a",
+    "semantic_hash": "f0857f5ab4771f80ac4edf32026afa2a"
+  },
+  "assets/js/tour.js": {
+    "mtime": 1797096888.643577,
+    "seen": 1797098753.9807072,
+    "ast_hash": "607fb52739721a7d012354aa4412ada6",
+    "semantic_hash": "607fb52739721a7d012354aa4412ada6"
+  },
+  "CLAUDE.md": {
+    "mtime": 1797094845.4899566,
+    "seen": 1797098753.9807081,
+    "ast_hash": "fa8385f803406de2060f7cee9ea2d168",
+    "semantic_hash": "fa8385f803406de2060f7cee9ea2d168"
+  },
+  "README.md": {
+    "mtime": 1797094845.4907448,
+    "seen": 1797098753.980709,
+    "ast_hash": "ee703fc775f2d01686570f7cf9deaede",
+    "semantic_hash": "ee703fc775f2d01686570f7cf9deaede"
+  },
+  "apps/city-info/index.html": {
+    "mtime": 1795547108.199524,
+    "seen": 1797098753.980709,
+    "ast_hash": "7503cd126936b11e00ad0711042ab768",
+    "semantic_hash": "7503cd126936b11e00ad0711042ab768"
+  },
+  "apps/jvf-validator/index.html": {
+    "mtime": 1795453033.2523339,
+    "seen": 1797098753.9807098,
+    "ast_hash": "f1f4539d0ca9922fe2b4f18f95a66aae",
+    "semantic_hash": "f1f4539d0ca9922fe2b4f18f95a66aae"
+  },
+  "apps/map-generator/index.html": {
+    "mtime": 1797094845.4947493,
+    "seen": 1797098753.980711,
+    "ast_hash": "0f4f0495aa456ca4ff9c6a15972aed3e",
+    "semantic_hash": "0f4f0495aa456ca4ff9c6a15972aed3e"
+  },
+  "apps/metodika-dtm/index.html": {
+    "mtime": 1795453033.2669399,
+    "seen": 1797098753.980711,
+    "ast_hash": "ce3bbe8010e8ae121bdeb0087de657da",
+    "semantic_hash": "ce3bbe8010e8ae121bdeb0087de657da"
+  },
+  "apps/modul-dtm/index.html": {
+    "mtime": 1797094845.501893,
+    "seen": 1797098753.980712,
+    "ast_hash": "5848d3aaa0381d6dc36d685db741aad7",
+    "semantic_hash": "5848d3aaa0381d6dc36d685db741aad7"
+  },
+  "apps/modul-katastr/index.html": {
+    "mtime": 1797094845.5041754,
+    "seen": 1797098753.980713,
+    "ast_hash": "68a6ca0eb3dd9609509940993fdc4118",
+    "semantic_hash": "68a6ca0eb3dd9609509940993fdc4118"
+  },
+  "index.html": {
+    "mtime": 1797097762.3667946,
+    "seen": 1797098753.980713,
+    "ast_hash": "92287cf2bea3f4d372928e488c1d9dd3",
+    "semantic_hash": "92287cf2bea3f4d372928e488c1d9dd3"
+  },
+  "tools/analyza/Export-SHP.html": {
+    "mtime": 1797094845.5320392,
+    "seen": 1797098753.980714,
+    "ast_hash": "84b708e433a7bacb6f6751cfa0589909",
+    "semantic_hash": "84b708e433a7bacb6f6751cfa0589909"
+  },
+  "tools/analyza/Find-parcel.html": {
+    "mtime": 1795547323.3738642,
+    "seen": 1797098753.980715,
+    "ast_hash": "d0da65e14d1b2459405f0681427bbd90",
+    "semantic_hash": "d0da65e14d1b2459405f0681427bbd90"
+  },
+  "tools/analyza/Svazitost-plochy.html": {
+    "mtime": 1795453033.1075776,
+    "seen": 1797098753.980716,
+    "ast_hash": "38d8409373de9e6282f7610b7acc16a4",
+    "semantic_hash": "38d8409373de9e6282f7610b7acc16a4"
+  },
+  "tools/analyza/obecni-parcely.html": {
+    "mtime": 1797094845.534297,
+    "seen": 1797098753.980716,
+    "ast_hash": "bfa2856a314e18afdc7e2050336034b8",
+    "semantic_hash": "bfa2856a314e18afdc7e2050336034b8"
+  },
+  "tools/databaze/Seznam-DZ.html": {
+    "mtime": 1795453033.1151,
+    "seen": 1797098753.980717,
+    "ast_hash": "827fb1533b7b960ddaf3e6254a61a911",
+    "semantic_hash": "827fb1533b7b960ddaf3e6254a61a911"
+  },
+  "tools/easter-egg/horni-namesti.html": {
+    "mtime": 1797094845.5345845,
+    "seen": 1797098753.9807181,
+    "ast_hash": "479b49d964a207bbb14507a282ca4947",
+    "semantic_hash": "479b49d964a207bbb14507a282ca4947"
+  },
+  "tools/easter-egg/pauza.html": {
+    "mtime": 1797094845.5351944,
+    "seen": 1797098753.980719,
+    "ast_hash": "33944498eeb311570321f8bc64fe4ab8",
+    "semantic_hash": "33944498eeb311570321f8bc64fe4ab8"
+  },
+  "tools/easter-egg/stupkova-18.html": {
+    "mtime": 1797094845.5354695,
+    "seen": 1797098753.980719,
+    "ast_hash": "a73ecbcbe4565f3fed81eb84957cd864",
+    "semantic_hash": "a73ecbcbe4565f3fed81eb84957cd864"
+  },
+  "tools/experimentalni/3d-prohlizec.html": {
+    "mtime": 1797094845.535955,
+    "seen": 1797098753.98072,
+    "ast_hash": "98bc131fd6bfa84e760381675277db3c",
+    "semantic_hash": "98bc131fd6bfa84e760381675277db3c"
+  },
+  "tools/experimentalni/Obec-GA-banner.html": {
+    "mtime": 1797094845.5365603,
+    "seen": 1797098753.980721,
+    "ast_hash": "0bb96784822153eef9e118dbbfcfc768",
+    "semantic_hash": "0bb96784822153eef9e118dbbfcfc768"
+  },
+  "tools/experimentalni/navod-kontrola.html": {
+    "mtime": 1797094845.5370297,
+    "seen": 1797098753.980722,
+    "ast_hash": "8b7758234e6a3902d73257b04b90de42",
+    "semantic_hash": "8b7758234e6a3902d73257b04b90de42"
+  },
+  "tools/exporty/Card_Export.html": {
+    "mtime": 1797094845.537386,
+    "seen": 1797098753.980722,
+    "ast_hash": "4e16ea174675cff255e0593c7e675b9d",
+    "semantic_hash": "4e16ea174675cff255e0593c7e675b9d"
+  },
+  "tools/exporty/Table_Export.html": {
+    "mtime": 1797094845.5383034,
+    "seen": 1797098753.980723,
+    "ast_hash": "fbbe9e9554ca5001bb7c99a7b21917f4",
+    "semantic_hash": "fbbe9e9554ca5001bb7c99a7b21917f4"
+  },
+  "tools/exporty/calendar-generator.html": {
+    "mtime": 1797094845.5387578,
+    "seen": 1797098753.9807239,
+    "ast_hash": "0f7d1ca3b2458592feab9bc5da5df420",
+    "semantic_hash": "0f7d1ca3b2458592feab9bc5da5df420"
+  },
+  "tools/pasporty/Text_Pasport-AKT.html": {
+    "mtime": 1797094845.5393648,
+    "seen": 1797098753.9807239,
+    "ast_hash": "5436ffa9f219b5bb52a000d4cd9ad151",
+    "semantic_hash": "5436ffa9f219b5bb52a000d4cd9ad151"
+  },
+  "tools/pasporty/Text_Pasport-DZ.html": {
+    "mtime": 1797094845.5399203,
+    "seen": 1797098753.980725,
+    "ast_hash": "e045fddba6553e1d0fe4f83e2693709c",
+    "semantic_hash": "e045fddba6553e1d0fe4f83e2693709c"
+  },
+  "tools/pasporty/Text_Pasport-HRB.html": {
+    "mtime": 1797094845.541147,
+    "seen": 1797098753.980726,
+    "ast_hash": "01b3488068f81414d04c7396b2d2487d",
+    "semantic_hash": "01b3488068f81414d04c7396b2d2487d"
+  },
+  "tools/pasporty/Text_Pasport-KAN.html": {
+    "mtime": 1797094845.5418336,
+    "seen": 1797098753.980727,
+    "ast_hash": "0cc8a08be3777ad6e70c475ebc6d8f39",
+    "semantic_hash": "0cc8a08be3777ad6e70c475ebc6d8f39"
+  },
+  "tools/pasporty/Text_Pasport-KOM.html": {
+    "mtime": 1797094845.5424871,
+    "seen": 1797098753.980727,
+    "ast_hash": "ba1d083a7a6bc5094c273fd2fbb510ef",
+    "semantic_hash": "ba1d083a7a6bc5094c273fd2fbb510ef"
+  },
+  "tools/pasporty/Text_Pasport-NDZ.html": {
+    "mtime": 1797094845.5429142,
+    "seen": 1797098753.9807281,
+    "ast_hash": "c0c6d43ec6ec221a165e168d89c015ad",
+    "semantic_hash": "c0c6d43ec6ec221a165e168d89c015ad"
+  },
+  "tools/pasporty/Text_Pasport-OR.html": {
+    "mtime": 1797094845.5434933,
+    "seen": 1797098753.980729,
+    "ast_hash": "d57781a4bec6130e6efd0bd44f576892",
+    "semantic_hash": "d57781a4bec6130e6efd0bd44f576892"
+  },
+  "tools/pasporty/Text_Pasport-VO.html": {
+    "mtime": 1797094845.5439684,
+    "seen": 1797098753.98073,
+    "ast_hash": "81194eacb485bc0e59f2d51ee018f6a8",
+    "semantic_hash": "81194eacb485bc0e59f2d51ee018f6a8"
+  },
+  "tools/pasporty/Text_Pasport-VOD.html": {
+    "mtime": 1797094845.5444577,
+    "seen": 1797098753.98073,
+    "ast_hash": "20a3a8500abe3610e730f93ee779d5d4",
+    "semantic_hash": "20a3a8500abe3610e730f93ee779d5d4"
+  },
+  "tools/pasporty/Text_Pasport-ZEL.html": {
+    "mtime": 1797094845.5448315,
+    "seen": 1797098753.9807308,
+    "ast_hash": "bd8eefde26db8502d92979fa6b735f75",
+    "semantic_hash": "bd8eefde26db8502d92979fa6b735f75"
+  },
+  "tools/pomucky/GISAdmin-Manual-IMG.html": {
+    "mtime": 1797094845.5451152,
+    "seen": 1797098753.980732,
+    "ast_hash": "508c7cf90e2c37b666ef3d9e5435f6cc",
+    "semantic_hash": "508c7cf90e2c37b666ef3d9e5435f6cc"
+  },
+  "tools/propagace/Mockup-web.html": {
+    "mtime": 1795453033.2053237,
+    "seen": 1797098753.980732,
+    "ast_hash": "dcdde9916971bbdd96963c816f2e9ca1",
+    "semantic_hash": "dcdde9916971bbdd96963c816f2e9ca1"
+  },
+  "tools/propagace/Post-label.html": {
+    "mtime": 1797094845.5455878,
+    "seen": 1797098753.980733,
+    "ast_hash": "effcdfc4addc417d030e8cc5561273f0",
+    "semantic_hash": "effcdfc4addc417d030e8cc5561273f0"
+  },
+  "tools/propagace/Propagace.html": {
+    "mtime": 1797094845.5474102,
+    "seen": 1797098753.9807339,
+    "ast_hash": "e4f4fec755e7c4eca29c593b0460e404",
+    "semantic_hash": "e4f4fec755e7c4eca29c593b0460e404"
+  },
+  "tools/protokoly/JVF-DUI.html": {
+    "mtime": 1797094845.5476243,
+    "seen": 1797098753.980736,
+    "ast_hash": "e0077687187a10f82ada3cc9d315ed7f",
+    "semantic_hash": "e0077687187a10f82ada3cc9d315ed7f"
+  },
+  "tools/protokoly/Protokol-JVF_validace.html": {
+    "mtime": 1797094845.5480402,
+    "seen": 1797098753.980736,
+    "ast_hash": "36e299ca3e00c67f6bede4cfcc487df7",
+    "semantic_hash": "36e299ca3e00c67f6bede4cfcc487df7"
+  },
+  "tools/protokoly/Protokol-predavaci-tisk.html": {
+    "mtime": 1797094845.5482059,
+    "seen": 1797098753.980737,
+    "ast_hash": "5f54dd0aa0e707695cb2e7e7425ede76",
+    "semantic_hash": "5f54dd0aa0e707695cb2e7e7425ede76"
+  },
+  "tools/protokoly/Protokol-predavaci.html": {
+    "mtime": 1797094845.549169,
+    "seen": 1797098753.9807382,
+    "ast_hash": "a3ce1a4809fa25e5bd3b597a907bf2ec",
+    "semantic_hash": "a3ce1a4809fa25e5bd3b597a907bf2ec"
+  },
+  "tools/protokoly/Protokol_DTM-vlozeni.html": {
+    "mtime": 1797094845.5494409,
+    "seen": 1797098753.980739,
+    "ast_hash": "fbb4da8e11857969246b452192584ab0",
+    "semantic_hash": "fbb4da8e11857969246b452192584ab0"
+  }
+}
