@@ -6,9 +6,11 @@
    níže. Kdo nový vzhled nezapne, má rozcestník beze změny (hub.css).
    Logika (přestavba hlavičky a panelu, záložky, hledání) je v assets/js/hub-v2.js.
 
-   Zásady: čistý a jednoduchý vzhled, bez barevných přechodů a štítků,
-   plovoucí hlavička a panel se zaoblením, jemný závoj přes pozadí,
-   bez „baterky“ u kurzoru. Karty a sekce zůstávají jako v původním vzhledu.
+   Zásady: čistý a jednoduchý vzhled laděný do barev Claude (matná bílá,
+   grafitová, terakotová tlačítka), bez barevných přechodů
+   a štítků, plovoucí hlavička a panel se zaoblením, bez „baterky“ u kurzoru.
+   Výchozí pozadí je jednobarevné (data-bg="plain", hub.css); s fotkou jemný závoj.
+   Barvy ikon karet zůstávají podle nástrojů.
    ========================================================================== */
 
 /* ---- Tlačítko „Nový vzhled“ v původní hlavičce (jen původní vzhled) ---- */
@@ -84,31 +86,302 @@ body.dark-theme .ui-switch-btn:hover {
 /* ==========================================================================
    Vše níže platí jen pro nový vzhled
    ========================================================================== */
+/* Paleta podle Claude: světlá = matná bílá + téměř černý text, tmavá = teplá grafitová;
+   akcent terakota. Hlavička a panel jsou lehce průhledné (--v2-surface + rozmazání). Pozadí stránky: --bg-plain-day / --bg-plain-night v hub.css. */
 html[data-ui="v2"] {
     --v2-panel-w: 300px;
     --v2-gap: 12px;
     --v2-radius: 16px;
-    --v2-surface: rgba(255, 255, 255, 0.84);
+    --v2-surface: rgba(252, 252, 251, 0.72);
     --v2-surface-solid: #ffffff;
-    --v2-border: rgba(226, 232, 240, 0.95);
-    --v2-line: rgba(226, 232, 240, 0.9);
-    --v2-text: #0f172a;
-    --v2-muted: #64748b;
-    --v2-hover: rgba(15, 23, 42, 0.05);
-    --v2-accent: #ea521f;
-    --v2-shadow: 0 6px 24px rgba(15, 23, 42, 0.07);
+    --v2-border: #e6e6e3;
+    --v2-line: #ececea;
+    --v2-text: #1f1e1d;
+    --v2-muted: #6b6b68;
+    --v2-hover: rgba(31, 30, 29, 0.05);
+    --v2-accent: #c96442;
+    --v2-accent-hover: #b4583a;
+    --v2-on-accent: #ffffff;
+    --v2-accent-tint: rgba(201, 100, 66, 0.1);
+    --v2-shadow: 0 1px 2px rgba(31, 30, 29, 0.04), 0 4px 16px rgba(31, 30, 29, 0.04);
 }
 
 html[data-ui="v2"][data-mode="dark"] {
-    --v2-surface: rgba(15, 23, 42, 0.82);
-    --v2-surface-solid: #0f172a;
-    --v2-border: rgba(51, 65, 85, 0.9);
-    --v2-line: rgba(51, 65, 85, 0.85);
-    --v2-text: #f1f5f9;
-    --v2-muted: #94a3b8;
-    --v2-hover: rgba(255, 255, 255, 0.06);
-    --v2-accent: #f97316;
-    --v2-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+    --v2-surface: rgba(31, 30, 29, 0.74);
+    --v2-surface-solid: #30302e;
+    --v2-border: #3d3c38;
+    --v2-line: #35342f;
+    --v2-text: #f5f4ee;
+    --v2-muted: #a6a39a;
+    --v2-hover: rgba(245, 244, 238, 0.06);
+    --v2-accent: #d97757;
+    --v2-accent-hover: #c4694b;
+    --v2-on-accent: #ffffff;
+    --v2-accent-tint: rgba(217, 119, 87, 0.14);
+    --v2-shadow: 0 1px 2px rgba(0, 0, 0, 0.2), 0 4px 16px rgba(0, 0, 0, 0.18);
+}
+
+/* ---- Barva zvýraznění (Vzhled → Barva zvýraznění, localStorage 'jenda_v2_accent') ----
+   <html data-accent="…"> nastavuje už skript v <head>; bez atributu = terakota (výše).
+   Mění tlačítka, ikony a akcenty rozhraní, ne barvy karet nástrojů. */
+html[data-ui="v2"][data-accent="blue"] {
+    --v2-accent: #2f6fd6;
+    --v2-accent-hover: #265cb4;
+    --v2-accent-tint: rgba(47, 111, 214, 0.1);
+}
+
+html[data-ui="v2"][data-accent="blue"][data-mode="dark"] {
+    --v2-accent: #5b93ea;
+    --v2-accent-hover: #4a82d9;
+    --v2-accent-tint: rgba(91, 147, 234, 0.16);
+}
+
+html[data-ui="v2"][data-accent="green"] {
+    --v2-accent: #2f8a57;
+    --v2-accent-hover: #26734a;
+    --v2-accent-tint: rgba(47, 138, 87, 0.1);
+}
+
+html[data-ui="v2"][data-accent="green"][data-mode="dark"] {
+    --v2-accent: #4fae7a;
+    --v2-accent-hover: #439c6b;
+    --v2-accent-tint: rgba(79, 174, 122, 0.16);
+}
+
+html[data-ui="v2"][data-accent="purple"] {
+    --v2-accent: #7c5cc4;
+    --v2-accent-hover: #6a4bb0;
+    --v2-accent-tint: rgba(124, 92, 196, 0.1);
+}
+
+html[data-ui="v2"][data-accent="purple"][data-mode="dark"] {
+    --v2-accent: #9b82e0;
+    --v2-accent-hover: #8a70d2;
+    --v2-accent-tint: rgba(155, 130, 224, 0.16);
+}
+
+html[data-ui="v2"][data-accent="pink"] {
+    --v2-accent: #c2477a;
+    --v2-accent-hover: #a83a68;
+    --v2-accent-tint: rgba(194, 71, 122, 0.1);
+}
+
+html[data-ui="v2"][data-accent="pink"][data-mode="dark"] {
+    --v2-accent: #e07aa5;
+    --v2-accent-hover: #d26893;
+    --v2-accent-tint: rgba(224, 122, 165, 0.16);
+}
+
+html[data-ui="v2"][data-accent="orange"] {
+    --v2-accent: #e0531f;
+    --v2-accent-hover: #c94716;
+    --v2-accent-tint: rgba(224, 83, 31, 0.1);
+}
+
+html[data-ui="v2"][data-accent="orange"][data-mode="dark"] {
+    --v2-accent: #f2733f;
+    --v2-accent-hover: #e3642f;
+    --v2-accent-tint: rgba(242, 115, 63, 0.16);
+}
+
+html[data-ui="v2"][data-accent="red"] {
+    --v2-accent: #c93b3b;
+    --v2-accent-hover: #b03030;
+    --v2-accent-tint: rgba(201, 59, 59, 0.1);
+}
+
+html[data-ui="v2"][data-accent="red"][data-mode="dark"] {
+    --v2-accent: #e06666;
+    --v2-accent-hover: #d35555;
+    --v2-accent-tint: rgba(224, 102, 102, 0.16);
+}
+
+html[data-ui="v2"][data-accent="indigo"] {
+    --v2-accent: #4f5bd5;
+    --v2-accent-hover: #4049bb;
+    --v2-accent-tint: rgba(79, 91, 213, 0.1);
+}
+
+html[data-ui="v2"][data-accent="indigo"][data-mode="dark"] {
+    --v2-accent: #8b93f0;
+    --v2-accent-hover: #7a83e6;
+    --v2-accent-tint: rgba(139, 147, 240, 0.16);
+}
+
+html[data-ui="v2"][data-accent="sky"] {
+    --v2-accent: #0277b5;
+    --v2-accent-hover: #02669b;
+    --v2-accent-tint: rgba(2, 119, 181, 0.1);
+}
+
+html[data-ui="v2"][data-accent="sky"][data-mode="dark"] {
+    --v2-accent: #38bdf8;
+    --v2-accent-hover: #22acea;
+    --v2-on-accent: #1f1e1d;
+    --v2-accent-tint: rgba(56, 189, 248, 0.16);
+}
+
+html[data-ui="v2"][data-accent="teal"] {
+    --v2-accent: #0f8a84;
+    --v2-accent-hover: #0c7570;
+    --v2-accent-tint: rgba(15, 138, 132, 0.1);
+}
+
+html[data-ui="v2"][data-accent="teal"][data-mode="dark"] {
+    --v2-accent: #3fb8b0;
+    --v2-accent-hover: #33a69f;
+    --v2-on-accent: #1f1e1d;
+    --v2-accent-tint: rgba(63, 184, 176, 0.16);
+}
+
+html[data-ui="v2"][data-accent="amber"] {
+    --v2-accent: #b26b00;
+    --v2-accent-hover: #965a00;
+    --v2-accent-tint: rgba(178, 107, 0, 0.1);
+}
+
+html[data-ui="v2"][data-accent="amber"][data-mode="dark"] {
+    --v2-accent: #e0a43a;
+    --v2-accent-hover: #d0952c;
+    --v2-on-accent: #1f1e1d;
+    --v2-accent-tint: rgba(224, 164, 58, 0.16);
+}
+
+html[data-ui="v2"][data-accent="graphite"] {
+    --v2-accent: #3d3d3a;
+    --v2-accent-hover: #262624;
+    --v2-accent-tint: rgba(61, 61, 58, 0.08);
+}
+
+html[data-ui="v2"][data-accent="graphite"][data-mode="dark"] {
+    --v2-accent: #d6d5d0;
+    --v2-accent-hover: #c4c3bd;
+    --v2-on-accent: #1f1e1d;
+    --v2-accent-tint: rgba(214, 213, 208, 0.12);
+}
+
+/* Dosud pevně oranžové prvky z hub.css, tour.css a jenda.js → barva zvýraznění.
+   Předpona „body“ kvůli přednosti před pravidly body.dark-theme … */
+html[data-ui="v2"] body h1.brand-title .brand-dot,
+html[data-ui="v2"] body .brand-desc .acro-lead,
+html[data-ui="v2"] body .theme-option-check,
+html[data-ui="v2"] body .theme-option[aria-checked="true"] .theme-option-name,
+html[data-ui="v2"] body .theme-option[aria-checked="true"] .theme-option-icon,
+html[data-ui="v2"] body .bg-option[aria-checked="true"] .bg-option-name,
+html[data-ui="v2"] body .panel-tool-item:hover .panel-tool-name,
+html[data-ui="v2"] body .panel-section-header-clickable:hover .panel-section-title,
+html[data-ui="v2"] body .panel-section-header-clickable:hover .changelog-date,
+html[data-ui="v2"] body .panel-github-btn:hover,
+html[data-ui="v2"] body .jenda-name,
+html[data-ui="v2"] body .jenda-text a,
+html[data-ui="v2"] body .jenda-close:hover {
+    color: var(--v2-accent);
+}
+
+html[data-ui="v2"] body .theme-option[aria-checked="true"] {
+    background: var(--v2-accent-tint);
+}
+
+html[data-ui="v2"] body .bg-option[aria-checked="true"] .bg-thumb {
+    box-shadow: 0 0 0 2px var(--v2-accent);
+}
+
+html[data-ui="v2"] body .jenda-dots span {
+    background: var(--v2-accent-tint);
+}
+
+html[data-ui="v2"] body .jenda-dots span.is-on {
+    background: var(--v2-accent);
+}
+
+html[data-ui="v2"] body .jenda-close:hover {
+    background: var(--v2-accent-tint);
+}
+
+/* Prohlídka */
+html[data-ui="v2"] body .tour-spot {
+    box-shadow:
+        0 0 0 2px var(--v2-accent),
+        0 0 0 9999px rgba(15, 23, 42, 0.55);
+}
+
+html[data-ui="v2"] body .tour-mascot {
+    background: var(--v2-accent-tint);
+}
+
+html[data-ui="v2"] body .tour-start.tour-start-new::after {
+    background: var(--v2-accent);
+}
+
+html[data-ui="v2"] body .tour-next {
+    background: var(--v2-accent);
+    border-color: var(--v2-accent);
+    color: var(--v2-on-accent);
+}
+
+html[data-ui="v2"] body .tour-next:hover:not(:disabled) {
+    background: var(--v2-accent-hover);
+    border-color: var(--v2-accent-hover);
+    color: var(--v2-on-accent);
+}
+
+html[data-ui="v2"] body .tour-btn:focus-visible,
+html[data-ui="v2"] body .tour-skip:focus-visible,
+html[data-ui="v2"] body .tour-close:focus-visible {
+    outline-color: var(--v2-accent);
+}
+
+/* Volba barvy v záložce Vzhled */
+html[data-ui="v2"] .v2-accent-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 30px);
+    justify-content: space-between;
+    row-gap: 12px;
+    padding: 4px 6px;
+}
+
+html[data-ui="v2"] .v2-accent-opt {
+    position: relative;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: var(--swatch);
+    cursor: pointer;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+    transition: transform 0.12s ease;
+}
+
+html[data-ui="v2"] .v2-accent-opt:hover {
+    transform: scale(1.08);
+}
+
+html[data-ui="v2"] .v2-accent-opt[aria-checked="true"] {
+    box-shadow: 0 0 0 2px var(--v2-surface-solid), 0 0 0 4px var(--swatch);
+}
+
+html[data-ui="v2"] .v2-accent-opt[aria-checked="true"]::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 46%;
+    width: 6px;
+    height: 11px;
+    border: solid var(--swatch-on, #ffffff);
+    border-width: 0 2px 2px 0;
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+html[data-ui="v2"] .v2-accent-opt:focus-visible {
+    outline: 2px solid var(--v2-text);
+    outline-offset: 4px;
+}
+
+html[data-ui="v2"] .v2-accent-name {
+    margin: 8px 2px 0;
+    font-size: 11.5px;
+    color: var(--v2-muted);
 }
 
 /* Než skript přestaví stránku, nic neukazovat (bez probliknutí původního rozložení).
@@ -135,13 +408,80 @@ html[data-ui="v2"][data-mode="dark"] .bg-blurred::after {
     background: rgba(2, 6, 23, 0.62);
 }
 
-html[data-ui="v2"][data-bg="gradient"] .bg-blurred {
+html[data-ui="v2"][data-bg="gradient"] .bg-blurred,
+html[data-ui="v2"][data-bg="plain"] .bg-blurred {
     filter: none;
     transform: none;
 }
 
-html[data-ui="v2"][data-bg="gradient"] .bg-blurred::after {
+html[data-ui="v2"][data-bg="gradient"] .bg-blurred::after,
+html[data-ui="v2"][data-bg="plain"] .bg-blurred::after {
     background: transparent;
+}
+
+/* ---- Karty a sekce v barvách Claude ---- */
+html[data-ui="v2"] body {
+    color: var(--v2-text);
+}
+
+html[data-ui="v2"] .column-header {
+    border-bottom: 1px solid var(--v2-line);
+    padding-bottom: 8px;
+}
+
+html[data-ui="v2"] .column-title {
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--v2-text);
+}
+
+html[data-ui="v2"] .column-header:hover .column-title {
+    color: var(--v2-accent);
+}
+
+html[data-ui="v2"] .column-count {
+    color: var(--v2-muted);
+    background: var(--v2-hover);
+    border-color: transparent;
+}
+
+html[data-ui="v2"] .column-collapse-btn {
+    color: var(--v2-muted);
+    background: transparent;
+    border-color: var(--v2-border);
+}
+
+html[data-ui="v2"] .column-collapse-btn:hover {
+    color: var(--v2-accent);
+    background: var(--v2-hover);
+    border-color: var(--v2-border);
+    transform: none;
+}
+
+html[data-ui="v2"] .card {
+    background-color: var(--v2-surface-solid);
+    border-color: var(--v2-border);
+    border-radius: 12px;
+    box-shadow: none;
+}
+
+html[data-ui="v2"] .card:hover {
+    background-color: var(--v2-surface-solid);
+    border-color: color-mix(in srgb, var(--c, #6b6a63) 35%, var(--v2-border));
+}
+
+html[data-ui="v2"] .card-title {
+    color: var(--v2-text);
+}
+
+html[data-ui="v2"] .card-desc {
+    color: var(--v2-muted);
+}
+
+html[data-ui="v2"] .no-results-msg {
+    color: var(--v2-muted);
 }
 
 /* ---- Rozložení: obsah vlevo, plovoucí panel vpravo ---- */
@@ -170,8 +510,8 @@ html[data-ui="v2"] .main-header {
     width: auto;
     margin: var(--v2-gap) var(--v2-gap) 0;
     background: var(--v2-surface);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(18px) saturate(1.4);
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
     border: 1px solid var(--v2-border);
     border-radius: var(--v2-radius);
     box-shadow: var(--v2-shadow);
@@ -205,26 +545,74 @@ html[data-ui="v2"] .header-icon-tile {
     box-shadow: none;
 }
 
-/* Upozornění: prostý text, může se zalomit */
+/* Upozornění: původní pruh skrytý, text je v okně pod tlačítkem „Kontrola PDF“ */
 html[data-ui="v2"] .header-notice {
-    justify-content: center;
-    padding: 0;
-    background: none;
-    border: none;
+    display: none !important;
 }
 
-html[data-ui="v2"] .notice-text {
-    flex-wrap: wrap;
-    justify-content: flex-start;
+html[data-ui="v2"] .v2-notice {
+    position: relative;
+}
+
+
+html[data-ui="v2"] .v2-notice-pop {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 960;
+    width: 320px;
+    padding: 12px 14px 13px;
+    background: var(--v2-surface-solid);
+    border: 1px solid var(--v2-border);
+    border-radius: 12px;
+    box-shadow: 0 12px 32px rgba(31, 30, 29, 0.14);
+}
+
+html[data-ui="v2"][data-mode="dark"] .v2-notice-pop {
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+html[data-ui="v2"] .v2-notice.is-open .v2-notice-pop {
+    display: block;
+}
+
+html[data-ui="v2"] .v2-notice-title {
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--v2-text);
+}
+
+html[data-ui="v2"] .v2-notice-pop .notice-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
     white-space: normal;
     text-align: left;
-    column-gap: 10px;
-    row-gap: 2px;
-    font-size: 11.5px;
+    font-size: 12.5px;
+    line-height: 1.45;
 }
 
-html[data-ui="v2"] .notice-sep {
+html[data-ui="v2"] .v2-notice-pop .notice-primary,
+html[data-ui="v2"] .v2-notice-pop .notice-secondary {
+    color: var(--v2-text);
+    font-weight: 500;
+}
+
+html[data-ui="v2"] .v2-notice-pop .notice-sep {
     display: none;
+}
+
+html[data-ui="v2"] body .v2-notice-pop .has-tooltip {
+    color: var(--v2-accent);
+    font-weight: 600;
+    text-decoration-color: var(--v2-accent);
+}
+
+html[data-ui="v2"] body .v2-notice-pop .has-tooltip:hover {
+    color: var(--v2-accent-hover);
 }
 
 /* ---- Akce vpravo v hlavičce ---- */
@@ -233,14 +621,19 @@ html[data-ui="v2"] .v2-actions {
     align-items: center;
     gap: 8px;
     flex-shrink: 0;
+    margin-left: auto;
 }
 
+/* Všechna tlačítka v hlavičce: stejný čtverec 38 × 38 jen s ikonou (popis v title),
+   ikony v terakotové barvě; rozbalené = terakotová výplň s bílou ikonou */
 html[data-ui="v2"] .v2-hbtn,
 html[data-ui="v2"] .v2-actions .tour-start {
     position: relative;
+    flex-shrink: 0;
+    width: 38px;
     height: 38px;
     min-width: 38px;
-    padding: 0 12px;
+    padding: 0;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -256,11 +649,22 @@ html[data-ui="v2"] .v2-actions .tour-start {
     transition: background 0.15s, border-color 0.15s;
 }
 
+html[data-ui="v2"] .v2-hbtn,
+html[data-ui="v2"] .v2-actions .tour-start {
+    background: var(--v2-accent-tint);
+    border-color: transparent;
+}
+
 html[data-ui="v2"] .v2-hbtn:hover,
 html[data-ui="v2"] .v2-actions .tour-start:hover {
-    background: var(--v2-hover);
-    border-color: var(--v2-border);
-    color: var(--v2-text);
+    background: var(--v2-accent);
+    border-color: var(--v2-accent);
+    color: var(--v2-on-accent);
+}
+
+html[data-ui="v2"] .v2-hbtn:hover svg,
+html[data-ui="v2"] .v2-actions .tour-start:hover svg {
+    color: var(--v2-on-accent);
 }
 
 html[data-ui="v2"] .v2-hbtn:focus-visible,
@@ -271,19 +675,36 @@ html[data-ui="v2"] .v2-actions .tour-start:focus-visible {
 
 html[data-ui="v2"] .v2-hbtn svg,
 html[data-ui="v2"] .v2-actions .tour-start svg {
-    width: 17px;
-    height: 17px;
+    width: 18px;
+    height: 18px;
     flex-shrink: 0;
-    color: currentColor;
+    color: var(--v2-accent);
 }
 
-/* Prohlídka a panel: jen ikona */
+html[data-ui="v2"] .v2-hbtn[aria-expanded="true"] {
+    background: var(--v2-accent);
+    border-color: var(--v2-accent);
+}
+
+html[data-ui="v2"] .v2-hbtn[aria-expanded="true"]:hover {
+    background: var(--v2-accent-hover);
+    border-color: var(--v2-accent-hover);
+}
+
+html[data-ui="v2"] .v2-hbtn[aria-expanded="true"] svg {
+    color: var(--v2-on-accent);
+}
+
+html[data-ui="v2"] .v2-search-label,
+html[data-ui="v2"] .v2-search-btn kbd,
+html[data-ui="v2"] .v2-jenda-label,
+html[data-ui="v2"] .v2-notice-label {
+    display: none;
+}
+
 html[data-ui="v2"] .v2-actions .tour-start {
-    position: relative;
     top: auto;
     right: auto;
-    padding: 0;
-    width: 38px;
 }
 
 html[data-ui="v2"] .v2-actions .tour-start .tour-start-label {
@@ -294,14 +715,6 @@ html[data-ui="v2"] .v2-actions .tour-start.tour-start-new::after {
     border-color: var(--v2-surface-solid);
 }
 
-html[data-ui="v2"] .v2-panel-btn {
-    padding: 0;
-    width: 38px;
-}
-
-html[data-ui="v2"] .v2-panel-btn[aria-expanded="true"] {
-    background: var(--v2-hover);
-}
 
 /* Hledání: tlačítko, po kliknutí pole */
 html[data-ui="v2"] .v2-search {
@@ -310,23 +723,6 @@ html[data-ui="v2"] .v2-search {
     align-items: center;
 }
 
-html[data-ui="v2"] .v2-search-btn {
-    color: var(--v2-muted);
-    font-weight: 500;
-    min-width: 150px;
-    justify-content: flex-start;
-}
-
-html[data-ui="v2"] .v2-search-btn kbd {
-    margin-left: auto;
-    padding: 1px 6px;
-    font-family: inherit;
-    font-size: 10.5px;
-    font-weight: 600;
-    color: var(--v2-muted);
-    border: 1px solid var(--v2-border);
-    border-radius: 6px;
-}
 
 html[data-ui="v2"] .v2-search-box {
     display: none;
@@ -382,16 +778,12 @@ html[data-ui="v2"] .v2-search-box .panel-search-count {
 }
 
 /* J.E.N.D.A. v hlavičce – výraznější než záložka vlevo dole */
-html[data-ui="v2"] .v2-jenda-btn {
-    padding: 0 12px 0 5px;
-    gap: 7px;
-}
 
 html[data-ui="v2"] .v2-jenda-face {
     width: 28px;
     height: 28px;
     border-radius: 8px;
-    background: rgba(234, 82, 31, 0.12);
+    background: transparent;
     display: flex;
     align-items: flex-end;
     justify-content: center;
@@ -408,13 +800,12 @@ html[data-ui="v2"] .v2-jenda-face .jenda-blink {
     display: none;
 }
 
-html[data-ui="v2"] .v2-jenda-btn[aria-expanded="true"] {
+/* J.E.N.D.A. otevřený: obličej zůstane vidět, jen orámování v terakotě */
+html[data-ui="v2"] .v2-jenda-btn:hover,
+html[data-ui="v2"] .v2-jenda-btn[aria-expanded="true"],
+html[data-ui="v2"] .v2-jenda-btn[aria-expanded="true"]:hover {
+    background: var(--v2-accent-tint);
     border-color: var(--v2-accent);
-}
-
-html[data-ui="v2"] .v2-jenda-label {
-    font-weight: 700;
-    letter-spacing: 0.06em;
 }
 
 /* Maskot: místo záložky vlevo dole se ukáže v kartě pod tlačítkem v hlavičce */
@@ -443,22 +834,19 @@ html[data-ui="v2"] .jenda-bubble {
     margin-bottom: 56px;
     box-shadow: none;
     border-color: var(--v2-border);
-    background: rgba(234, 82, 31, 0.05);
+    background: var(--v2-accent-tint);
 }
 
 html[data-ui="v2"] .jenda-bubble::before {
     background: var(--v2-surface-solid);
     border-color: var(--v2-border);
-    box-shadow: inset 20px -20px 0 rgba(234, 82, 31, 0.05);
+    box-shadow: inset 20px -20px 0 var(--v2-accent-tint);
 }
 
 html[data-ui="v2"][data-mode="dark"] .jenda-stage {
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
 }
 
-html[data-ui="v2"][data-mode="dark"] .jenda-bubble {
-    background: rgba(249, 115, 22, 0.08);
-}
 
 /* ---- Pravý panel: plovoucí, schovatelný ---- */
 html[data-ui="v2"] .side-panel {
@@ -476,8 +864,8 @@ html[data-ui="v2"] .side-panel {
     flex-direction: column;
     gap: 0;
     background: var(--v2-surface);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(18px) saturate(1.4);
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
     border: 1px solid var(--v2-border);
     border-radius: var(--v2-radius);
     box-shadow: var(--v2-shadow);
@@ -776,6 +1164,41 @@ html[data-ui="v2"] .v2-version-text {
     color: var(--v2-muted);
 }
 
+/* Primární tlačítka v barvě Claude: terakotová výplň, bílý text */
+html[data-ui="v2"] .changelog-more-btn {
+    margin-top: 10px;
+    padding: 8px 12px;
+    font-size: 12px;
+    color: var(--v2-on-accent);
+    background: var(--v2-accent);
+    border: 1px solid var(--v2-accent);
+    border-radius: 10px;
+}
+
+html[data-ui="v2"] .changelog-more-btn:hover {
+    color: var(--v2-on-accent);
+    background: var(--v2-accent-hover);
+    border-color: var(--v2-accent-hover);
+    transform: none;
+}
+
+html[data-ui="v2"] .changelog-more-btn:focus-visible,
+html[data-ui="v2"] .v2-revert-btn:focus-visible {
+    outline: 2px solid var(--v2-accent);
+    outline-offset: 2px;
+}
+
+/* šipky v seznamech novinek a dashboardu: jednotně terakotové */
+html[data-ui="v2"] .side-panel .changelog-arrow {
+    color: var(--v2-accent);
+}
+
+/* aktivní záložka a volba zobrazení: terakotový text */
+html[data-ui="v2"] .v2-tab[aria-selected="true"],
+html[data-ui="v2"] .v2-segment button[aria-checked="true"] {
+    color: var(--v2-accent);
+}
+
 html[data-ui="v2"] .v2-revert-btn {
     width: 100%;
     height: 34px;
@@ -815,14 +1238,6 @@ html[data-ui="v2"] .v2-revert-btn:hover {
         row-gap: 8px;
     }
 
-    html[data-ui="v2"] .v2-actions {
-        margin-left: auto;
-    }
-
-    html[data-ui="v2"] .header-notice {
-        order: 3;
-        flex-basis: 100%;
-    }
 }
 
 @media (max-width: 640px) {
@@ -844,21 +1259,14 @@ html[data-ui="v2"] .v2-revert-btn:hover {
         font-size: 15px;
     }
 
-    html[data-ui="v2"] .v2-search-btn {
-        min-width: 38px;
-        padding: 0;
-        width: 38px;
+    html[data-ui="v2"] .v2-notice {
+        position: static;
     }
 
-    html[data-ui="v2"] .v2-search-btn .v2-search-label,
-    html[data-ui="v2"] .v2-search-btn kbd,
-    html[data-ui="v2"] .v2-jenda-label {
-        display: none;
-    }
-
-    html[data-ui="v2"] .v2-jenda-btn {
-        padding: 0;
-        width: 38px;
+    html[data-ui="v2"] .v2-notice-pop {
+        left: 8px;
+        right: 8px;
+        width: auto;
     }
 
     html[data-ui="v2"] .v2-search.is-open {
@@ -871,12 +1279,6 @@ html[data-ui="v2"] .v2-revert-btn:hover {
 
     html[data-ui="v2"] .v2-search-box {
         width: 100%;
-    }
-
-    html[data-ui="v2"] .header-notice {
-        background: none;
-        border: none;
-        padding: 0;
     }
 
     html[data-ui="v2"] .jenda-root {

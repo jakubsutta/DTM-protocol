@@ -6,30 +6,36 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="favicon.svg?v=20261125d" type="image/svg+xml">
     <title>J.E.N.D.A. – Jednoduché Efektivní Nástroje Do Atomiconu</title>
-    <link rel="stylesheet" href="assets/css/hub.css?v=20261207b">
+    <link rel="stylesheet" href="assets/css/hub.css?v=20261212b">
     <link rel="stylesheet" href="assets/css/tour.css?v=20261211b">
-    <link rel="stylesheet" href="assets/css/hub-v2.css?v=20261212a">
+    <link rel="stylesheet" href="assets/css/hub-v2.css?v=20261212h">
     <script>
         // Vzhled hned při načtení (před vykreslením), aby neproblikla jiná fotka na pozadí:
-        // <html data-mode="light|dark" data-bg="olomouc|lugano|…">. Zbytek logiky je dole u nabídky Vzhled.
+        // <html data-mode="light|dark" data-bg="plain|olomouc|lugano|…">. Zbytek logiky je dole u nabídky Vzhled.
         (function () {
-            var theme = null, bg = null;
-            try { theme = localStorage.getItem('dtm_theme'); bg = localStorage.getItem('dtm_bg'); } catch (e) { /* bez úložiště */ }
+            var html = document.documentElement;
+            var theme = null, bg = null, ui = null, panel = null;
+            try { ui = localStorage.getItem('jenda_ui'); panel = localStorage.getItem('jenda_v2_panel'); } catch (e) { /* bez úložiště */ }
+            var v2 = ui === 'v2';
+            // Nový vzhled má vlastní volbu pozadí ('jenda_v2_bg', výchozí jednobarevné),
+            // původní vzhled 'dtm_bg' (výchozí Olomouc).
+            try { theme = localStorage.getItem('dtm_theme'); bg = localStorage.getItem(v2 ? 'jenda_v2_bg' : 'dtm_bg'); } catch (e) { /* bez úložiště */ }
             if (theme === 'glass') theme = 'light'; // zrušený motiv Liquid Glass
             if (theme !== 'light' && theme !== 'dark') {
                 theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
             }
-            if (['olomouc', 'lugano', 'como', 'yellowstone', 'cartoon', 'forest', 'office', 'beach', 'gradient'].indexOf(bg) === -1) bg = 'olomouc';
-            document.documentElement.setAttribute('data-mode', theme);
-            document.documentElement.setAttribute('data-bg', bg);
+            if (['plain', 'olomouc', 'lugano', 'como', 'yellowstone', 'cartoon', 'forest', 'office', 'beach', 'gradient'].indexOf(bg) === -1) bg = v2 ? 'plain' : 'olomouc';
+            html.setAttribute('data-mode', theme);
+            html.setAttribute('data-bg', bg);
 
             // Nový vzhled (zkušební) – jen pro toho, kdo ho zapnul tlačítkem „Nový vzhled“.
             // Styly: assets/css/hub-v2.css, logika: assets/js/hub-v2.js.
-            var ui = null, panel = null;
-            try { ui = localStorage.getItem('jenda_ui'); panel = localStorage.getItem('jenda_v2_panel'); } catch (e) { /* bez úložiště */ }
-            if (ui === 'v2') {
-                var html = document.documentElement;
+            if (v2) {
                 html.setAttribute('data-ui', 'v2');
+                // barva zvýraznění (výchozí terakota = bez atributu), seznam barev v hub-v2.js
+                var accent = null;
+                try { accent = localStorage.getItem('jenda_v2_accent'); } catch (e) { /* bez úložiště */ }
+                if (['orange', 'red', 'pink', 'purple', 'indigo', 'blue', 'sky', 'teal', 'green', 'amber', 'graphite'].indexOf(accent) !== -1) html.setAttribute('data-accent', accent);
                 if (panel === 'closed' || window.innerWidth <= 1100) html.classList.add('v2-panel-closed');
                 // pojistka: stránku ukázat i v případě, že se hub-v2.js nenačte
                 setTimeout(function () { html.classList.add('v2-ready'); }, 2000);
@@ -1245,6 +1251,10 @@
                     <div class="theme-menu-sep" role="separator"></div>
                     <div class="theme-menu-title">Pozadí</div>
                     <div class="bg-grid">
+                        <button type="button" class="bg-option" role="menuitemradio" aria-checked="false" data-bg="plain" title="Jednobarevné pozadí bez fotky">
+                            <span class="bg-thumb"><span class="bg-swatch bg-plain bg-thumb-day"></span><span class="bg-swatch bg-plain bg-thumb-night"></span></span>
+                            <span class="bg-option-name">Jednobarevné</span>
+                        </button>
                         <button type="button" class="bg-option" role="menuitemradio" aria-checked="false" data-bg="olomouc" title="Olomouc – Horní náměstí">
                             <span class="bg-thumb"><img alt="" data-src="assets/img/bg/olomouc-day-thumb.jpg" class="bg-thumb-day"><img alt="" data-src="assets/img/bg/olomouc-night-thumb.jpg" class="bg-thumb-night"></span>
                             <span class="bg-option-name">Olomouc</span>
@@ -1980,7 +1990,10 @@
             bgOptions.forEach(function (opt) { BG_NAMES[opt.dataset.bg] = opt.querySelector('.bg-option-name').textContent; });
 
             let currentTheme = rootEl.getAttribute('data-mode') === 'dark' ? 'dark' : 'light';
-            let currentBg = BG_NAMES[rootEl.getAttribute('data-bg')] ? rootEl.getAttribute('data-bg') : 'olomouc';
+            // nový vzhled si pozadí pamatuje zvlášť (výchozí jednobarevné), viz skript v <head>
+            const isV2 = rootEl.getAttribute('data-ui') === 'v2';
+            const BG_KEY = isV2 ? 'jenda_v2_bg' : 'dtm_bg';
+            let currentBg = BG_NAMES[rootEl.getAttribute('data-bg')] ? rootEl.getAttribute('data-bg') : (isV2 ? 'plain' : 'olomouc');
 
             // Zrušený motiv „Liquid Glass“ → uložit převod na světlý
             try {
@@ -2058,7 +2071,7 @@
                     opt.addEventListener('click', function () {
                         currentBg = opt.dataset.bg;
                         applyHubBg(currentBg);
-                        try { localStorage.setItem('dtm_bg', currentBg); } catch (e) { /* bez úložiště */ }
+                        try { localStorage.setItem(BG_KEY, currentBg); } catch (e) { /* bez úložiště */ }
                     });
                 });
 
@@ -2369,9 +2382,9 @@
         </div>
     </div>
 
-    <script src="assets/js/jenda.js?v=20261211a"></script>
-    <script src="assets/js/tour.js?v=20261212a"></script>
-    <script src="assets/js/hub-v2.js?v=20261212a"></script>
+    <script src="assets/js/jenda.js?v=20261212a"></script>
+    <script src="assets/js/tour.js?v=20261212b"></script>
+    <script src="assets/js/hub-v2.js?v=20261212d"></script>
 </body>
 
 </html>

@@ -12,6 +12,8 @@
    Další klíče v localStorage:
      jenda_v2_panel  'open' | 'closed'      – panel vpravo zobrazený / schovaný
      jenda_v2_tab    'tools' | 'fav' | 'look' – naposledy otevřená záložka panelu
+     jenda_v2_accent barva zvýraznění (viz ACCENTS), bez klíče = terakota;
+                     <html data-accent> nastavuje už skript v <head>
 
    Načítat až po jenda.js (maskot) a tour.js (prohlídka).
    ========================================================================== */
@@ -48,11 +50,29 @@
     var ICON = {
         layout: '<svg ' + SVG + '><rect x="3" y="3" width="18" height="18" rx="3"></rect><path d="M3 9h18"></path><path d="M15 9v12"></path></svg>',
         search: '<svg ' + SVG + '><circle cx="11" cy="11" r="7.5"></circle><line x1="21" y1="21" x2="16.5" y2="16.5"></line></svg>',
+        alert: '<svg ' + SVG + '><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>',
         panel: '<svg ' + SVG + '><rect x="3" y="3" width="18" height="18" rx="3"></rect><path d="M15 3v18"></path></svg>',
         collapse: '<svg ' + SVG + '><polyline points="13 17 18 12 13 7"></polyline><polyline points="6 17 11 12 6 7"></polyline></svg>',
         grid: '<svg ' + SVG + '><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>',
         list: '<svg ' + SVG + '><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>'
     };
+
+    // Barvy zvýraznění: id → název a barva vzorku (světlá / tmavá verze); odstíny v hub-v2.css
+    var ACCENTS = [
+        { id: 'terracotta', name: 'Terakota', light: '#c96442', dark: '#d97757' },
+        { id: 'orange', name: 'Oranžová', light: '#e0531f', dark: '#f2733f' },
+        { id: 'red', name: 'Červená', light: '#c93b3b', dark: '#e06666' },
+        { id: 'pink', name: 'Malinová', light: '#c2477a', dark: '#e07aa5' },
+        { id: 'purple', name: 'Fialová', light: '#7c5cc4', dark: '#9b82e0' },
+        { id: 'indigo', name: 'Indigo', light: '#4f5bd5', dark: '#8b93f0' },
+        { id: 'blue', name: 'Modrá', light: '#2f6fd6', dark: '#5b93ea' },
+        { id: 'sky', name: 'Azurová', light: '#0277b5', dark: '#38bdf8', darkOn: '#1f1e1d' },
+        { id: 'teal', name: 'Tyrkysová', light: '#0f8a84', dark: '#3fb8b0', darkOn: '#1f1e1d' },
+        { id: 'green', name: 'Zelená', light: '#2f8a57', dark: '#4fae7a' },
+        { id: 'amber', name: 'Jantarová', light: '#b26b00', dark: '#e0a43a', darkOn: '#1f1e1d' },
+        { id: 'graphite', name: 'Grafit', light: '#3d3d3a', dark: '#d6d5d0', darkOn: '#1f1e1d' }
+    ];
+    var ACCENT_KEY = 'jenda_v2_accent';
 
     var headerInner = document.querySelector('.main-header .header-inner');
     var tourBtn = document.getElementById('tour-start');
@@ -92,7 +112,7 @@
         var isMac = /Mac|iPhone|iPad/.test(navigator.platform || '');
 
         // ---------------------------------------------------------------------
-        // Hlavička: Hledat | J.E.N.D.A. | Prohlídka | Panel
+        // Hlavička: Hledat | Kontrola PDF | J.E.N.D.A. | Prohlídka | Panel
         // ---------------------------------------------------------------------
         var actions = el('div', { 'class': 'v2-actions' });
 
@@ -143,6 +163,45 @@
         document.addEventListener('keydown', function (e) {
             if ((e.ctrlKey || e.metaKey) && e.key && e.key.toLowerCase() === 'f') openSearch(false);
         }, true);
+
+        // Upozornění (kontrola PDF, el. podpis) – místo pruhu v hlavičce tlačítko s rozbalovacím
+        // oknem; text se přesune z původního .header-notice (ten zůstane skrytý)
+        var noticeText = document.getElementById('notice-text');
+        if (noticeText) {
+            var notice = el('div', { 'class': 'v2-notice' });
+            var noticeBtn = el('button', {
+                type: 'button',
+                'class': 'v2-hbtn v2-notice-btn',
+                title: 'Kontrola PDF a elektronický podpis – komu předat',
+                'aria-label': 'Kontrola PDF a elektronický podpis',
+                'aria-expanded': 'false',
+                'aria-controls': 'v2-notice-pop'
+            }, ICON.alert + '<span class="v2-notice-label">Kontrola PDF</span>');
+            var noticePop = el('div', { 'class': 'v2-notice-pop', id: 'v2-notice-pop', role: 'region', 'aria-label': 'Kontrola PDF a elektronický podpis' },
+                '<div class="v2-notice-title">Kontrola PDF a el. podpis</div>');
+            noticePop.appendChild(noticeText);
+            notice.appendChild(noticeBtn);
+            notice.appendChild(noticePop);
+            actions.appendChild(notice);
+
+            var setNotice = function (open, focusBtn) {
+                notice.classList.toggle('is-open', open);
+                noticeBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+                if (!open && focusBtn) noticeBtn.focus();
+            };
+            noticeBtn.addEventListener('click', function () {
+                setNotice(!notice.classList.contains('is-open'), false);
+            });
+            document.addEventListener('click', function (e) {
+                if (notice.classList.contains('is-open') && !notice.contains(e.target)) setNotice(false, false);
+            });
+            notice.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && notice.classList.contains('is-open')) {
+                    e.preventDefault();
+                    setNotice(false, true);
+                }
+            });
+        }
 
         // J.E.N.D.A. – maskot z jenda.js; jeho záložka vlevo dole je v novém vzhledu skrytá
         var jRoot = document.querySelector('.jenda-root');
@@ -278,6 +337,60 @@
             themeSection.appendChild(themePicker);
             panes.look.appendChild(themeSection);
         }
+
+        // Barva zvýraznění: tlačítka, ikony a akcenty rozhraní (karty nástrojů zůstávají)
+        var accentSection = el('section', { 'class': 'panel-section' },
+            '<div class="v2-section-title" id="v2-accent-title">Barva zvýraznění</div>' +
+            '<div class="v2-accent-grid" role="radiogroup" aria-labelledby="v2-accent-title"></div>' +
+            '<p class="v2-accent-name"></p>');
+        var accentGrid = accentSection.querySelector('.v2-accent-grid');
+        var accentName = accentSection.querySelector('.v2-accent-name');
+        var accentBtns = ACCENTS.map(function (a) {
+            var b = el('button', {
+                type: 'button',
+                'class': 'v2-accent-opt',
+                role: 'radio',
+                'data-accent': a.id,
+                title: a.name,
+                'aria-label': a.name
+            });
+            b.addEventListener('click', function () { setAccent(a.id, true); });
+            accentGrid.appendChild(b);
+            return b;
+        });
+        function currentAccent() { return root.getAttribute('data-accent') || 'terracotta'; }
+        function paintSwatches() {
+            var dark = root.getAttribute('data-mode') === 'dark';
+            ACCENTS.forEach(function (a, i) {
+                accentBtns[i].style.setProperty('--swatch', dark ? a.dark : a.light);
+                accentBtns[i].style.setProperty('--swatch-on', dark && a.darkOn ? a.darkOn : '#ffffff');
+            });
+        }
+        function setAccent(id, persist) {
+            if (id === 'terracotta') root.removeAttribute('data-accent');
+            else root.setAttribute('data-accent', id);
+            ACCENTS.forEach(function (a, i) {
+                var on = a.id === id;
+                accentBtns[i].setAttribute('aria-checked', on ? 'true' : 'false');
+                accentBtns[i].setAttribute('tabindex', on ? '0' : '-1');
+                if (on) accentName.textContent = a.name;
+            });
+            if (persist) store(ACCENT_KEY, id === 'terracotta' ? null : id);
+        }
+        // šipky mezi barvami
+        accentGrid.addEventListener('keydown', function (e) {
+            var step = (e.key === 'ArrowRight' || e.key === 'ArrowDown') ? 1 : (e.key === 'ArrowLeft' || e.key === 'ArrowUp') ? -1 : 0;
+            if (!step) return;
+            e.preventDefault();
+            var ids = ACCENTS.map(function (a) { return a.id; });
+            var i = (ids.indexOf(currentAccent()) + step + ids.length) % ids.length;
+            setAccent(ids[i], true);
+            accentBtns[i].focus();
+        });
+        paintSwatches();
+        setAccent(currentAccent(), false);
+        new MutationObserver(paintSwatches).observe(root, { attributes: true, attributeFilter: ['data-mode'] });
+        panes.look.appendChild(accentSection);
 
         var viewToggle = document.getElementById('view-mode-toggle');
         var layout = document.getElementById('dashboard-layout');

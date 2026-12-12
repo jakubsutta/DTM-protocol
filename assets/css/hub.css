@@ -208,6 +208,33 @@ html[data-bg="gradient"] .bg-spotlight {
     display: none;
 }
 
+/* Jednobarevné: bez fotky, matná bílá (tmavá verze: teplá grafitová) – laděné
+   do barev Claude. Výchozí pozadí nového vzhledu (hub-v2), barvy sdílí i náhled v nabídce. */
+:root {
+    --bg-plain-day: #f6f6f5;
+    --bg-plain-night: #262624;
+}
+
+html[data-bg="plain"] .bg-blurred {
+    background-image: none;
+    background-color: var(--bg-plain-day);
+    filter: none;
+    transform: none;
+}
+
+html[data-bg="plain"][data-mode="dark"] .bg-blurred {
+    background-image: none;
+    background-color: var(--bg-plain-night);
+}
+
+html[data-bg="plain"] .bg-blurred::after {
+    background: transparent;
+}
+
+html[data-bg="plain"] .bg-spotlight {
+    display: none;
+}
+
 /* ---- Přilepený horní Header (výplň a spodní ohraničení jednotné s panelem) ---- */
 .main-header {
     width: 100%;
@@ -3510,6 +3537,14 @@ body.dark-theme .theme-option-check {
 
 .bg-swatch.bg-thumb-night {
     background: var(--bg-gradient-night);
+}
+
+.bg-swatch.bg-plain.bg-thumb-day {
+    background: var(--bg-plain-day);
+}
+
+.bg-swatch.bg-plain.bg-thumb-night {
+    background: var(--bg-plain-night);
 }
 
 /* náhled odpovídá aktuálnímu režimu (denní / noční verze) */

@@ -179,7 +179,7 @@
         '.jenda-figure.is-shown.is-hop{animation:jenda-hop .45s steps(3) 1;}',
 
         /* bublina – „nafoukne“ se od ocásku u úst panáčka */
-        '.jenda-bubble{position:relative;margin-bottom:62px;max-width:260px;min-width:180px;padding:11px 32px 11px 14px;border-radius:14px;',
+        '.jenda-bubble{position:relative;margin-bottom:62px;width:260px;box-sizing:border-box;padding:11px 32px 11px 14px;border-radius:14px;',
         '  background:#fff;color:#1e293b;border:1px solid rgba(234,82,31,.30);box-shadow:0 8px 24px rgba(15,23,42,.18);',
         '  font-size:12.5px;line-height:1.45;cursor:pointer;user-select:none;transform-origin:0% 85%;}',
         '.jenda-bubble::before{content:"";position:absolute;left:-7px;bottom:16px;width:12px;height:12px;background:inherit;',
@@ -223,7 +223,7 @@
         '@keyframes jenda-wave-b{0%{opacity:0;}50%{opacity:1;}}',
         '@keyframes jenda-blink{0%{opacity:0;}94%{opacity:1;}100%{opacity:0;}}',
         '@keyframes jenda-hop{50%{transform:translateY(-6px);}}',
-        '@media (max-width:640px){.jenda-root{left:10px;}.jenda-figure{width:60px;height:84px;}.jenda-bubble{max-width:210px;min-width:150px;font-size:12px;margin-bottom:44px;}}',
+        '@media (max-width:640px){.jenda-root{left:10px;}.jenda-figure{width:60px;height:84px;}.jenda-bubble{width:210px;font-size:12px;margin-bottom:44px;}}',
         '@media (prefers-reduced-motion:reduce){.jenda-root *{animation:none !important;transition:none !important;}.jenda-figure .jenda-arm-out,.jenda-figure .jenda-blink{opacity:0;}}',
         '@media print{.jenda-root{display:none!important;}}'
     ].join('\n');
@@ -263,6 +263,29 @@
         void el.offsetWidth;
         el.classList.add(cls);
     }
+    // Bublina má pevnou šířku a výšku podle nejdelší hlášky, aby při přepínání
+    // neměnila velikost (měří se po otevření a při změně šířky okna).
+    function lockTextHeight() {
+        text.style.minHeight = '';
+        var w = text.clientWidth;
+        if (!w) return;
+        var probe = document.createElement('span');
+        probe.className = 'jenda-text';
+        probe.setAttribute('aria-hidden', 'true');
+        probe.style.cssText = 'position:absolute;visibility:hidden;left:0;top:0;width:' + w + 'px;';
+        bubble.appendChild(probe);
+        var max = 0;
+        currentMessages().forEach(function (m) {
+            probe.innerHTML = m();
+            max = Math.max(max, probe.offsetHeight);
+        });
+        bubble.removeChild(probe);
+        text.style.minHeight = max + 'px';
+    }
+    window.addEventListener('resize', function () {
+        if (root.classList.contains('is-open')) lockTextHeight();
+    });
+
     function show(i, bump) {
         var list = currentMessages();
         idx = (i + list.length) % list.length;
@@ -289,6 +312,7 @@
         root.classList.remove('is-closing');
         root.classList.add('is-open');
         teaser.setAttribute('aria-expanded', 'true');
+        lockTextHeight();
         show(0, false);
         schedule();
     }

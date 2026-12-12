@@ -22,9 +22,9 @@
                   'Prohlídku můžeš kdykoli přeskočit a pustit si ji znovu tlačítkem <b>Prohlídka</b> v hlavičce.'
         },
         {
-            target: '.header-notice',
+            target: '.header-notice, .v2-notice-btn',
             title: 'Upozornění',
-            text: 'Hotové PDF vždy předej ke kontrole. Po najetí na jméno se ukáže e‑mail, kliknutím rovnou napíšeš zprávu.'
+            text: 'Hotové PDF vždy předej ke kontrole – komu, najdeš tady. Po najetí na jméno se ukáže e‑mail, kliknutím rovnou napíšeš zprávu.'
         },
         {
             target: '#columns-wrapper',
