@@ -1,0 +1,488 @@
+/* ==========================================================================
+   Lišta nástrojů vybrané parcely + popisky v mapě (viz assets/js/parcel-tools.js)
+   Sdílené pro Modul DTM a Modul Katastr. Motiv tlačítek nastavuje style.css modulu:
+   --parcel-tools-accent (aktivní tlačítko), --parcel-tools-text (ikony, najetí).
+   ========================================================================== */
+.parcel-tools {
+  position: absolute;
+  top: 12px;
+  left: 56px;
+  z-index: 900; /* nad popupy, pod rozbalenými panely ovládání mapy */
+  width: max-content;
+  font-family: inherit;
+  color: var(--text-main);
+  cursor: default;
+}
+
+.parcel-tools[hidden],
+.parcel-tools-note[hidden] {
+  display: none;
+}
+
+.parcel-tools-row {
+  display: flex;
+  width: max-content;
+  margin: 0 auto;
+  align-items: center;
+  gap: 3px;
+  padding: 4px;
+  background: var(--bg-panel);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  box-shadow: var(--shadow-md);
+}
+
+.parcel-tools-name {
+  padding: 0 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Bez vybrané parcely: jen nápověda, bez tlačítek */
+.parcel-tools.is-empty .parcel-tools-btn,
+.parcel-tools.is-empty .parcel-tools-menu-wrap,
+.parcel-tools.is-empty .parcel-tools-sep {
+  display: none;
+}
+
+.parcel-tools.is-empty .parcel-tools-name {
+  padding: 2px 8px;
+  font-weight: 600;
+  color: var(--text-sub);
+}
+
+.parcel-tools-sep {
+  flex-shrink: 0;
+  width: 1px;
+  height: 18px;
+  margin: 0 3px;
+  background: var(--border-color);
+}
+
+.parcel-tools-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 9px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-sub);
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.parcel-tools-btn svg {
+  flex-shrink: 0;
+  color: var(--parcel-tools-text);
+}
+
+.parcel-tools-btn:hover:not(:disabled) {
+  background: var(--bg-card-hover);
+  color: var(--parcel-tools-text);
+}
+
+.parcel-tools-btn:focus-visible {
+  outline: 2px solid var(--parcel-tools-text);
+  outline-offset: 1px;
+}
+
+.parcel-tools-btn.is-active,
+.parcel-tools-btn.is-active:hover:not(:disabled) {
+  background: var(--parcel-tools-accent);
+  color: #ffffff;
+}
+
+.parcel-tools-btn.is-active svg {
+  color: #ffffff;
+}
+
+.parcel-tools-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.parcel-tools-clear svg {
+  color: currentColor;
+}
+
+/* Úzká mapa: na tlačítkách zůstanou jen ikony */
+.parcel-tools.is-compact .parcel-tools-btn span,
+.parcel-tools.is-compact .parcel-tools-caret {
+  display: none;
+}
+
+.parcel-tools.is-compact .parcel-tools-row {
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 100%;
+  gap: 1px;
+}
+
+.parcel-tools.is-compact .parcel-tools-btn {
+  padding: 0 5px;
+}
+
+.parcel-tools.is-compact .parcel-tools-sep {
+  display: none;
+}
+
+.parcel-tools-note {
+  width: max-content;
+  max-width: 100%;
+  margin: 5px auto 0;
+  padding: 3px 9px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  box-shadow: var(--shadow-sm);
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--text-sub);
+}
+
+/* --------------------------------------------------------------------------
+   Popisky v mapě – leží na ortofotu, proto v obou režimech světlý podklad
+   -------------------------------------------------------------------------- */
+.parcel-label-anchor {
+  background: none;
+  border: none;
+  pointer-events: none;
+}
+
+.parcel-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.parcel-label-dim {
+  padding: 1px 4px;
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 3px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.parcel-label-area {
+  padding: 4px 10px;
+  background: var(--parcel-map-color, #b85454);
+  border: 1.5px solid #ffffff;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  font-size: 13px;
+  font-weight: 800;
+  color: #ffffff;
+  text-align: center;
+}
+
+.parcel-label-area small {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.leaflet-tooltip.parcel-tools-tip {
+  padding: 4px 8px;
+  background: #0f172a;
+  border: none;
+  border-radius: 5px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: #ffffff;
+}
+
+.leaflet-tooltip-top.parcel-tools-tip::before {
+  border-top-color: #0f172a;
+}
+
+/* --------------------------------------------------------------------------
+   Nabídky Analýza a Export
+   -------------------------------------------------------------------------- */
+.parcel-tools-menu-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.parcel-tools-btn .parcel-tools-caret {
+  margin-left: -2px;
+  color: currentColor;
+}
+
+.parcel-tools-btn[aria-expanded="true"] {
+  background: var(--bg-card-hover);
+}
+
+.parcel-tools-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 2;
+  width: 236px;
+  padding: 4px;
+  background: var(--bg-app);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  box-shadow: var(--shadow-md);
+}
+
+.parcel-tools-menu[hidden],
+.parcel-tools-panel[hidden] {
+  display: none;
+}
+
+.parcel-tools-menu button {
+  display: block;
+  width: 100%;
+  padding: 7px 9px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-main);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.parcel-tools-menu button:hover,
+.parcel-tools-menu button:focus-visible {
+  background: var(--bg-card-hover);
+  color: var(--parcel-tools-text);
+}
+
+.parcel-tools-menu b,
+.parcel-tools-menu small {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.parcel-tools-menu small {
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--text-sub);
+}
+
+/* --------------------------------------------------------------------------
+   Panel s výsledky analýzy (vpravo pod lištou)
+   -------------------------------------------------------------------------- */
+.parcel-tools-panel {
+  position: absolute;
+  z-index: 890; /* pod lištou a jejími nabídkami */
+  width: 290px;
+  max-width: calc(100% - 64px);
+  overflow-y: auto;
+  background: var(--bg-panel);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  box-shadow: var(--shadow-md);
+  font-family: inherit;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--text-main);
+  cursor: default;
+}
+
+.parcel-tools-panel header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 5px 5px 12px;
+  background: var(--bg-app);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.parcel-tools-panel h3 {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.parcel-tools-panel-body {
+  padding: 10px 12px 12px;
+}
+
+.parcel-tools-panel p {
+  margin: 0 0 8px;
+}
+
+.parcel-tools-panel p:last-child {
+  margin-bottom: 0;
+}
+
+.parcel-tools-panel .parcel-tools-muted {
+  font-size: 11px;
+  color: var(--text-sub);
+}
+
+.parcel-tools-sum {
+  display: flex;
+  gap: 16px;
+  margin: 0 0 8px;
+}
+
+.parcel-tools-sum dt {
+  font-size: 10.5px;
+  color: var(--text-sub);
+}
+
+.parcel-tools-sum dd {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.parcel-tools-list {
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.parcel-tools-list li {
+  border-top: 1px solid var(--border-color);
+}
+
+.parcel-tools-list:not(.is-pick) li {
+  padding: 7px 0;
+}
+
+.parcel-tools-list b,
+.parcel-tools-list span {
+  display: block;
+}
+
+.parcel-tools-list span {
+  color: var(--text-sub);
+}
+
+.parcel-tools-list .parcel-tools-address {
+  color: var(--text-main);
+}
+
+.parcel-tools-list a,
+.parcel-tools-link {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--parcel-tools-text);
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.parcel-tools-list.is-pick button {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 6px 6px 6px 30px;
+  border: none;
+  background: transparent;
+  color: var(--text-main);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.parcel-tools-list.is-pick button:hover {
+  background: var(--bg-card-hover);
+}
+
+.parcel-tools-list.is-pick i {
+  position: absolute;
+  left: 5px;
+  top: 8px;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 14px;
+  text-align: center;
+  color: var(--text-sub);
+}
+
+.parcel-tools-list.is-pick [aria-pressed="true"] i {
+  background: var(--parcel-tools-accent);
+  border-color: var(--parcel-tools-accent);
+  color: #ffffff;
+}
+
+.parcel-tools-panel button:focus-visible,
+.parcel-tools-panel a:focus-visible,
+.parcel-tools-panel input:focus-visible {
+  outline: 2px solid var(--parcel-tools-text);
+  outline-offset: -1px;
+}
+
+.parcel-tools-panel-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.parcel-tools-offset label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.parcel-tools-offset input {
+  width: 74px;
+  height: 28px;
+  padding: 0 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  color: var(--text-main);
+  font: inherit;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.parcel-tools-offset [role="group"] {
+  display: flex;
+  gap: 3px;
+  margin-bottom: 10px;
+}
+
+.parcel-tools-offset [role="group"] .parcel-tools-btn {
+  flex: 1;
+  justify-content: center;
+}
+
+.parcel-tools-panel output {
+  display: block;
+}

@@ -7,6 +7,10 @@
 (function () {
   "use strict";
 
+  // Největší přiblížení mapy – musí ho mít i všechny vrstvy, jinak při něm zmizí.
+  // Podklady mají navíc maxNativeZoom: od něj se poslední dlaždice jen zvětšují.
+  var MAX_ZOOM = 23;
+
   // Mapování podskupin DI na skutečné WMS vrstvy ČÚZK IS DMVS
   var DI_MAPPING = {
     pozemni_komunikace: ["siln_dopr", "dopr_st_skup"],
@@ -88,6 +92,7 @@
     state.map = L.map("map", {
       center: defaultCenter,
       zoom: defaultZoom,
+      maxZoom: MAX_ZOOM,
       zoomControl: true,
       attributionControl: true
     });
@@ -123,6 +128,9 @@
     // Inicializace překryvných vrstev DTM a KN
     initOverlayLayers();
 
+    // Lišta nástrojů vybrané parcely (rozměry, lomové body, výměra)
+    initParcelTools();
+
     // Event listenery mapy (aktualizace zoom indikátoru)
     setupMapEvents();
 
@@ -144,7 +152,8 @@
         transparent: false,
         version: "1.3.0",
         crs: L.CRS.EPSG3857,
-        maxZoom: 20,
+        maxNativeZoom: 21,
+        maxZoom: MAX_ZOOM,
         uppercase: true,
         attribution: '&copy; <a href="https://cuzk.gov.cz" target="_blank" rel="noopener">ČÚZK</a> Ortofoto'
       }
@@ -159,7 +168,8 @@
         transparent: false,
         version: "1.3.0",
         crs: L.CRS.EPSG3857,
-        maxZoom: 20,
+        maxNativeZoom: 21,
+        maxZoom: MAX_ZOOM,
         uppercase: true,
         attribution: '&copy; <a href="https://cuzk.gov.cz" target="_blank" rel="noopener">ČÚZK</a> ZTM'
       }
@@ -169,7 +179,8 @@
     state.baseLayers.osm = L.tileLayer(
       "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
       {
-        maxZoom: 19,
+        maxNativeZoom: 19,
+        maxZoom: MAX_ZOOM,
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
       }
     );
@@ -1296,6 +1307,7 @@
     feature._isParcel = true;
 
     highlightParcelGeometry(feature.geometry, true);
+    parcelTools.setParcel(feature);
 
     var layer = L.geoJSON(feature);
     var bounds = layer.getBounds();
@@ -1967,7 +1979,7 @@
       version: "1.3.0",
       crs: L.CRS.EPSG3857,
       minZoom: 14,
-      maxZoom: 21,
+      maxZoom: MAX_ZOOM,
       opacity: opacity !== undefined ? opacity : 0.9,
       uppercase: true,
       attribution: attribution || 'ČÚZK IS DMVS'
@@ -2018,7 +2030,7 @@
         version: "1.3.0",
         crs: L.CRS.EPSG3857,
         minZoom: 13,
-        maxZoom: 20,
+        maxZoom: MAX_ZOOM,
         opacity: 0.8,
         uppercase: true,
         attribution: 'ČÚZK KN'
@@ -2193,6 +2205,7 @@
     5: "Zahrada",
     6: "Ovocný sad",
     7: "Trvalý travní porost",
+    8: "Trvalý travní porost",
     10: "Lesní pozemek",
     11: "Vodní plocha",
     13: "Zastavěná plocha a nádvoří",
@@ -2203,31 +2216,33 @@
     1: "skleník, pařeniště",
     2: "školka",
     3: "plantáž dřevin",
-    4: "vinice",
-    5: "chmelnice",
-    6: "ovocný sad",
-    7: "orná půda",
-    8: "travní porost",
-    9: "rybník",
-    10: "koryto vodního toku",
-    11: "vodní nádrž",
-    12: "mokřad",
-    13: "ostatní vodní plocha",
+    4: "les jiný než hospodářský",
+    5: "lesní pozemek, na kterém je budova",
+    6: "rybník",
+    7: "koryto vodního toku přirozené nebo upravené",
+    8: "koryto vodního toku umělé",
+    9: "vodní nádrž přírodní",
+    10: "vodní nádrž umělá",
+    11: "zamokřená plocha",
+    12: "společný dvůr",
+    13: "zbořeniště",
     14: "dráha",
-    15: "dálnice, silnice",
-    16: "ostatní komunikace",
-    17: "zeleň",
-    18: "sportoviště",
-    19: "hřbitov",
-    20: "kulturní a osvětová plocha",
-    21: "manipulační plocha",
-    22: "dobývací prostor",
-    23: "skládka",
-    24: "jiná plocha",
-    25: "neplodná půda",
-    26: "bořiště, strž",
-    27: "společný dvůr",
-    28: "zbořeniště"
+    15: "dálnice",
+    16: "silnice",
+    17: "ostatní komunikace",
+    18: "ostatní dopravní plocha",
+    19: "zeleň",
+    20: "sportoviště a rekreační plocha",
+    21: "pohřebiště",
+    22: "kulturní a osvětová plocha",
+    23: "manipulační plocha",
+    24: "dobývací prostor",
+    25: "skládka",
+    26: "jiná plocha",
+    27: "neplodná půda",
+    28: "vodní plocha, na které je budova",
+    29: "fotovoltaická elektrárna",
+    30: "mez, stráň"
   };
 
   var ATTR_LABELS = {
@@ -2384,6 +2399,19 @@
   }
 
   // Aktualizace zaměřovače a vektorového zvýraznění geometrie vybraného prvku / parcely
+  // Listování v popupu: u výběru parcel se popup přesune na zobrazenou parcelu
+  function showPagedFeature(popup, curFeat) {
+    var data = queryState.currentData;
+    if (data.parcelsOnly && parcelTools.isSelected()) {
+      highlightParcelGeometry(curFeat.geometry, true);
+      parcelTools.setParcel(curFeat);
+      data.latlng = parcelTools.getCenter();
+      popup.setLatLng(data.latlng);
+    } else {
+      updateHighlightForFeature(curFeat, data.features);
+    }
+  }
+
   function updateHighlightForFeature(curFeat, allFeatures) {
     if (!curFeat) {
       highlightParcelGeometry(null);
@@ -2398,11 +2426,13 @@
     // Zvýraznění vektorové geometrie parcely
     if (curFeat._isParcel && curFeat.geometry) {
       highlightParcelGeometry(curFeat.geometry, true);
+      parcelTools.setParcel(curFeat);
     } else {
       // Pokud máme v seznamu prvků i parcelu, ponecháme ji jemně podkreslenou pod sítí DTM
       var parcelFeat = (allFeatures || []).find(function (item) { return item._isParcel; });
       if (parcelFeat && parcelFeat.geometry) {
         highlightParcelGeometry(parcelFeat.geometry, false);
+        parcelTools.setParcel(parcelFeat);
       } else {
         highlightParcelGeometry(null);
       }
@@ -2459,6 +2489,89 @@
     return layer._url + L.Util.getParamString(params, layer._url, true);
   }
 
+  // --------------------------------------------------------------------------
+  // Lišta nástrojů vybrané parcely (assets/js/parcel-tools.js)
+  // --------------------------------------------------------------------------
+  var parcelTools = null;
+
+  function initParcelTools() {
+    parcelTools = new ParcelTools(state.map, {
+      color: "#047857",
+      isLayerActive: function () {
+        var kn = state.overlayLayers.kn;
+        return !!kn && state.map.hasLayer(kn);
+      },
+      codes: { druh: DRUH_POZEMKU_MAP, vyuziti: ZPUSOB_VYUZITI_MAP },
+      onInfo: openParcelInfo,
+      // Hlavní parcela výběru se změnila bez kliknutí do mapy (odebrání, odkaz)
+      onPrimaryChange: function (feature) {
+        closeQueryPopup();
+        highlightParcelGeometry(feature.geometry, true);
+      },
+      onShowLayer: function () {
+        activateLayer("kn", true);
+      },
+      // Popup by zakrýval popisky – zavřít ho, výběr parcely zůstává
+      onToolEnabled: closeQueryPopup,
+      onClear: function () {
+        closeQueryPopup();
+        if (queryState.marker) {
+          state.map.removeLayer(queryState.marker);
+          queryState.marker = null;
+        }
+        highlightParcelGeometry(null);
+      }
+    });
+  }
+
+  function closeQueryPopup() {
+    if (queryState.popup) state.map.closePopup(queryState.popup);
+  }
+
+  // Popup s atributy – po zavření uklidí zaměřovač a zvýraznění
+  function createFeaturePopup(latlng) {
+    var popup = L.popup({ minWidth: 320, maxWidth: 380, autoPan: true }).setLatLng(latlng);
+    popup.on("remove", function () {
+      if (queryState.marker) {
+        state.map.removeLayer(queryState.marker);
+        queryState.marker = null;
+      }
+      releaseParcelHighlight();
+      queryState.currentData = null;
+      var statusDot = document.getElementById("status-dot");
+      var statusText = document.getElementById("map-status-text");
+      if (statusDot) statusDot.className = "status-dot";
+      if (statusText) statusText.textContent = "Klikněte na prvek v mapě pro zobrazení vlastností";
+    });
+    return popup;
+  }
+
+  function showFeaturePopup(popup, html) {
+    popup.setContent(html);
+    if (!state.map.hasLayer(popup)) popup.openOn(state.map);
+  }
+
+  // Tlačítko Informace v liště parcely
+  function openParcelInfo(feature, latlng, selected) {
+    closeQueryPopup();
+    highlightParcelGeometry(feature.geometry, true);
+    queryState.polygonLayer.bringToBack(); // pod lomové body
+    queryState.popup = createFeaturePopup(latlng);
+    // U výběru více parcel se v popupu listuje mezi nimi
+    var features = selected && selected.length > 1 ? selected : [feature];
+    queryState.currentData = { features: features, index: features.indexOf(feature), latlng: latlng, parcelsOnly: true };
+    showFeaturePopup(queryState.popup, renderFeaturePopupContent(queryState.currentData));
+    attachPopupListeners(queryState.popup);
+    return queryState.popup;
+  }
+
+  // Zvýraznění parcely zůstává v mapě i po zavření popupu, dokud je parcela vybraná v liště
+  function releaseParcelHighlight() {
+    if (parcelTools.isSelected()) return;
+    parcelTools.setParcel(null);
+    highlightParcelGeometry(null);
+  }
+
   // Obsluha kliknutí do mapy
   function handleMapClick(e) {
     var latlng = e.latlng;
@@ -2469,10 +2582,7 @@
       state.map.removeLayer(queryState.marker);
       queryState.marker = null;
     }
-    if (queryState.polygonLayer) {
-      state.map.removeLayer(queryState.polygonLayer);
-      queryState.polygonLayer = null;
-    }
+    releaseParcelHighlight();
 
     // Pokud je aktivní režim měření (linie nebo plocha)
     if (typeof measureState !== "undefined" && measureState.mode) {
@@ -2485,6 +2595,12 @@
     // Pokud je aktivní režim měření nadmořské výšky (DMR 5G ČÚZK)
     if (state.elevationMode) {
       executeElevationQuery(latlng);
+      return;
+    }
+
+    // Shift+klik přidá parcelu k výběru nebo ji z něj odebere
+    if (e.originalEvent && e.originalEvent.shiftKey && zoom >= 14 && parcelTools.isActive()) {
+      parcelTools.addAt(latlng);
       return;
     }
 
@@ -2596,6 +2712,9 @@
       return;
     }
 
+    parcelTools.setParcel(null);
+    highlightParcelGeometry(null);
+
     // Pulzující zaměřovací radar v mapě
     updateClickMarker(latlng, "#103778");
 
@@ -2613,26 +2732,10 @@
         '<div style="font-size:10px; color:var(--text-muted);">ČÚZK IS DMVS / RÚIAN Katastr nemovitostí</div>' +
       '</div>';
 
-    var popup = L.popup({ minWidth: 320, maxWidth: 380, autoPan: true })
-      .setLatLng(latlng)
-      .setContent(loadingHtml)
-      .openOn(state.map);
-
+    // Se zapnutým katastrem se popup otevře až podle výsledku (samotná parcela ho neotevírá)
+    var popup = createFeaturePopup(latlng);
     queryState.popup = popup;
-
-    popup.on("remove", function () {
-      if (queryState.marker) {
-        state.map.removeLayer(queryState.marker);
-        queryState.marker = null;
-      }
-      if (queryState.polygonLayer) {
-        state.map.removeLayer(queryState.polygonLayer);
-        queryState.polygonLayer = null;
-      }
-      queryState.currentData = null;
-      if (statusDot) statusDot.className = "status-dot";
-      if (statusText) statusText.textContent = "Klikněte na prvek v mapě pro zobrazení vlastností";
-    });
+    if (!isKnActive) showFeaturePopup(popup, loadingHtml);
 
     // Paralelní dotazy na všechny zapnuté WMS služby DTM
     var fetchPromises = activeTargets.map(function (target) {
@@ -2683,6 +2786,9 @@
     var allPromises = fetchPromises.concat([ruianPromise]);
 
     Promise.all(allPromises).then(function (results) {
+      // Mezitím se kliklo jinam – výsledek už neplatí
+      if (queryState.popup !== popup) return;
+
       if (statusDot) statusDot.className = "status-dot";
       if (statusText) statusText.textContent = "Klikněte na prvek v mapě pro zobrazení vlastností";
 
@@ -2706,7 +2812,18 @@
             '<div style="font-size:9.5px; color:var(--text-muted); margin-top:4px;">' + latlng.lat.toFixed(5) + ', ' + latlng.lng.toFixed(5) + '</div>' +
           '</div>';
 
-        popup.setContent(emptyHtml);
+        showFeaturePopup(popup, emptyHtml);
+        return;
+      }
+
+      // Jen parcela: vybrat ji v liště, údaje zobrazí tlačítko Informace
+      if (dtmFeatures.length === 0 && parcelTools.isActive()) {
+        highlightParcelGeometry(parcelFeatures[0].geometry, true);
+        parcelTools.setParcel(parcelFeatures[0]);
+        if (queryState.marker) {
+          state.map.removeLayer(queryState.marker);
+          queryState.marker = null;
+        }
         return;
       }
 
@@ -2719,7 +2836,7 @@
       // Aktualizovat zvýraznění (zaměřovač i vektorová geometrie parcely)
       updateHighlightForFeature(allFeatures[0], allFeatures);
 
-      popup.setContent(renderFeaturePopupContent(queryState.currentData));
+      showFeaturePopup(popup, renderFeaturePopupContent(queryState.currentData));
       attachPopupListeners(popup);
     });
   }
@@ -2802,6 +2919,7 @@
 
           '<div class="dtm-quick-props">' +
             (vymera ? '<div class="dtm-prop-row"><span class="dtm-prop-k">Výměra:</span><span class="dtm-prop-v highlight" style="color:#059669; font-weight:700;">' + vymera + '</span></div>' : "") +
+            (props["st_length(shape)"] ? '<div class="dtm-prop-row"><span class="dtm-prop-k">Obvod:</span><span class="dtm-prop-v">' + Number(props["st_length(shape)"]).toLocaleString("cs-CZ", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' m</span></div>' : "") +
             (druhPozemku ? '<div class="dtm-prop-row"><span class="dtm-prop-k">Druh pozemku:</span><span class="dtm-prop-v">' + druhPozemku + '</span></div>' : "") +
             (zpusobVyuziti ? '<div class="dtm-prop-row"><span class="dtm-prop-k">Využití:</span><span class="dtm-prop-v">' + zpusobVyuziti + '</span></div>' : "") +
             (props.kmenovecislo && props.poddelenicisla ? '<div class="dtm-prop-row"><span class="dtm-prop-k">Kmenové/poddělení:</span><span class="dtm-prop-v">' + props.kmenovecislo + ' / ' + props.poddelenicisla + '</span></div>' : "") +
@@ -2932,7 +3050,7 @@
         if (queryState.currentData && queryState.currentData.index > 0) {
           queryState.currentData.index--;
           var curFeat = queryState.currentData.features[queryState.currentData.index];
-          updateHighlightForFeature(curFeat, queryState.currentData.features);
+          showPagedFeature(popup, curFeat);
           popup.setContent(renderFeaturePopupContent(queryState.currentData));
           attachPopupListeners(popup);
         }
@@ -2945,7 +3063,7 @@
         if (queryState.currentData && queryState.currentData.index < queryState.currentData.features.length - 1) {
           queryState.currentData.index++;
           var curFeat = queryState.currentData.features[queryState.currentData.index];
-          updateHighlightForFeature(curFeat, queryState.currentData.features);
+          showPagedFeature(popup, curFeat);
           popup.setContent(renderFeaturePopupContent(queryState.currentData));
           attachPopupListeners(popup);
         }

@@ -24,6 +24,8 @@
   
   --border-color: rgba(226, 232, 240, 0.9);
   --border-focus: #103778;
+  --parcel-tools-accent: #103778;
+  --parcel-tools-text: #103778;
   
   --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
   --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
@@ -43,6 +45,8 @@
   
   --border-color: rgba(51, 65, 85, 0.7);
   --border-focus: #3b82f6;
+  --parcel-tools-accent: #2563eb;
+  --parcel-tools-text: #60a5fa;
   
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
   --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.4);
