@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Newsletter IMG</title>
+<link rel="icon" href="newsletter-img-favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/preview-actions.css">
+<script src="../../assets/js/preview-actions.js" defer></script>
+<style>
+/* ==========================================================================
+   Newsletter IMG – koláž 2–4 snímků do jednoho obrázku (šikmé předěly)
+   Motiv: magenta #c2189b
+   ========================================================================== */
+:root{color-scheme:light dark;--m:#c2189b;--m-dark:#9c107c;--m-light:#fcebf7;--m-soft:#efb9e0;--m-fg:#a81286;
+  --bg:#f3f1f3;--panel:#fff;--fg:#29262a;--muted:#655f66;--bd:#e0dae0;--input:#fff;--danger:#c62828;--r:6px}
+@media (prefers-color-scheme:dark){:root{--m:#c2189b;--m-dark:#d936b3;--m-light:#371a30;--m-soft:#6d2a5c;--m-fg:#f08bd6;
+  --bg:#141214;--panel:#1c191c;--fg:#e9e6e9;--muted:#a49da5;--bd:#352f35;--input:#242024;--danger:#ef5350}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:13px/1.4 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--fg);background:var(--bg)}
+.app{display:grid;grid-template-columns:360px 1fr;min-height:100vh}
+.form-panel{background:var(--panel);border-right:1px solid var(--bd);max-height:100vh;position:sticky;top:0;overflow-y:auto;padding:0 14px 24px}
+.panel-header{display:flex;align-items:center;gap:10px;padding:14px 0 12px}
+.back{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:6px;color:var(--m-fg);background:var(--m-light);border:1px solid var(--m-soft);flex-shrink:0;transition:transform .15s}
+.back:hover{transform:translateX(-2px)}
+.back svg{width:16px;height:16px}
+h1{font-size:14px;margin:0}
+.sub{font-size:11px;color:var(--muted)}
+button:focus-visible,a:focus-visible,summary:focus-visible,canvas:focus-visible{outline:2px solid var(--m);outline-offset:2px}
+
+/* ---------- Sekce panelu ---------- */
+.sec{border:1px solid var(--bd);border-radius:10px;margin-bottom:10px;background:var(--panel);overflow:hidden}
+.sec>summary{display:flex;align-items:center;gap:10px;padding:9px 11px;cursor:pointer;list-style:none;background:var(--m-light);user-select:none}
+.sec>summary::-webkit-details-marker{display:none}
+.sec[open]>summary{border-bottom:1px solid var(--bd)}
+.sec-ico{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--m);color:#fff;flex-shrink:0}
+.sec-ico svg{width:17px;height:17px}
+.sec-head{flex:1;min-width:0;display:flex;flex-direction:column}
+.sec-title{font-weight:700}
+.sec-sum{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chev{width:16px;height:16px;color:var(--muted);flex-shrink:0;transition:transform .2s}
+.sec[open]>summary .chev{transform:rotate(180deg)}
+.sec-body{padding:8px 12px 12px}
+
+/* ---------- Ovládací prvky ---------- */
+label,.lbl{display:block;font-size:11px;font-weight:600;color:var(--muted);margin:9px 0 3px}
+.lbl-row{display:flex;justify-content:space-between;align-items:baseline}
+.lbl-row b{font-size:12px;font-variant-numeric:tabular-nums}
+input[type=text],input[type=number],select{width:100%;border:1px solid var(--bd);border-radius:var(--r);padding:6px 8px;font:inherit;background:var(--input);color:var(--fg);outline:none}
+input:focus,select:focus{border-color:var(--m);box-shadow:0 0 0 2px var(--m-light)}
+input[type=range]{width:100%;margin:2px 0;accent-color:var(--m)}
+input[type=range]:disabled{opacity:.4}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;background:var(--panel);color:var(--fg);border:1px solid var(--bd);border-radius:var(--r);padding:6px 6px;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.btn:hover{border-color:var(--m)}
+.btn.on{background:var(--m);border-color:var(--m);color:#fff}
+.btn:disabled{opacity:.4;cursor:default;border-color:var(--bd)}
+.btn svg{width:14px;height:14px;flex-shrink:0}
+.btn-danger{color:var(--danger)}
+.btn-danger:hover{border-color:var(--danger)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:5px}
+.btn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:8px}
+.layouts{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.layouts .btn{justify-content:flex-start;gap:8px;padding:6px 8px}
+.layouts .btn svg{width:42px;height:18px;fill:currentColor;opacity:.75}
+.swatches{display:flex;gap:7px;align-items:center}
+.sw{width:24px;height:24px;border-radius:50%;border:2px solid var(--panel);box-shadow:0 0 0 1px var(--muted);cursor:pointer;padding:0}
+.sw.on{box-shadow:0 0 0 2px var(--m)}
+input[type=color]{width:36px;height:26px;border:1px solid var(--bd);border-radius:var(--r);padding:1px;background:var(--input);cursor:pointer}
+.hint{font-size:11px;color:var(--muted);margin-top:8px;line-height:1.5}
+.fn-row{display:flex;border:1px solid var(--bd);border-radius:var(--r);overflow:hidden;background:var(--input)}
+.fn-row:focus-within{border-color:var(--m);box-shadow:0 0 0 2px var(--m-light)}
+.fn-row input{border:none;box-shadow:none!important}
+.fn-row span{padding:0 10px;color:var(--muted);border-left:1px solid var(--bd);display:grid;place-items:center;background:var(--bg)}
+kbd{display:inline-block;font:600 10px/1.4 Consolas,monospace;padding:0 4px;border:1px solid var(--bd);border-radius:4px;background:var(--panel);color:var(--fg)}
+
+/* ---------- Import a pořadí snímků ---------- */
+.drop{display:flex;flex-direction:column;align-items:center;gap:2px;border:1.5px dashed var(--m-soft);border-radius:8px;padding:13px 10px;margin:0 0 10px;text-align:center;font-weight:400;color:var(--muted);cursor:pointer;background:var(--m-light)}
+.drop:hover,.drop.over,.drop:focus-within{border-color:var(--m)}
+.drop svg{width:22px;height:22px;color:var(--m-fg)}
+.drop b{color:var(--fg);font-size:12.5px}
+.drop input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.thumb{position:relative;aspect-ratio:4/3;border:2px solid var(--bd);border-radius:8px;background:var(--bg) center/cover no-repeat;cursor:pointer;padding:0;color:var(--muted);font:inherit;font-size:18px}
+.thumb span{position:absolute;left:3px;top:3px;min-width:17px;height:17px;border-radius:9px;background:rgba(20,15,20,.72);color:#fff;font-size:10px;font-weight:700;line-height:17px}
+.thumb.on{border-color:var(--m)}
+.thumb.over{border-color:var(--m);border-style:dashed}
+
+/* ---------- Náhled ---------- */
+#view{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px 96px 28px 32px;min-width:0}
+#view.over{box-shadow:inset 0 0 0 3px var(--m)}
+#cv{display:block;touch-action:none;user-select:none;box-shadow:0 4px 22px rgba(0,0,0,.2);background:repeating-conic-gradient(#d9d5d9 0% 25%,#f5f3f5 0% 50%) 0 0/16px 16px}
+.view-hint{font-size:11.5px;color:var(--muted);text-align:center;max-width:640px}
+.view-hint b{color:var(--fg);font-variant-numeric:tabular-nums}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);padding:9px 16px;border-radius:8px;background:#2b252b;color:#fff;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:200}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.err{background:#c62828}
+@media (max-width:900px){
+ .app{grid-template-columns:minmax(0,1fr)}
+ .form-panel{position:static;max-height:none;border-right:none;border-top:1px solid var(--bd);order:2}
+ #view{padding:20px 72px 20px 16px;min-height:200px}
+}
+@media print{.form-panel,.view-hint{display:none!important}.app{display:block}#view{padding:0}#cv{box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="form-panel">
+ <header class="panel-header">
+  <a class="back" href="../../index.html" title="Zpět na rozcestník" aria-label="Zpět na rozcestník"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></a>
+  <div><h1>Newsletter IMG</h1><div class="sub">Jeden obrázek ze 2–4 snímků</div></div>
+ </header>
+
+ <!-- ===== SNÍMKY ===== -->
+ <details class="sec" open>
+  <summary>
+   <span class="sec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2.5"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></span>
+   <span class="sec-head"><span class="sec-title">Snímky</span><span class="sec-sum" id="sumImg"></span></span>
+   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+  </summary>
+  <div class="sec-body">
+   <label class="drop" id="drop">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+    <b>Vložit 2–4 snímky</b>
+    <span>klik, přetažení nebo <kbd>Ctrl</kbd>+<kbd>V</kbd></span>
+    <input type="file" id="file" accept="image/*" multiple>
+   </label>
+   <div class="thumbs" id="thumbs"></div>
+   <div class="hint">Pořadí změníte přetažením miniatur.</div>
+  </div>
+ </details>
+
+ <!-- ===== ROZLOŽENÍ ===== -->
+ <details class="sec" open>
+  <summary>
+   <span class="sec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><line x1="11" y1="4" x2="7.5" y2="20"/><line x1="17" y1="4" x2="13.5" y2="20"/></svg></span>
+   <span class="sec-head"><span class="sec-title">Rozložení</span><span class="sec-sum" id="sumLayout"></span></span>
+   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+  </summary>
+  <div class="sec-body">
+   <div class="lbl" style="margin-top:0">Počet snímků</div>
+   <div class="seg" id="countSeg">
+    <button type="button" class="btn" data-n="2">2</button>
+    <button type="button" class="btn" data-n="3">3</button>
+    <button type="button" class="btn" data-n="4">4</button>
+   </div>
+   <div class="lbl">Mřížka</div>
+   <div class="layouts" id="layouts"></div>
+   <div class="lbl-row"><label for="slant">Zkosení předělů</label><b id="slantV"></b></div>
+   <input type="range" id="slant" min="-60" max="60">
+   <div id="posBox"></div>
+   <div class="btn-grid" style="grid-template-columns:1fr 1fr">
+    <button type="button" class="btn" id="bEven">Rovnoměrně</button>
+    <button type="button" class="btn" id="bStraight"></button>
+   </div>
+   <div class="lbl-row"><label for="gap">Tloušťka předělu</label><b id="gapV"></b></div>
+   <input type="range" id="gap" min="0" max="40">
+   <div class="lbl-row"><label for="border">Okraj kolem</label><b id="borderV"></b></div>
+   <input type="range" id="border" min="0" max="40">
+   <div class="lbl-row"><label for="radius">Zaoblení rohů</label><b id="radiusV"></b></div>
+   <input type="range" id="radius" min="0" max="60">
+   <div class="lbl">Barva předělů a okraje</div>
+   <div class="swatches" id="swatches">
+    <button type="button" class="sw" data-c="#ffffff" style="background:#ffffff" title="Bílá" aria-label="Bílá"></button>
+    <button type="button" class="sw" data-c="#ea521f" style="background:#ea521f" title="Oranžová Atomicon" aria-label="Oranžová Atomicon"></button>
+    <button type="button" class="sw" data-c="#1d1d1f" style="background:#1d1d1f" title="Černá" aria-label="Černá"></button>
+    <input type="color" id="color" title="Vlastní barva" aria-label="Vlastní barva">
+   </div>
+  </div>
+ </details>
+
+ <!-- ===== ÚPRAVA SNÍMKU ===== -->
+ <details class="sec" open>
+  <summary>
+   <span class="sec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 9 2 12 5 15"/><polyline points="9 5 12 2 15 5"/><polyline points="15 19 12 22 9 19"/><polyline points="19 9 22 12 19 15"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="12" y1="2" x2="12" y2="22"/></svg></span>
+   <span class="sec-head"><span class="sec-title" id="editTitle"></span><span class="sec-sum" id="sumEdit"></span></span>
+   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+  </summary>
+  <div class="sec-body">
+   <div class="seg" id="slotSeg"></div>
+   <div class="lbl-row"><label for="zoom">Přiblížení</label><b id="zoomV"></b></div>
+   <input type="range" id="zoom" min="100" max="400">
+   <div class="lbl-row"><label for="fx">Posun vodorovně</label><b id="fxV"></b></div>
+   <input type="range" id="fx" min="0" max="100">
+   <div class="lbl-row"><label for="fy">Posun svisle</label><b id="fyV"></b></div>
+   <input type="range" id="fy" min="0" max="100">
+   <div class="btn-grid" id="editBtns">
+    <button type="button" class="btn" data-act="rot" title="Otočit o 90° doprava"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.5 15a9 9 0 1 1-2.1-9.4L23 10"/></svg>Otočit</button>
+    <button type="button" class="btn" data-act="flip" title="Zrcadlit vodorovně"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="3" x2="12" y2="21"/><polygon points="9 7 9 17 3 17"/><polygon points="15 7 15 17 21 17"/></svg>Zrcadlit</button>
+    <button type="button" class="btn" data-act="reset" title="Vrátit přiblížení, posun a otočení">Výchozí</button>
+    <button type="button" class="btn" data-act="prev" title="Prohodit s předchozím snímkem">← Dříve</button>
+    <button type="button" class="btn" data-act="next" title="Prohodit s následujícím snímkem">Později →</button>
+    <button type="button" class="btn btn-danger" data-act="del">Odebrat</button>
+   </div>
+   <div class="hint" id="editHint"></div>
+  </div>
+ </details>
+
+ <!-- ===== NÁZEV A EXPORT ===== -->
+ <details class="sec" open>
+  <summary>
+   <span class="sec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
+   <span class="sec-head"><span class="sec-title">Název a export</span><span class="sec-sum" id="sumExport"></span></span>
+   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+  </summary>
+  <div class="sec-body">
+   <label for="fn" style="margin-top:0">Název souboru</label>
+   <div class="fn-row"><input type="text" id="fn" value="newsletter" maxlength="120" autocomplete="off"><span id="ext"></span></div>
+   <label for="preset">Rozměr</label>
+   <select id="preset">
+    <option value="700x300">700 × 300 – newsletter</option>
+    <option value="600x300">600 × 300 – užší newsletter</option>
+    <option value="1200x400">1200 × 400 – široký banner</option>
+    <option value="1200x628">1200 × 628 – odkaz na sítích</option>
+    <option value="1080x1080">1080 × 1080 – čtverec</option>
+    <option value="">Vlastní rozměr</option>
+   </select>
+   <div class="row">
+    <div><label for="cw">Šířka (px)</label><input type="number" id="cw" min="200" max="2000"></div>
+    <div><label for="ch">Výška (px)</label><input type="number" id="ch" min="100" max="2000"></div>
+   </div>
+   <div class="lbl">Rozlišení</div>
+   <div class="seg" id="scaleSeg">
+    <button type="button" class="btn" data-s="1">1×</button>
+    <button type="button" class="btn" data-s="2" title="Ostřejší na displejích s vysokým rozlišením">2×</button>
+    <button type="button" class="btn" data-s="3" title="Pro tisk a další úpravy">3×</button>
+   </div>
+   <div class="lbl">Formát</div>
+   <div class="seg" id="fmtSeg">
+    <button type="button" class="btn" data-f="jpg">JPG</button>
+    <button type="button" class="btn" data-f="png">PNG</button>
+   </div>
+   <div id="qBox">
+    <div class="lbl-row"><label for="quality">Kvalita JPG</label><b id="qualityV"></b></div>
+    <input type="range" id="quality" min="50" max="100">
+   </div>
+  </div>
+ </details>
+</aside>
+
+<main id="view">
+ <canvas id="cv" tabindex="0" aria-label="Náhled výsledného obrázku"></canvas>
+ <div class="view-hint"><b id="outSize"></b><br>Tažením posunete snímek nebo předěl, <kbd>Ctrl</kbd>+kolečko přibližuje.</div>
+</main>
+</div>
+
+<div class="preview-actions" data-anchor="#cv"
+     style="--pa-primary-bg:#c2189b;--pa-primary-hover:#9c107c;--pa-secondary-bg:#fcebf7;--pa-secondary-fg:#9c107c;--pa-secondary-hover:#f6d3ec">
+ <button type="button" class="preview-action preview-action-primary" id="bSave" aria-label="Uložit obrázek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span class="preview-action-label">Uložit</span></button>
+ <button type="button" class="preview-action" id="bCopy" aria-label="Kopírovat do schránky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="preview-action-label">Kopírovat</span></button>
+ <button type="button" class="preview-action preview-action-danger" id="bClear" aria-label="Vymazat vše"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg><span class="preview-action-label">Vymazat</span></button>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function () {
+'use strict';
+
+var $ = function (id) { return document.getElementById(id); };
+var STORE = 'newsletter-img-nastaveni';
+var MAX = 4;
+var MAX_SIDE = 4096;      // větší fotky se při importu zmenší (rychlost, paměť)
+var MIN_PART = 0.08;      // nejmenší vzdálenost předělů (podíl rozměru)
+var DEFAULT_SLANT = 26;   // zkosení podle vzorového obrázku
+
+var DEFAULTS = { count: 3, layout: 'cols', slant: DEFAULT_SLANT, gap: 4, border: 0, radius: 0,
+    color: '#ffffff', w: 700, h: 300, scale: 1, fmt: 'jpg', quality: 92, pos: {} };
+var LAYOUTS = [
+    { id: 'cols', name: 'Sloupce', n: [2, 3, 4] },
+    { id: 'rows', name: 'Řádky', n: [2, 3, 4] },
+    { id: 'big', name: 'Velký + malé', n: [3, 4] },
+    { id: 'grid', name: 'Mřížka 2 × 2', n: [4] }
+];
+
+var S = loadSettings();
+var slots = [null, null, null, null]; // { cv, w, h, thumb, zoom, fx, fy, rot, flip }
+var sel = 0;
+var hoverSplit = -1;
+var cv = $('cv'), ctx = cv.getContext('2d');
+
+/* ---------- Nastavení (localStorage; snímky se neukládají) ---------- */
+function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
+function copy(o) { return JSON.parse(JSON.stringify(o)); }
+
+function loadSettings() {
+    var out = copy(DEFAULTS), raw;
+    try { raw = JSON.parse(localStorage.getItem(STORE)); } catch (e) { raw = null; }
+    if (!raw || typeof raw !== 'object') return out;
+    var num = { count: [2, 4], slant: [-60, 60], gap: [0, 40], border: [0, 40], radius: [0, 60],
+        w: [200, 2000], h: [100, 2000], scale: [1, 3], quality: [50, 100] };
+    Object.keys(num).forEach(function (k) {
+        if (typeof raw[k] === 'number' && isFinite(raw[k])) out[k] = clamp(Math.round(raw[k]), num[k][0], num[k][1]);
+    });
+    if (LAYOUTS.some(function (l) { return l.id === raw.layout; })) out.layout = raw.layout;
+    if (/^#[0-9a-f]{6}$/i.test(raw.color)) out.color = raw.color;
+    if (raw.fmt === 'png') out.fmt = 'png';
+    Object.keys(raw.pos || {}).forEach(function (k) {
+        var a = raw.pos[k], def = defaultPos(k.split('-')[0], +k.split('-')[1]);
+        if (Array.isArray(a) && a.length === def.length &&
+            a.every(function (v) { return typeof v === 'number' && v > 0 && v < 1; })) out.pos[k] = a;
+    });
+    return out;
+}
+function saveSettings() { try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (e) { /* plné úložiště */ } }
+
+/* ---------- Geometrie: políčka vznikají dělením obdélníku přímkami ---------- */
+function defaultPos(layout, n) {
+    var a = [], i;
+    if (layout === 'grid') return [0.5, 0.5];
+    if (layout === 'big') {
+        a.push(0.5);
+        for (i = 1; i < n - 1; i++) a.push(i / (n - 1));
+        return a;
+    }
+    for (i = 1; i < n; i++) a.push(i / n);
+    return a;
+}
+function posKey() { return S.layout + '-' + S.count; }
+function getPos() { return S.pos[posKey()] || defaultPos(S.layout, S.count); }
+
+// Směr předělu (v = svislý, h = vodorovný)
+function splitDir(layout, i) {
+    if (layout === 'cols') return 'v';
+    if (layout === 'rows') return 'h';
+    return i === 0 ? 'v' : 'h';
+}
+function setPos(i, value) {
+    var a = getPos().slice(), dir = splitDir(S.layout, i), lo = MIN_PART, hi = 1 - MIN_PART;
+    if (i > 0 && splitDir(S.layout, i - 1) === dir) lo = a[i - 1] + MIN_PART;
+    if (i < a.length - 1 && splitDir(S.layout, i + 1) === dir) hi = a[i + 1] - MIN_PART;
+    a[i] = clamp(value, lo, hi);
+    S.pos[posKey()] = a;
+}
+
+// Ponechá část mnohoúhelníku, kde nx*x + ny*y <= d
+function clip(poly, nx, ny, d) {
+    var out = [];
+    for (var i = 0; i < poly.length; i++) {
+        var a = poly[i], b = poly[(i + 1) % poly.length];
+        var da = nx * a[0] + ny * a[1] - d, db = nx * b[0] + ny * b[1] - d;
+        if (da <= 0) out.push(a);
+        if ((da < 0 && db > 0) || (da > 0 && db < 0)) {
+            var t = da / (da - db);
+            out.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]);
+        }
+    }
+    return out;
+}
+
+function geometry(o) {
+    var W = o.w, H = o.h, b = o.border, g = o.gap / 2, pos = o.pos;
+    var off = o.slant / 100 * Math.min(W, H);
+    var splits = [], cells = [];
+
+    function cut(poly, i, slanted) {
+        var dir = splitDir(o.layout, i), s = slanted ? off : 0, nx, ny, d, len;
+        if (dir === 'v') { nx = H; ny = s; } else { nx = s; ny = W; }
+        len = Math.hypot(nx, ny); nx /= len; ny /= len;
+        d = dir === 'v' ? nx * pos[i] * W + ny * H / 2 : nx * W / 2 + ny * pos[i] * H;
+        splits.push({ i: i, dir: dir, nx: nx, ny: ny, d: d, region: poly });
+        return [clip(poly, nx, ny, d - g), clip(poly, -nx, -ny, -(d + g))];
+    }
+
+    var rest = [[b, b], [W - b, b], [W - b, H - b], [b, H - b]], two, l, r, i;
+    if (o.layout === 'grid') {
+        two = cut(rest, 0, true);
+        l = cut(two[0], 1, false);
+        r = cut(two[1], 1, false);
+        cells = [l[0], r[0], l[1], r[1]];
+    } else {
+        for (i = 0; i < pos.length; i++) {
+            two = cut(rest, i, !(o.layout === 'big' && i > 0));
+            cells.push(two[0]);
+            rest = two[1];
+        }
+        cells.push(rest);
+    }
+    return { cells: cells, splits: splits };
+}
+function currentGeometry() {
+    return geometry({ w: S.w, h: S.h, border: S.border, gap: S.gap, slant: S.slant, layout: S.layout, pos: getPos() });
+}
+function inside(poly, x, y) {
+    var c = false;
+    for (var i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+        var a = poly[i], b = poly[j];
+        if ((a[1] > y) !== (b[1] > y) && x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]) c = !c;
+    }
+    return c;
+}
+function bbox(poly) {
+    var xs = poly.map(function (p) { return p[0]; }), ys = poly.map(function (p) { return p[1]; });
+    var x = Math.min.apply(null, xs), y = Math.min.apply(null, ys);
+    return { x: x, y: y, w: Math.max.apply(null, xs) - x, h: Math.max.apply(null, ys) - y };
+}
+// Umístění snímku: vždy vyplní celé políčko, fx/fy určují, která část je vidět
+function placement(im, poly) {
+    var b = bbox(poly), iw = im.rot % 2 ? im.h : im.w, ih = im.rot % 2 ? im.w : im.h;
+    var s = Math.max(b.w / iw, b.h / ih) * im.zoom / 100;
+    var w = iw * s, h = ih * s;
+    return { s: s, w: w, h: h, x: b.x + (b.w - w) * im.fx, y: b.y + (b.h - h) * im.fy,
+        slackX: w - b.w, slackY: h - b.h };
+}
+
+/* ---------- Kreslení ---------- */
+function tracePoly(c, poly) {
+    c.beginPath();
+    poly.forEach(function (p, i) { if (i) c.lineTo(p[0], p[1]); else c.moveTo(p[0], p[1]); });
+    c.closePath();
+}
+function roundRect(c, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    c.beginPath();
+    c.moveTo(r, 0);
+    c.arcTo(w, 0, w, h, r); c.arcTo(w, h, 0, h, r); c.arcTo(0, h, 0, 0, r); c.arcTo(0, 0, w, 0, r);
+    c.closePath();
+}
+function render(c, k, preview) {
+    var geo = currentGeometry();
+    c.setTransform(k, 0, 0, k, 0, 0);
+    c.clearRect(0, 0, S.w, S.h);
+    // JPG neumí průhlednost – rohy kolem zaoblení zůstanou bílé
+    if (S.fmt === 'jpg') { c.fillStyle = '#fff'; c.fillRect(0, 0, S.w, S.h); }
+    c.save();
+    if (S.radius) { roundRect(c, S.w, S.h, S.radius); c.clip(); }
+    c.fillStyle = S.color;
+    c.fillRect(0, 0, S.w, S.h);
+    c.imageSmoothingEnabled = true;
+    c.imageSmoothingQuality = 'high';
+    geo.cells.forEach(function (poly, i) {
+        if (poly.length < 3) return;
+        var im = slots[i];
+        c.save();
+        tracePoly(c, poly);
+        if (im) {
+            c.clip();
+            var p = placement(im, poly);
+            c.translate(p.x + p.w / 2, p.y + p.h / 2);
+            if (im.flip) c.scale(-1, 1);
+            c.rotate(im.rot * Math.PI / 2);
+            c.drawImage(im.cv, -im.w * p.s / 2, -im.h * p.s / 2, im.w * p.s, im.h * p.s);
+        } else if (preview) {
+            c.fillStyle = i % 2 ? '#e6d9e3' : '#dccbd8';
+            c.fill();
+            var b = centroid(poly), u = 1 / k * (window.devicePixelRatio || 1);
+            c.fillStyle = '#7a1663';
+            c.textAlign = 'center';
+            c.font = '700 ' + 22 * u + 'px "Segoe UI",sans-serif';
+            c.fillText('+', b[0], b[1]);
+            c.font = '600 ' + 12 * u + 'px "Segoe UI",sans-serif';
+            c.fillText('Snímek ' + (i + 1), b[0], b[1] + 18 * u);
+        }
+        c.restore();
+    });
+    c.restore();
+    if (preview) drawOverlay(c, geo, 1 / k * (window.devicePixelRatio || 1));
+}
+function centroid(poly) {
+    var x = 0, y = 0;
+    poly.forEach(function (p) { x += p[0]; y += p[1]; });
+    return [x / poly.length, y / poly.length];
+}
+// Pomocné čáry jen v náhledu: vybraný snímek a předěl pod kurzorem
+function drawOverlay(c, geo, u) {
+    var poly = geo.cells[sel];
+    if (poly && poly.length > 2 && slots.some(Boolean)) {
+        c.save();
+        tracePoly(c, poly);
+        c.clip();
+        c.lineWidth = 5 * u; c.strokeStyle = '#c2189b'; c.stroke();
+        c.restore();
+    }
+    geo.splits.forEach(function (s) {
+        if (s.i !== hoverSplit || s.region.length < 3) return;
+        c.save();
+        tracePoly(c, s.region);
+        c.clip();
+        var R = S.w + S.h, px = s.nx * s.d, py = s.ny * s.d;
+        c.beginPath();
+        c.moveTo(px - s.ny * R, py + s.nx * R);
+        c.lineTo(px + s.ny * R, py - s.nx * R);
+        c.lineWidth = 3 * u; c.strokeStyle = '#c2189b'; c.stroke();
+        c.restore();
+    });
+}
+
+var queued = false;
+function draw() {
+    if (queued) return;
+    queued = true;
+    setTimeout(drawNow, 10);
+}
+function drawNow() {
+    queued = false;
+    var view = $('view'), st = getComputedStyle(view), narrow = window.innerWidth <= 900;
+    var availW = view.clientWidth - parseFloat(st.paddingLeft) - parseFloat(st.paddingRight);
+    var availH = narrow ? window.innerHeight * 0.6 : window.innerHeight - 130;
+    var f = Math.max(0.05, Math.min(availW / S.w, availH / S.h, Math.max(1, 1200 / S.w)));
+    var dpr = window.devicePixelRatio || 1;
+    var w = Math.max(1, Math.round(S.w * f)), h = Math.max(1, Math.round(S.h * f));
+    if (cv.style.width !== w + 'px') cv.style.width = w + 'px';
+    if (cv.style.height !== h + 'px') cv.style.height = h + 'px';
+    var bw = Math.round(w * dpr), bh = Math.round(h * dpr);
+    if (cv.width !== bw) cv.width = bw;
+    if (cv.height !== bh) cv.height = bh;
+    render(ctx, bw / S.w, true);
+}
+
+/* ---------- Panel ---------- */
+function setText(id, t) { $(id).textContent = t; }
+function setOn(box, attr, value) {
+    Array.prototype.forEach.call($(box).children, function (b) {
+        if (!b.hasAttribute(attr)) return;
+        var on = b.getAttribute(attr) === String(value);
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-pressed', on);
+    });
+}
+function availableLayouts() { return LAYOUTS.filter(function (l) { return l.n.indexOf(S.count) >= 0; }); }
+
+function layoutIcon(id) {
+    var geo = geometry({ w: 42, h: 18, border: 0, gap: 2, slant: S.slant, layout: id, pos: defaultPos(id, S.count) });
+    return '<svg viewBox="0 0 42 18" aria-hidden="true">' + geo.cells.map(function (p) {
+        return '<polygon points="' + p.map(function (q) { return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join(' ') + '"/>';
+    }).join('') + '</svg>';
+}
+
+var posSig = '';
+function syncPositions() {
+    var pos = getPos(), box = $('posBox');
+    if (posSig !== posKey()) {
+        posSig = posKey();
+        box.innerHTML = pos.map(function (p, i) {
+            return '<div class="lbl-row"><label for="pos' + i + '">' +
+                (splitDir(S.layout, i) === 'v' ? 'Svislý' : 'Vodorovný') + ' předěl ' + (i + 1) +
+                '</label><b id="posV' + i + '"></b></div>' +
+                '<input type="range" id="pos' + i + '" data-i="' + i + '" min="8" max="92" step="0.5">';
+        }).join('');
+    }
+    pos.forEach(function (p, i) {
+        $('pos' + i).value = p * 100;
+        setText('posV' + i, Math.round(p * 100) + ' %');
+    });
+}
+
+function syncThumbs() {
+    $('thumbs').innerHTML = slots.slice(0, S.count).map(function (im, i) {
+        return '<button type="button" class="thumb' + (i === sel ? ' on' : '') + '" data-i="' + i + '" draggable="' + !!im +
+            '" aria-label="Snímek ' + (i + 1) + (im ? '' : ' – vložit') + '"' +
+            (im ? ' style="background-image:url(' + im.thumb + ')"' : '') + '><span>' + (i + 1) + '</span>' + (im ? '' : '+') + '</button>';
+    }).join('');
+    $('slotSeg').innerHTML = slots.slice(0, S.count).map(function (im, i) {
+        return '<button type="button" class="btn' + (i === sel ? ' on' : '') + '" data-i="' + i + '" aria-pressed="' + (i === sel) + '">' + (i + 1) + '</button>';
+    }).join('');
+}
+
+function syncEdit() {
+    var im = slots[sel], poly = currentGeometry().cells[sel];
+    var p = im && poly.length > 2 ? placement(im, poly) : null;
+    setText('editTitle', 'Úprava snímku ' + (sel + 1));
+    setText('sumEdit', im ? 'přiblížení ' + Math.round(im.zoom) + ' %' : 'zatím bez snímku');
+    $('zoom').disabled = !im;
+    $('zoom').value = im ? im.zoom : 100;
+    setText('zoomV', im ? Math.round(im.zoom) + ' %' : '–');
+    [['fx', 'slackX'], ['fy', 'slackY']].forEach(function (a) {
+        var free = !!p && p[a[1]] > 0.5;
+        $(a[0]).disabled = !free;
+        $(a[0]).value = im ? im[a[0]] * 100 : 50;
+        setText(a[0] + 'V', free ? Math.round(im[a[0]] * 100) + ' %' : '–');
+    });
+    Array.prototype.forEach.call($('editBtns').children, function (b) {
+        var act = b.getAttribute('data-act');
+        b.disabled = !im || (act === 'prev' && sel === 0) || (act === 'next' && sel === S.count - 1);
+    });
+    setText('editHint', !im ? 'Nejdřív vložte snímek.'
+        : p && (p.slackX <= 0.5 || p.slackY <= 0.5) ? 'V jednom směru snímek přesně vyplňuje políčko. Posun v něm odemknete přiblížením.'
+        : 'Snímek můžete posouvat i tažením v náhledu nebo šipkami na klávesnici.');
+}
+
+function sync() {
+    if (!availableLayouts().some(function (l) { return l.id === S.layout; })) S.layout = 'cols';
+    sel = clamp(sel, 0, S.count - 1);
+    var filled = slots.slice(0, S.count).filter(Boolean).length;
+    setText('sumImg', filled ? 'vloženo ' + filled + ' z ' + S.count : 'zatím žádný');
+    setOn('countSeg', 'data-n', S.count);
+    $('layouts').innerHTML = availableLayouts().map(function (l) {
+        return '<button type="button" class="btn' + (l.id === S.layout ? ' on' : '') + '" data-l="' + l.id +
+            '" aria-pressed="' + (l.id === S.layout) + '">' + layoutIcon(l.id) + l.name + '</button>';
+    }).join('');
+    setText('sumLayout', LAYOUTS.filter(function (l) { return l.id === S.layout; })[0].name + ', ' + (S.slant ? 'šikmé předěly' : 'rovné předěly'));
+    setText('bStraight', S.slant ? 'Narovnat předěly' : 'Zkosit předěly');
+    ['slant', 'gap', 'border', 'radius', 'quality'].forEach(function (k) {
+        $(k).value = S[k];
+        setText(k + 'V', S[k] + (k === 'slant' || k === 'quality' ? ' %' : ' px'));
+    });
+    $('color').value = S.color;
+    setOn('swatches', 'data-c', S.color.toLowerCase());
+    if (document.activeElement !== $('cw')) $('cw').value = S.w;
+    if (document.activeElement !== $('ch')) $('ch').value = S.h;
+    var size = S.w + 'x' + S.h;
+    $('preset').value = Array.prototype.some.call($('preset').options, function (o) { return o.value === size; }) ? size : '';
+    setOn('scaleSeg', 'data-s', S.scale);
+    setOn('fmtSeg', 'data-f', S.fmt);
+    $('qBox').hidden = S.fmt !== 'jpg';
+    setText('ext', '.' + S.fmt);
+    var out = S.w * S.scale + ' × ' + S.h * S.scale + ' px';
+    setText('sumExport', out + ', ' + S.fmt.toUpperCase());
+    setText('outSize', 'Výsledek ' + out);
+    syncPositions();
+    syncThumbs();
+    syncEdit();
+    saveSettings();
+    draw();
+}
+
+/* ---------- Import snímků ---------- */
+function loadImage(file) {
+    return new Promise(function (resolve, reject) {
+        var url = URL.createObjectURL(file), img = new Image();
+        img.onload = function () {
+            URL.revokeObjectURL(url);
+            var iw = img.naturalWidth || 1000, ih = img.naturalHeight || 1000; // SVG bez rozměrů
+            var k = Math.min(1, MAX_SIDE / Math.max(iw, ih));
+            var c = document.createElement('canvas');
+            c.width = Math.max(1, Math.round(iw * k));
+            c.height = Math.max(1, Math.round(ih * k));
+            var x = c.getContext('2d');
+            x.imageSmoothingQuality = 'high';
+            x.drawImage(img, 0, 0, c.width, c.height);
+            var t = document.createElement('canvas'), tk = 160 / Math.max(c.width, c.height);
+            t.width = Math.max(1, Math.round(c.width * tk));
+            t.height = Math.max(1, Math.round(c.height * tk));
+            t.getContext('2d').drawImage(c, 0, 0, t.width, t.height);
+            resolve({ cv: c, w: c.width, h: c.height, thumb: t.toDataURL('image/png'), zoom: 100, fx: 0.5, fy: 0.5, rot: 0, flip: false });
+        };
+        img.onerror = function () { URL.revokeObjectURL(url); reject(new Error(file.name)); };
+        img.src = url;
+    });
+}
+
+// target = index políčka, do kterého má přijít první snímek (nebo null = první volné)
+function importFiles(files, target) {
+    files = Array.prototype.slice.call(files);
+    if (!files.length) return;
+    Promise.all(files.map(function (f) {
+        return loadImage(f).catch(function () { return null; });
+    })).then(function (list) {
+        var ok = list.filter(Boolean), bad = list.length - ok.length, skipped = 0;
+        if (ok.length > 1 && !slots.slice(0, S.count).some(Boolean)) {
+            S.count = clamp(ok.length, 2, MAX);
+            target = null;
+        }
+        ok.forEach(function (im, i) {
+            var idx = -1, j;
+            if (i === 0 && target !== null && target < S.count) idx = target;
+            for (j = 0; idx < 0 && j < S.count; j++) if (!slots[j]) idx = j;
+            if (idx < 0 && S.count < MAX) idx = S.count++;
+            if (idx < 0) { skipped++; return; }
+            slots[idx] = im;
+            sel = idx;
+        });
+        if (bad) toast('Některé soubory nejdou načíst jako obrázek (' + bad + '). Použijte JPG, PNG nebo WebP.', true);
+        else if (skipped) toast('Vejdou se nejvýš 4 snímky, vynecháno: ' + skipped + '.', true);
+        sync();
+    });
+}
+
+var pickTarget = null;
+function pick(i) { pickTarget = i; $('file').click(); }
+$('drop').addEventListener('click', function (e) { if (e.target !== $('file')) pickTarget = null; });
+$('file').addEventListener('change', function () {
+    importFiles(this.files, pickTarget);
+    pickTarget = null;
+    this.value = '';
+});
+document.addEventListener('paste', function (e) {
+    var files = Array.prototype.filter.call((e.clipboardData && e.clipboardData.files) || [], function (f) { return /^image\//.test(f.type); });
+    if (!files.length) return;
+    e.preventDefault();
+    importFiles(files, null);
+});
+
+function hasFiles(e) { return e.dataTransfer && Array.prototype.indexOf.call(e.dataTransfer.types, 'Files') >= 0; }
+document.addEventListener('dragover', function (e) {
+    if (!hasFiles(e)) return;
+    e.preventDefault();
+    $('drop').classList.add('over');
+    $('view').classList.add('over');
+});
+function dragEnd() { $('drop').classList.remove('over'); $('view').classList.remove('over'); }
+document.addEventListener('dragleave', function (e) { if (!e.relatedTarget) dragEnd(); });
+document.addEventListener('drop', function (e) {
+    if (!hasFiles(e)) return;
+    e.preventDefault();
+    dragEnd();
+    var t = null, th = e.target.closest && e.target.closest('.thumb');
+    if (th) t = +th.getAttribute('data-i');
+    else if (e.target === cv) t = cellAt(toCanvas(e));
+    importFiles(e.dataTransfer.files, t !== null && t >= 0 ? t : null);
+});
+
+/* ---------- Miniatury: výběr a změna pořadí ---------- */
+function swap(a, b) {
+    if (a === b || a < 0 || b < 0 || a >= S.count || b >= S.count) return;
+    var t = slots[a]; slots[a] = slots[b]; slots[b] = t;
+    sel = b;
+    sync();
+}
+function choose(i) { sel = i; sync(); }
+$('thumbs').addEventListener('click', function (e) {
+    var b = e.target.closest('.thumb');
+    if (!b) return;
+    var i = +b.getAttribute('data-i');
+    choose(i);
+    if (!slots[i]) pick(i);
+});
+var dragFrom = -1;
+$('thumbs').addEventListener('dragstart', function (e) {
+    var b = e.target.closest('.thumb');
+    if (!b) return;
+    dragFrom = +b.getAttribute('data-i');
+    e.dataTransfer.effectAllowed = 'move';
+    e.dataTransfer.setData('text/plain', String(dragFrom));
+});
+$('thumbs').addEventListener('dragover', function (e) {
+    var b = e.target.closest('.thumb');
+    if (dragFrom < 0) return;
+    e.preventDefault();
+    Array.prototype.forEach.call(this.children, function (c) { c.classList.toggle('over', c === b); });
+});
+$('thumbs').addEventListener('drop', function (e) {
+    var b = e.target.closest('.thumb');
+    if (dragFrom < 0) return;
+    e.preventDefault();
+    if (b) swap(dragFrom, +b.getAttribute('data-i'));
+});
+$('thumbs').addEventListener('dragend', function () { dragFrom = -1; syncThumbs(); });
+$('slotSeg').addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (b) choose(+b.getAttribute('data-i'));
+});
+
+/* ---------- Ovládání panelu ---------- */
+$('countSeg').addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    var n = +b.getAttribute('data-n');
+    // Při snížení počtu se prázdná místa zaplní, aby se neztratil vložený snímek
+    if (n < S.count) {
+        var full = slots.filter(Boolean);
+        slots = [0, 1, 2, 3].map(function (i) { return full[i] || null; });
+    }
+    S.count = n;
+    sync();
+});
+$('layouts').addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (b) { S.layout = b.getAttribute('data-l'); sync(); }
+});
+['slant', 'gap', 'border', 'radius', 'quality'].forEach(function (k) {
+    $(k).addEventListener('input', function () { S[k] = +this.value; sync(); });
+});
+$('posBox').addEventListener('input', function (e) {
+    setPos(+e.target.getAttribute('data-i'), +e.target.value / 100);
+    sync();
+});
+$('bEven').addEventListener('click', function () { delete S.pos[posKey()]; sync(); });
+$('bStraight').addEventListener('click', function () { S.slant = S.slant ? 0 : DEFAULT_SLANT; sync(); });
+$('swatches').addEventListener('click', function (e) {
+    var b = e.target.closest('.sw');
+    if (b) { S.color = b.getAttribute('data-c'); sync(); }
+});
+$('color').addEventListener('input', function () { S.color = this.value; sync(); });
+
+$('zoom').addEventListener('input', function () { if (slots[sel]) { slots[sel].zoom = +this.value; syncEdit(); draw(); } });
+['fx', 'fy'].forEach(function (k) {
+    $(k).addEventListener('input', function () { if (slots[sel]) { slots[sel][k] = +this.value / 100; syncEdit(); draw(); } });
+});
+$('editBtns').addEventListener('click', function (e) {
+    var b = e.target.closest('button'), im = slots[sel];
+    if (!b || !im) return;
+    switch (b.getAttribute('data-act')) {
+        case 'rot': im.rot = (im.rot + 1) % 4; break;
+        case 'flip': im.flip = !im.flip; break;
+        case 'reset': im.zoom = 100; im.fx = im.fy = 0.5; im.rot = 0; im.flip = false; break;
+        case 'prev': swap(sel, sel - 1); return;
+        case 'next': swap(sel, sel + 1); return;
+        case 'del': slots[sel] = null; break;
+    }
+    sync();
+});
+
+$('preset').addEventListener('change', function () {
+    if (!this.value) { $('cw').focus(); $('cw').select(); return; }
+    var a = this.value.split('x');
+    S.w = +a[0]; S.h = +a[1];
+    sync();
+});
+[['cw', 'w', 200], ['ch', 'h', 100]].forEach(function (a) {
+    $(a[0]).addEventListener('change', function () {
+        S[a[1]] = clamp(Math.round(+this.value) || DEFAULTS[a[1]], a[2], 2000);
+        this.value = S[a[1]];
+        sync();
+    });
+});
+$('scaleSeg').addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (b) { S.scale = +b.getAttribute('data-s'); sync(); }
+});
+$('fmtSeg').addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (b) { S.fmt = b.getAttribute('data-f'); sync(); }
+});
+$('fn').addEventListener('keydown', function (e) { if (e.key === 'Enter') save(); });
+
+/* ---------- Myš a klávesnice v náhledu ---------- */
+function toCanvas(e) {
+    var r = cv.getBoundingClientRect();
+    return { x: (e.clientX - r.left) * S.w / r.width, y: (e.clientY - r.top) * S.h / r.height, u: S.w / r.width };
+}
+function cellAt(p) {
+    var cells = currentGeometry().cells;
+    for (var i = 0; i < cells.length; i++) if (inside(cells[i], p.x, p.y)) return i;
+    return -1;
+}
+function splitAt(p) {
+    var tol = Math.max(S.gap / 2, 6 * p.u), list = currentGeometry().splits;
+    for (var i = 0; i < list.length; i++) {
+        var s = list[i];
+        if (Math.abs(s.nx * p.x + s.ny * p.y - s.d) <= tol && inside(s.region, p.x, p.y)) return s;
+    }
+    return null;
+}
+function hover(p) {
+    var s = splitAt(p), i = s ? s.i : -1, c = s ? -1 : cellAt(p);
+    cv.style.cursor = s ? (s.dir === 'v' ? 'col-resize' : 'row-resize') : c < 0 ? 'default' : slots[c] ? 'grab' : 'pointer';
+    if (i !== hoverSplit) { hoverSplit = i; draw(); }
+}
+function pan(im, dx, dy) {
+    var p = placement(im, currentGeometry().cells[sel]);
+    if (p.slackX > 0.5) im.fx = clamp(im.fx - dx / p.slackX, 0, 1);
+    if (p.slackY > 0.5) im.fy = clamp(im.fy - dy / p.slackY, 0, 1);
+    syncEdit();
+    draw();
+}
+
+var drag = null;
+cv.addEventListener('pointerdown', function (e) {
+    if (e.button) return;
+    var p = toCanvas(e), s = splitAt(p), c = s ? -1 : cellAt(p);
+    if (s) drag = { split: s.i, dir: s.dir, start: getPos()[s.i], x: p.x, y: p.y };
+    else if (c >= 0) {
+        if (c !== sel) choose(c);
+        drag = slots[c] ? { x: p.x, y: p.y } : { empty: c };
+    }
+    if (drag) cv.setPointerCapture(e.pointerId);
+    if (drag && slots[c]) cv.style.cursor = 'grabbing';
+});
+cv.addEventListener('pointermove', function (e) {
+    var p = toCanvas(e);
+    if (!drag) { hover(p); return; }
+    if (drag.split !== undefined) {
+        setPos(drag.split, drag.start + (drag.dir === 'v' ? (p.x - drag.x) / S.w : (p.y - drag.y) / S.h));
+        syncPositions();
+        syncEdit();
+        draw();
+    } else if (drag.empty === undefined && slots[sel]) {
+        pan(slots[sel], p.x - drag.x, p.y - drag.y);
+        drag.x = p.x; drag.y = p.y;
+    }
+});
+cv.addEventListener('pointerup', function (e) {
+    var d = drag;
+    drag = null;
+    if (d && d.empty !== undefined) { if (cellAt(toCanvas(e)) === d.empty) pick(d.empty); }
+    else if (d) saveSettings();
+    hover(toCanvas(e));
+});
+cv.addEventListener('pointercancel', function () { drag = null; });
+cv.addEventListener('pointerleave', function () { if (!drag && hoverSplit >= 0) { hoverSplit = -1; draw(); } });
+cv.addEventListener('wheel', function (e) {
+    if (!e.ctrlKey) return;
+    e.preventDefault();
+    var c = cellAt(toCanvas(e));
+    if (c < 0 || !slots[c]) return;
+    if (c !== sel) choose(c);
+    slots[c].zoom = clamp(slots[c].zoom * Math.exp(-e.deltaY / 800), 100, 400);
+    syncEdit();
+    draw();
+}, { passive: false });
+cv.addEventListener('keydown', function (e) {
+    var d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key], im = slots[sel];
+    if (!im) return;
+    if (d) { e.preventDefault(); var k = e.shiftKey ? 10 : 2; pan(im, d[0] * k, d[1] * k); }
+    else if (e.key === 'Delete') { slots[sel] = null; sync(); }
+});
+
+/* ---------- Export ---------- */
+var toastTimer;
+function toast(t, err) {
+    var el = $('toast');
+    el.textContent = t;
+    el.className = 'toast show' + (err ? ' err' : '');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.className = 'toast' + (err ? ' err' : ''); }, err ? 4500 : 2600);
+}
+function ready() {
+    var missing = [];
+    for (var i = 0; i < S.count; i++) if (!slots[i]) missing.push(i + 1);
+    if (!missing.length) return true;
+    toast(missing.length === S.count ? 'Nejdřív vložte snímky.'
+        : 'Chybí snímek ' + missing.join(', ') + '. Doplňte ho, nebo snižte počet snímků.', true);
+    return false;
+}
+function toBlob(type) {
+    var c = document.createElement('canvas');
+    c.width = S.w * S.scale;
+    c.height = S.h * S.scale;
+    render(c.getContext('2d'), S.scale, false);
+    return new Promise(function (resolve, reject) {
+        c.toBlob(function (b) { if (b) resolve(b); else reject(new Error('export')); }, type, S.quality / 100);
+    });
+}
+function fileName() {
+    var n = $('fn').value.trim().replace(/[\\/:*?"<>|\x00-\x1f]/g, '-').replace(/\.(jpe?g|png)$/i, '').replace(/^[\s.]+|[\s.]+$/g, '');
+    return (n || 'newsletter') + '.' + S.fmt;
+}
+function save() {
+    if (!ready()) return;
+    var name = fileName();
+    toBlob(S.fmt === 'jpg' ? 'image/jpeg' : 'image/png').then(function (b) {
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(b);
+        a.download = name;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 10000);
+        toast('Uloženo: ' + name + ' (' + Math.max(1, Math.round(b.size / 1024)) + ' kB)');
+    }).catch(function () { toast('Obrázek se nepodařilo vytvořit. Zkuste menší rozlišení.', true); });
+}
+$('bSave').addEventListener('click', save);
+$('bCopy').addEventListener('click', function () {
+    if (!ready()) return;
+    if (!navigator.clipboard || !window.ClipboardItem) { toast('Prohlížeč neumí kopírovat obrázky. Použijte Uložit.', true); return; }
+    // Schránka přijímá jen PNG
+    navigator.clipboard.write([new ClipboardItem({ 'image/png': toBlob('image/png') })])
+        .then(function () { toast('Obrázek je ve schránce.'); })
+        .catch(function () { toast('Kopírování se nepovedlo. Použijte Uložit.', true); });
+});
+$('bClear').addEventListener('click', function () {
+    if (!confirm('Odebrat všechny snímky a vrátit výchozí nastavení?')) return;
+    slots = [null, null, null, null];
+    S = copy(DEFAULTS);
+    sel = 0;
+    $('fn').value = 'newsletter';
+    sync();
+});
+
+window.addEventListener('resize', draw);
+sync();
+})();
+</script>
+</body>
+</html>

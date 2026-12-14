@@ -1235,6 +1235,7 @@ h1.brand-title .brand-dot {
 .card.obalka,
 .card.post-label    { --c: #5c2306; --bg: rgba(92, 35, 6, 0.10); }
 .card.mockup        { --c: #0a6cff; --bg: rgba(10, 108, 255, 0.10); }
+.card.newsletter-img { --c: #c2189b; --bg: rgba(194, 24, 155, 0.10); }
 
 .card.kom           { --c: #ea521f; --bg: rgba(234, 82, 31, 0.10); }
 .card.dz            { --c: #d32f2f; --bg: rgba(211, 47, 47, 0.10); }

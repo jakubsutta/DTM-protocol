@@ -77,7 +77,8 @@
             tools: [
                 ['Generátor letáku', 'zatím v plenkách; A5 lze poslat jako poděkování / nabídku s pasportem'],
                 ['Adresa na obálku', 'generátor štítku na obálku'],
-                ['Snímek webu/mockup', 'mockup pro vložený screen (Safari / Chrome / Android), např. do prezentace']
+                ['Snímek webu/mockup', 'mockup pro vložený screen (Safari / Chrome / Android), např. do prezentace'],
+                ['Newsletter IMG', 'spojí 2–4 snímky do jednoho obrázku se šikmými předěly, např. do newsletteru']
             ]
         },
         {

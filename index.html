@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="favicon.svg?v=20261125d" type="image/svg+xml">
     <title>J.E.N.D.A. – Jednoduché Efektivní Nástroje Do Atomiconu</title>
-    <link rel="stylesheet" href="assets/css/hub.css?v=20261212b">
+    <link rel="stylesheet" href="assets/css/hub.css?v=20261214a">
     <link rel="stylesheet" href="assets/css/tour.css?v=20261211b">
     <link rel="stylesheet" href="assets/css/hub-v2.css?v=20261212h">
     <script>
@@ -366,6 +366,13 @@
             <line x1="6" y1="17.5" x2="11.5" y2="12.5" />
             <polyline points="8.5 12.5 11.5 12.5 11.5 15.5" />
             <circle cx="15.5" cy="14" r="2.6" />
+        </symbol>
+        <symbol id="icon-newsletter-img" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+            stroke-linecap="round" stroke-linejoin="round">
+            <!-- Obrázek rozdělený dvěma šikmými předěly -->
+            <rect x="2.5" y="4.5" width="19" height="15" rx="3" />
+            <line x1="10.5" y1="4.5" x2="7" y2="19.5" />
+            <line x1="17" y1="4.5" x2="13.5" y2="19.5" />
         </symbol>
     </svg>
 
@@ -903,7 +910,7 @@
                     aria-label="Sbalit nebo rozbalit sekci Propagace, tisk">
                     <h2 class="column-title">5) Propagace, tisk</h2>
                     <div class="column-meta">
-                        <span class="column-count">3</span>
+                        <span class="column-count">4</span>
                         <button type="button" class="column-collapse-btn" aria-label="Sbalit / rozbalit sekci"
                             title="Sbalit / rozbalit sekci" tabindex="-1">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
@@ -963,6 +970,23 @@
                         <div class="card-body">
                             <div class="card-title">Snímek webu/mockup</div>
                             <div class="card-desc">prezentační mockup v prohlížeči</div>
+                        </div>
+                    </a>
+                    <a href="./tools/propagace/Newsletter-IMG.html" target="_blank" rel="noopener noreferrer"
+                        class="card newsletter-img" data-tool-id="newsletter-img" title="Newsletter IMG">
+                        <button type="button" class="card-fav-btn" aria-label="Označit jako oblíbené"
+                            title="Přidat do oblíbených" tabindex="-1">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                            </svg>
+                        </button>
+                        <div class="card-icon"><svg>
+                                <use href="#icon-newsletter-img" xlink:href="#icon-newsletter-img" />
+                            </svg></div>
+                        <div class="card-body">
+                            <div class="card-title">Newsletter IMG</div>
+                            <div class="card-desc">koláž 2–4 snímků do newsletteru</div>
                         </div>
                     </a>
                 </div>
@@ -1325,14 +1349,14 @@
                         </svg>
                         Novinky
                     </span>
-                    <span class="changelog-date" title="Zobrazit historii změn">13. 12. 2026</span>
+                    <span class="changelog-date" title="Zobrazit historii změn">14. 12. 2026</span>
                 </div>
                 <ul class="changelog-list">
-                    <li><span class="changelog-arrow">→</span><span class="changelog-text">Modul DTM a Katastr: lišta nástrojů parcely</span></li>
-                    <li><span class="changelog-arrow">→</span><span class="changelog-text">rozměry, výměra, stavby, sousedé, odstup a export</span></li>
+                    <li><span class="changelog-arrow">→</span><span class="changelog-text">Nový nástroj Newsletter IMG (sekce 5)</span></li>
+                    <li><span class="changelog-arrow">→</span><span class="changelog-text">koláž 2–4 snímků, šikmé předěly, export JPG/PNG</span></li>
                 </ul>
                 <button type="button" class="changelog-more-btn" id="changelog-open-modal" aria-label="Zobrazit starší novinky a historii změn">
-                    <span>Zobrazit celou historii (16 verzí)</span>
+                    <span>Zobrazit celou historii (17 verzí)</span>
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <polyline points="9 18 15 12 9 6"></polyline>
                     </svg>
@@ -2162,11 +2186,25 @@
                 </button>
             </div>
             <div class="changelog-modal-body">
-                <!-- 13. 12. 2026 -->
+                <!-- 14. 12. 2026 -->
                 <div class="changelog-timeline-item is-current">
                     <div class="changelog-timeline-header">
-                        <span class="changelog-timeline-date">13. 12. 2026</span>
+                        <span class="changelog-timeline-date">14. 12. 2026</span>
                         <span class="changelog-timeline-tag">Aktuální verze</span>
+                    </div>
+                    <ul class="changelog-timeline-list">
+                        <li><span class="tl-arrow">→</span><strong>Newsletter IMG:</strong> Nový nástroj v sekci 5) Propagace, tisk. Spojí 2–4 snímky do jednoho obrázku se šikmými předěly, výchozí rozměr je 700 × 300 px.</li>
+                        <li><span class="tl-arrow">→</span><strong>Rozložení:</strong> Sloupce, řádky, velký + malé nebo mřížka 2 × 2. Nastavit jde zkosení, poloha, tloušťka a barva předělů, okraj a zaoblení rohů.</li>
+                        <li><span class="tl-arrow">→</span><strong>Úprava snímků:</strong> Přiblížení, posun, otočení a zrcadlení v panelu; snímky i předěly jdou posouvat také tažením v náhledu.</li>
+                        <li><span class="tl-arrow">→</span><strong>Export:</strong> Vlastní název souboru, rozměr a rozlišení 1×/2×/3×, formát JPG nebo PNG, případně kopírování do schránky.</li>
+                    </ul>
+                </div>
+
+                <!-- 13. 12. 2026 -->
+                <div class="changelog-timeline-item">
+                    <div class="changelog-timeline-header">
+                        <span class="changelog-timeline-date">13. 12. 2026</span>
+                        <span class="changelog-timeline-tag tag-past">Verze</span>
                     </div>
                     <ul class="changelog-timeline-list">
                         <li><span class="tl-arrow">→</span><strong>Modul DTM a Modul Katastr – lišta nástrojů parcely:</strong> Při zapnuté vrstvě s hranicemi parcel se nahoře uprostřed mapy zobrazí nová lišta. Po kliknutí na parcelu nabídne Informace, Vycentrovat, Rozměry, Lomové body, Výměru, Analýzu, Export a Zrušit.</li>
@@ -2400,7 +2438,7 @@
     </div>
 
     <script src="assets/js/jenda.js?v=20261212a"></script>
-    <script src="assets/js/tour.js?v=20261212b"></script>
+    <script src="assets/js/tour.js?v=20261214a"></script>
     <script src="assets/js/hub-v2.js?v=20261212d"></script>
 </body>
 
