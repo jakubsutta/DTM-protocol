@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GISAdmin Icon set (ga-icon)</title>
 <link rel="icon" href="ga-icon-favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="ga-icon/ga-icon.css?v=1.1.0">
+<link rel="stylesheet" href="ga-icon/ga-icon.css?v=1.2.0">
 <style>
 /* ==========================================================================
    GISAdmin Icon set – náhled, ukázky a návod k fontu ga-icon
@@ -168,7 +168,7 @@ td .ga-icon{font-size:18px;vertical-align:-3px;margin-right:4px}
       <div class="brand-logo"><i class="ga-icon ga-icon-layers" aria-hidden="true"></i></div>
       <div>
         <h1>GISAdmin Icon set <span class="badge">experimentální</span></h1>
-        <div class="sub">ga-icon · <span id="count">135</span> jednobarevných ikon jako font (jako Glyphicons / Font Awesome)</div>
+        <div class="sub">ga-icon · <span id="count">180</span> jednobarevných ikon jako font (jako Glyphicons / Font Awesome)</div>
       </div>
     </div>
     <nav class="tabs" role="tablist" aria-label="Části nástroje">
@@ -395,42 +395,56 @@ td .ga-icon{font-size:18px;vertical-align:-3px;margin-right:4px}
   /* ---------- Seznam ikon + české klíčové slovo pro hledání ---------- */
   const ICONS = {
     '3d-circle':'3D, trojrozměrné zobrazení','adjust':'jas, úprava','airplane':'letadlo, letecké snímky',
-    'alert':'upozornění, varování, výstraha','arrow-down':'šipka dolů','arrow-left':'šipka vlevo','arrow-right':'šipka vpravo',
+    'alarm':'budík, upomínka, termín','alert':'upozornění, varování, výstraha','anonymous':'anonym, neznámý uživatel',
+    'archive':'archiv, krabice, archivovat','arrow-down':'šipka dolů','arrow-left':'šipka vlevo','arrow-right':'šipka vpravo',
     'arrow-up':'šipka nahoru','atomicon-dark':'logo atomicon','bell':'zvonek, oznámení, notifikace','bookmark':'záložka',
     'bridge':'most','brightness-down':'jas snížit, ztmavit','brightness-up':'jas zvýšit, zesvětlit','cadastre':'katastr, parcely',
-    'calendar':'kalendář, datum','call':'telefon, volat, kontakt','camera':'kamera, foto','car':'auto, doprava',
-    'cart':'košík, nákup, objednávka','certificate':'certifikát, osvědčení, ocenění','check':'ok, potvrdit, hotovo',
-    'chevron-down':'rozbalit, dolů','chevron-left':'zpět, vlevo','chevron-right':'další, vpravo','chevron-up':'sbalit, nahoru',
-    'clock':'hodiny, čas','cloud':'mrak, cloud, úložiště','cog':'nastavení, ozubené kolo','compass':'kompas, sever, orientace',
-    'contacts':'kontakty, adresář','contrast':'kontrast','copy':'kopírovat','credit-card':'platební karta, platba',
-    'cursor':'kurzor, výběr, ukazatel','cutlery':'příbor, restaurace, stravování','database':'databáze',
-    'direction':'směr, navigace','document':'dokument','dot-circle':'bod, výběr','duplicate':'duplikovat, zdvojit',
-    'electricity':'elektřina, energie','elevation-up':'výška, převýšení','envelope':'e-mail, obálka','export':'export, uložit',
-    'eyedropper':'kapátko, výběr barvy','file-script':'skript, soubor','file-text':'textový soubor','filter':'filtr, filtrovat',
-    'flag':'vlajka, značka','folder-open':'otevřít, složka','globe':'svět, web','handshake':'podání ruky, spolupráce, dohoda',
-    'heart':'srdce, oblíbené','history':'historie','home':'domů, výchozí','import':'import, načíst, stáhnout',
-    'info-circle':'informace','key':'klíč, přístup','lamp':'lampa, veřejné osvětlení','layers':'vrstvy',
-    'light-bulb':'žárovka, nápad, tip','link':'odkaz','list':'seznam','list-letters':'seznam s písmeny, abecední výčet',
-    'list-numbers':'číslovaný seznam','location-circle':'poloha, moje poloha','magnet':'přichytávání, magnet',
+    'calculator':'kalkulačka, výpočet','calendar':'kalendář, datum','call':'telefon, volat, kontakt','camera':'kamera, foto',
+    'car':'auto, doprava','cart':'košík, nákup, objednávka','cd':'cd, disk, médium',
+    'certificate':'certifikát, osvědčení, ocenění','check':'ok, potvrdit, hotovo','chevron-down':'rozbalit, dolů',
+    'chevron-left':'zpět, vlevo','chevron-right':'další, vpravo','chevron-up':'sbalit, nahoru','circle':'kruh, přepínač vypnutý',
+    'circle-selected':'vybraný kruh, přepínač zapnutý','clock':'hodiny, čas','close':'zavřít, křížek, zrušit',
+    'cloud':'mrak, cloud, úložiště','cog':'nastavení, ozubené kolo','compass':'kompas, sever, orientace',
+    'contacts':'kontakty, adresář','contrast':'kontrast','cookie':'cookies, sušenka','copy':'kopírovat',
+    'credit-card':'platební karta, platba','cursor':'kurzor, výběr, ukazatel','cutlery':'příbor, restaurace, stravování',
+    'database':'databáze','direction':'směr, navigace','dock':'ukotvit dole, panel dole','dock-left':'ukotvit vlevo, panel vlevo',
+    'dock-right':'ukotvit vpravo, panel vpravo','dock-top':'ukotvit nahoru, panel nahoře','document':'dokument',
+    'dot-circle':'bod, výběr','duplicate':'duplikovat, zdvojit','electricity':'elektřina, energie',
+    'elevation-up':'výška, převýšení','email':'e-mail, zavináč','envelope':'e-mail, obálka','export':'export, uložit',
+    'eye':'zobrazit, viditelné, náhled','eye-off':'skrýt, neviditelné, vypnout vrstvu','eyedropper':'kapátko, výběr barvy',
+    'file-script':'skript, soubor','file-text':'textový soubor','filter':'filtr, filtrovat','flag':'vlajka, značka',
+    'folder-open':'otevřít, složka','forest':'les, stromy, zeleň','fullscreen':'celá obrazovka, rozbalit','globe':'svět, web',
+    'handshake':'podání ruky, spolupráce, dohoda','hash':'mřížka, číslo, hashtag','heart':'srdce, oblíbené','history':'historie',
+    'home':'domů, výchozí','import':'import, načíst, stáhnout','info-circle':'informace','key':'klíč, přístup',
+    'lamp':'lampa, veřejné osvětlení','lasso':'laso, výběr oblasti','layers':'vrstvy','light-bulb':'žárovka, nápad, tip',
+    'link':'odkaz','list':'seznam','list-letters':'seznam s písmeny, abecední výčet','list-numbers':'číslovaný seznam',
+    'location-circle':'poloha, moje poloha','location-square':'lokalita na mapě, umístění',
+    'lock':'zámek, zamčeno, zamknout, zabezpečení','lock-open':'zámek otevřený, odemčeno, odemknout','magnet':'přichytávání, magnet',
     'map-location':'mapa, lokalita','map-marker':'značka, špendlík','map-pin':'špendlík, bod','menu':'menu, hamburger, nabídka',
-    'message':'zpráva, komentář','minus':'mínus, oddálit','minus-circle':'odebrat','moon':'měsíc, noc, tmavý režim',
-    'mountains':'hory, terén, dmr','paperclip':'příloha','parking':'parkování','paste':'vložit',
-    'pencil':'upravit, tužka, editace','photo-camera':'fotoaparát, fotodokumentace','picture':'obrázek',
-    'plus':'plus, přiblížit, přidat','plus-circle':'přidat','power':'vypnout, zapnout, napájení','print':'tisk',
-    'push-pin':'připíchnout, špendlík','question-circle':'nápověda, otázka','radio':'rádio, vysílač',
-    'refresh':'obnovit, načítání','reply':'odpovědět, zpět','reply-all':'odpovědět všem',
-    'resize-horizontal':'změnit šířku, roztáhnout','road':'silnice, komunikace','route':'trasa, cesta z A do B',
-    'ruler':'měření, pravítko','satellite':'satelit, ortofoto','scissors':'nůžky, vyjmout, rozdělit','search':'hledat, lupa',
-    'settings':'nastavení','sewage':'kanalizace','sidebar-left':'levý panel','sidebar-right':'pravý panel',
-    'sign-right':'rozcestník, značka','smile-basic':'smajlík, spokojenost','sort':'řadit, seřadit','square-edit':'upravit',
-    'star':'hvězda, oblíbené','stats':'graf, statistika, vývoj','stats-bars':'sloupcový graf, statistika',
-    'streetview':'street view, panorama','sun':'slunce, den, světlý režim','switch':'přepnout, prohodit, výměna',
+    'message':'zpráva, komentář','minus':'mínus, oddálit','minus-circle':'odebrat','mobile':'mobil, telefon, mobilní zařízení',
+    'monitor':'monitor, počítač, obrazovka','moon':'měsíc, noc, tmavý režim','mountains':'hory, terén, dmr',
+    'move':'přesunout, posun','no-symbol':'zakázáno, zákaz, nedostupné','paperclip':'příloha','parking':'parkování',
+    'paste':'vložit','pencil':'upravit, tužka, editace','percent':'procenta','photo-camera':'fotoaparát, fotodokumentace',
+    'picture':'obrázek','plus':'plus, přiblížit, přidat','plus-circle':'přidat','power':'vypnout, zapnout, napájení',
+    'print':'tisk','push-pin':'připíchnout, špendlík','question-circle':'nápověda, otázka','radio':'rádio, vysílač',
+    'redo':'znovu, krok vpřed','refresh':'obnovit, načítání','reply':'odpovědět, zpět','reply-all':'odpovědět všem',
+    'resize':'změnit velikost, zvětšit','resize-horizontal':'změnit šířku, roztáhnout','road':'silnice, komunikace',
+    'robot':'robot, automat, ai','rotate':'otočit, rotace','route':'trasa, cesta z A do B','ruler':'měření, pravítko',
+    'sad-basic':'smutný smajlík, nespokojenost','satellite':'satelit, ortofoto','save':'uložit, stáhnout',
+    'scissors':'nůžky, vyjmout, rozdělit','search':'hledat, lupa','settings':'nastavení','sewage':'kanalizace','share':'sdílet',
+    'sidebar-left':'levý panel','sidebar-right':'pravý panel','sign-right':'rozcestník, značka',
+    'smile-basic':'smajlík, spokojenost','sort':'řadit, seřadit','square-edit':'upravit',
+    'square-empty':'prázdný čtverec, nezaškrtnuto','square-selected':'zaškrtnuto, vybraný čtverec','star':'hvězda, oblíbené',
+    'stats':'graf, statistika, vývoj','stats-bars':'sloupcový graf, statistika','step-back':'krok zpět',
+    'step-forward':'krok vpřed','streetview':'street view, panorama','sun':'slunce, den, světlý režim',
+    'superscript':'horní index, mocnina','switch':'přepnout, prohodit, výměna','sync':'synchronizace, synchronizovat',
     'table':'tabulka, atributy','tag':'štítek','tags':'štítky','terminal':'terminál, konzole, příkazová řádka',
     'text':'text, popisek','thumb-up':'palec nahoru, líbí se','thumbnails':'dlaždice, náhledy, mřížka',
     'times':'zavřít, zrušit, křížek','traffic-lights':'semafor, světelná signalizace','trash':'smazat, koš',
-    'trash-full':'koš plný, smazat vše','tree-leafy':'strom, zeleň','user':'uživatel','users':'uživatelé, skupina',
-    'verified':'ověřeno, schváleno','vertex-line':'linie, lomové body','vertex-line-curved':'křivka, oblouk',
-    'vertex-path':'cesta, polygon','water-glass':'voda, pitná voda','water-pipe':'vodovod, potrubí',
+    'trash-full':'koš plný, smazat vše','tree-conifer':'jehličnan, strom, smrk','tree-leafy':'strom, zeleň','undo':'zpět, vrátit',
+    'user':'uživatel','users':'uživatelé, skupina','verified':'ověřeno, schváleno','vertex-circle':'kružnice, body kružnice',
+    'vertex-line':'linie, lomové body','vertex-line-curved':'křivka, oblouk','vertex-path':'cesta, polygon',
+    'vertex-path-edit':'upravit lomové body, editace geometrie','water-glass':'voda, pitná voda','water-pipe':'vodovod, potrubí',
     'world-west':'svět, glóbus, západní polokoule'
   };
   const NAMES = Object.keys(ICONS);
