@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GISAdmin Icon set (ga-icon)</title>
 <link rel="icon" href="ga-icon-favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="ga-icon/ga-icon.css?v=1.2.0">
+<link rel="stylesheet" href="ga-icon/ga-icon.css?v=1.3.0">
 <style>
 /* ==========================================================================
    GISAdmin Icon set – náhled, ukázky a návod k fontu ga-icon
@@ -168,7 +168,7 @@ td .ga-icon{font-size:18px;vertical-align:-3px;margin-right:4px}
       <div class="brand-logo"><i class="ga-icon ga-icon-layers" aria-hidden="true"></i></div>
       <div>
         <h1>GISAdmin Icon set <span class="badge">experimentální</span></h1>
-        <div class="sub">ga-icon · <span id="count">180</span> jednobarevných ikon jako font (jako Glyphicons / Font Awesome)</div>
+        <div class="sub">ga-icon · <span id="count">196</span> jednobarevných ikon jako font (jako Glyphicons / Font Awesome)</div>
       </div>
     </div>
     <nav class="tabs" role="tablist" aria-label="Části nástroje">
@@ -394,11 +394,14 @@ td .ga-icon{font-size:18px;vertical-align:-3px;margin-right:4px}
 
   /* ---------- Seznam ikon + české klíčové slovo pro hledání ---------- */
   const ICONS = {
-    '3d-circle':'3D, trojrozměrné zobrazení','adjust':'jas, úprava','airplane':'letadlo, letecké snímky',
-    'alarm':'budík, upomínka, termín','alert':'upozornění, varování, výstraha','anonymous':'anonym, neznámý uživatel',
-    'archive':'archiv, krabice, archivovat','arrow-down':'šipka dolů','arrow-left':'šipka vlevo','arrow-right':'šipka vpravo',
-    'arrow-up':'šipka nahoru','atomicon-dark':'logo atomicon','bell':'zvonek, oznámení, notifikace','bookmark':'záložka',
-    'bridge':'most','brightness-down':'jas snížit, ztmavit','brightness-up':'jas zvýšit, zesvětlit','cadastre':'katastr, parcely',
+    '3d-circle':'3D, trojrozměrné zobrazení','adjust':'jas, úprava','ai-brain':'umělá inteligence, ai, mozek',
+    'ai-chat-gpt':'chatgpt, openai, ai','ai-claude':'claude, anthropic, ai','ai-gemini':'gemini, google ai, ai',
+    'airplane':'letadlo, letecké snímky','alarm':'budík, upomínka, termín','alert':'upozornění, varování, výstraha',
+    'anonymous':'anonym, neznámý uživatel','archive':'archiv, krabice, archivovat','arrow-down':'šipka dolů',
+    'arrow-left':'šipka vlevo','arrow-right':'šipka vpravo','arrow-up':'šipka nahoru','atomicon-dark':'logo atomicon',
+    'bell':'zvonek, oznámení, notifikace','bookmark':'záložka','bridge':'most','brightness-down':'jas snížit, ztmavit',
+    'brightness-up':'jas zvýšit, zesvětlit','browser-chrome':'chrome, prohlížeč','browser-edge':'edge, prohlížeč',
+    'browser-firefox':'firefox, prohlížeč','browser-safari':'safari, prohlížeč','cadastre':'katastr, parcely',
     'calculator':'kalkulačka, výpočet','calendar':'kalendář, datum','call':'telefon, volat, kontakt','camera':'kamera, foto',
     'car':'auto, doprava','cart':'košík, nákup, objednávka','cd':'cd, disk, médium',
     'certificate':'certifikát, osvědčení, ocenění','check':'ok, potvrdit, hotovo','chevron-down':'rozbalit, dolů',
@@ -414,12 +417,15 @@ td .ga-icon{font-size:18px;vertical-align:-3px;margin-right:4px}
     'eye':'zobrazit, viditelné, náhled','eye-off':'skrýt, neviditelné, vypnout vrstvu','eyedropper':'kapátko, výběr barvy',
     'file-script':'skript, soubor','file-text':'textový soubor','filter':'filtr, filtrovat','flag':'vlajka, značka',
     'folder-open':'otevřít, složka','forest':'les, stromy, zeleň','fullscreen':'celá obrazovka, rozbalit','globe':'svět, web',
-    'handshake':'podání ruky, spolupráce, dohoda','hash':'mřížka, číslo, hashtag','heart':'srdce, oblíbené','history':'historie',
-    'home':'domů, výchozí','import':'import, načíst, stáhnout','info-circle':'informace','key':'klíč, přístup',
-    'lamp':'lampa, veřejné osvětlení','lasso':'laso, výběr oblasti','layers':'vrstvy','light-bulb':'žárovka, nápad, tip',
-    'link':'odkaz','list':'seznam','list-letters':'seznam s písmeny, abecední výčet','list-numbers':'číslovaný seznam',
-    'location-circle':'poloha, moje poloha','location-square':'lokalita na mapě, umístění',
-    'lock':'zámek, zamčeno, zamknout, zabezpečení','lock-open':'zámek otevřený, odemčeno, odemknout','magnet':'přichytávání, magnet',
+    'google':'google, vyhledávač','handshake':'podání ruky, spolupráce, dohoda','hash':'mřížka, číslo, hashtag',
+    'heart':'srdce, oblíbené','history':'historie','home':'domů, výchozí','import':'import, načíst, stáhnout',
+    'info-circle':'informace','key':'klíč, přístup','lamp':'lampa, veřejné osvětlení','lasso':'laso, výběr oblasti',
+    'layers':'vrstvy','light-bulb':'žárovka, nápad, tip','link':'odkaz','list':'seznam',
+    'list-letters':'seznam s písmeny, abecední výčet','list-numbers':'číslovaný seznam','location-circle':'poloha, moje poloha',
+    'location-square':'lokalita na mapě, umístění','lock':'zámek, zamčeno, zamknout, zabezpečení',
+    'lock-open':'zámek otevřený, odemčeno, odemknout','logo-android':'android, mobil','logo-apple':'apple, iphone, mac',
+    'logo-facebook':'facebook, sociální síť','logo-linkedin':'linkedin, sociální síť','logo-microsoft':'microsoft, windows',
+    'logo-x':'x, twitter, sociální síť','logo-youtube':'youtube, video','magnet':'přichytávání, magnet',
     'map-location':'mapa, lokalita','map-marker':'značka, špendlík','map-pin':'špendlík, bod','menu':'menu, hamburger, nabídka',
     'message':'zpráva, komentář','minus':'mínus, oddálit','minus-circle':'odebrat','mobile':'mobil, telefon, mobilní zařízení',
     'monitor':'monitor, počítač, obrazovka','moon':'měsíc, noc, tmavý režim','mountains':'hory, terén, dmr',

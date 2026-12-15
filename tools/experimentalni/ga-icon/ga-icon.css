@@ -1,7 +1,7 @@
 @font-face {
   font-family: "ga-icon";
-  src: url("ga-icon.woff2?797a06f2") format("woff2"),
-       url("ga-icon.woff?797a06f2") format("woff");
+  src: url("ga-icon.woff2?dba48dac") format("woff2"),
+       url("ga-icon.woff?dba48dac") format("woff");
   font-weight: normal;
   font-style: normal;
   font-display: block;
@@ -34,6 +34,10 @@
 
 .ga-icon-3d-circle::before { content: "\e95c"; }
 .ga-icon-adjust::before { content: "\e900"; }
+.ga-icon-ai-brain::before { content: "\e9b4"; }
+.ga-icon-ai-chat-gpt::before { content: "\e9b5"; }
+.ga-icon-ai-claude::before { content: "\e9b6"; }
+.ga-icon-ai-gemini::before { content: "\e9b7"; }
 .ga-icon-airplane::before { content: "\e901"; }
 .ga-icon-alarm::before { content: "\e987"; }
 .ga-icon-alert::before { content: "\e95d"; }
@@ -49,6 +53,10 @@
 .ga-icon-bridge::before { content: "\e908"; }
 .ga-icon-brightness-down::before { content: "\e95f"; }
 .ga-icon-brightness-up::before { content: "\e960"; }
+.ga-icon-browser-chrome::before { content: "\e9b8"; }
+.ga-icon-browser-edge::before { content: "\e9b9"; }
+.ga-icon-browser-firefox::before { content: "\e9ba"; }
+.ga-icon-browser-safari::before { content: "\e9bb"; }
 .ga-icon-cadastre::before { content: "\e909"; }
 .ga-icon-calculator::before { content: "\e98a"; }
 .ga-icon-calendar::before { content: "\e90a"; }
@@ -102,6 +110,7 @@
 .ga-icon-forest::before { content: "\e997"; }
 .ga-icon-fullscreen::before { content: "\e998"; }
 .ga-icon-globe::before { content: "\e921"; }
+.ga-icon-google::before { content: "\e9bc"; }
 .ga-icon-handshake::before { content: "\e96e"; }
 .ga-icon-hash::before { content: "\e999"; }
 .ga-icon-heart::before { content: "\e922"; }
@@ -122,6 +131,13 @@
 .ga-icon-location-square::before { content: "\e99b"; }
 .ga-icon-lock::before { content: "\e99c"; }
 .ga-icon-lock-open::before { content: "\e99d"; }
+.ga-icon-logo-android::before { content: "\e9bd"; }
+.ga-icon-logo-apple::before { content: "\e9be"; }
+.ga-icon-logo-facebook::before { content: "\e9bf"; }
+.ga-icon-logo-linkedin::before { content: "\e9c0"; }
+.ga-icon-logo-microsoft::before { content: "\e9c1"; }
+.ga-icon-logo-x::before { content: "\e9c2"; }
+.ga-icon-logo-youtube::before { content: "\e9c3"; }
 .ga-icon-magnet::before { content: "\e92e"; }
 .ga-icon-map-location::before { content: "\e92f"; }
 .ga-icon-map-marker::before { content: "\e930"; }
