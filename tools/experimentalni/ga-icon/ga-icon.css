@@ -1,0 +1,126 @@
+@font-face {
+  font-family: "ga-icon";
+  src: url("ga-icon.woff2?04a36f60") format("woff2"),
+       url("ga-icon.woff?04a36f60") format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+.ga-icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  font-family: "ga-icon" !important;
+  font-size: inherit;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  line-height: 1;
+  text-align: center;
+  text-transform: none;
+  text-decoration: inherit;
+  letter-spacing: normal;
+  vertical-align: -0.125em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.ga-icon-lg { font-size: 1.333em; }
+.ga-icon-2x { font-size: 2em; }
+.ga-icon-3x { font-size: 3em; }
+.ga-icon-spin { animation: ga-icon-spin 2s linear infinite; }
+@keyframes ga-icon-spin { to { transform: rotate(360deg); } }
+
+.ga-icon-adjust::before { content: "\e900"; }
+.ga-icon-airplane::before { content: "\e901"; }
+.ga-icon-arrow-down::before { content: "\e902"; }
+.ga-icon-arrow-left::before { content: "\e903"; }
+.ga-icon-arrow-right::before { content: "\e904"; }
+.ga-icon-arrow-up::before { content: "\e905"; }
+.ga-icon-atomicon-dark::before { content: "\e906"; }
+.ga-icon-bookmark::before { content: "\e907"; }
+.ga-icon-bridge::before { content: "\e908"; }
+.ga-icon-cadastre::before { content: "\e909"; }
+.ga-icon-calendar::before { content: "\e90a"; }
+.ga-icon-camera::before { content: "\e90b"; }
+.ga-icon-car::before { content: "\e90c"; }
+.ga-icon-check::before { content: "\e90d"; }
+.ga-icon-chevron-down::before { content: "\e90e"; }
+.ga-icon-chevron-left::before { content: "\e90f"; }
+.ga-icon-chevron-right::before { content: "\e910"; }
+.ga-icon-chevron-up::before { content: "\e911"; }
+.ga-icon-cog::before { content: "\e912"; }
+.ga-icon-contrast::before { content: "\e913"; }
+.ga-icon-copy::before { content: "\e914"; }
+.ga-icon-database::before { content: "\e915"; }
+.ga-icon-direction::before { content: "\e916"; }
+.ga-icon-document::before { content: "\e917"; }
+.ga-icon-dot-circle::before { content: "\e918"; }
+.ga-icon-electricity::before { content: "\e919"; }
+.ga-icon-elevation-up::before { content: "\e91a"; }
+.ga-icon-envelope::before { content: "\e91b"; }
+.ga-icon-export::before { content: "\e91c"; }
+.ga-icon-file-script::before { content: "\e91d"; }
+.ga-icon-file-text::before { content: "\e91e"; }
+.ga-icon-flag::before { content: "\e91f"; }
+.ga-icon-folder-open::before { content: "\e920"; }
+.ga-icon-globe::before { content: "\e921"; }
+.ga-icon-heart::before { content: "\e922"; }
+.ga-icon-history::before { content: "\e923"; }
+.ga-icon-home::before { content: "\e924"; }
+.ga-icon-import::before { content: "\e925"; }
+.ga-icon-info-circle::before { content: "\e926"; }
+.ga-icon-key::before { content: "\e927"; }
+.ga-icon-lamp::before { content: "\e928"; }
+.ga-icon-layers::before { content: "\e929"; }
+.ga-icon-light-bulb::before { content: "\e92a"; }
+.ga-icon-link::before { content: "\e92b"; }
+.ga-icon-list::before { content: "\e92c"; }
+.ga-icon-location-circle::before { content: "\e92d"; }
+.ga-icon-magnet::before { content: "\e92e"; }
+.ga-icon-map-location::before { content: "\e92f"; }
+.ga-icon-map-marker::before { content: "\e930"; }
+.ga-icon-map-pin::before { content: "\e931"; }
+.ga-icon-message::before { content: "\e932"; }
+.ga-icon-minus::before { content: "\e933"; }
+.ga-icon-minus-circle::before { content: "\e934"; }
+.ga-icon-mountains::before { content: "\e935"; }
+.ga-icon-paperclip::before { content: "\e936"; }
+.ga-icon-parking::before { content: "\e937"; }
+.ga-icon-paste::before { content: "\e938"; }
+.ga-icon-pencil::before { content: "\e939"; }
+.ga-icon-photo-camera::before { content: "\e93a"; }
+.ga-icon-picture::before { content: "\e93b"; }
+.ga-icon-plus::before { content: "\e93c"; }
+.ga-icon-plus-circle::before { content: "\e93d"; }
+.ga-icon-print::before { content: "\e93e"; }
+.ga-icon-push-pin::before { content: "\e93f"; }
+.ga-icon-question-circle::before { content: "\e940"; }
+.ga-icon-radio::before { content: "\e941"; }
+.ga-icon-refresh::before { content: "\e942"; }
+.ga-icon-road::before { content: "\e943"; }
+.ga-icon-ruler::before { content: "\e944"; }
+.ga-icon-satellite::before { content: "\e945"; }
+.ga-icon-search::before { content: "\e946"; }
+.ga-icon-settings::before { content: "\e947"; }
+.ga-icon-sewage::before { content: "\e948"; }
+.ga-icon-sign-right::before { content: "\e949"; }
+.ga-icon-square-edit::before { content: "\e94a"; }
+.ga-icon-star::before { content: "\e94b"; }
+.ga-icon-streetview::before { content: "\e94c"; }
+.ga-icon-table::before { content: "\e94d"; }
+.ga-icon-tag::before { content: "\e94e"; }
+.ga-icon-tags::before { content: "\e94f"; }
+.ga-icon-text::before { content: "\e950"; }
+.ga-icon-times::before { content: "\e951"; }
+.ga-icon-trash::before { content: "\e952"; }
+.ga-icon-trash-full::before { content: "\e953"; }
+.ga-icon-tree-leafy::before { content: "\e954"; }
+.ga-icon-user::before { content: "\e955"; }
+.ga-icon-users::before { content: "\e956"; }
+.ga-icon-vertex-line::before { content: "\e957"; }
+.ga-icon-vertex-line-curved::before { content: "\e958"; }
+.ga-icon-vertex-path::before { content: "\e959"; }
+.ga-icon-water-glass::before { content: "\e95a"; }
+.ga-icon-water-pipe::before { content: "\e95b"; }

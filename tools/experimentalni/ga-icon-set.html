@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GISAdmin Icon set (ga-icon)</title>
+<link rel="icon" href="ga-icon-favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="ga-icon/ga-icon.css?v=1.0.0">
+<style>
+/* ==========================================================================
+   GISAdmin Icon set – náhled, ukázky a návod k fontu ga-icon
+   Motiv dle sekce Experimentální nástroje (slate #64748b)
+   ========================================================================== */
+:root{--p:#475569;--p-hover:#334155;--p-accent:#64748b;--p-light:#f1f5f9;--p-soft:#cbd5e1;
+  --bg:#eef1f5;--panel:#fff;--fg:#1e293b;--muted:#64748b;--bd:#dde3ea;--input:#fff;--code-bg:#f8fafc;--ok:#15803d;--r:8px}
+@media (prefers-color-scheme:dark){:root{--p:#94a3b8;--p-hover:#cbd5e1;--p-accent:#94a3b8;--p-light:#1e293b;--p-soft:#334155;
+  --bg:#0f141b;--panel:#171d26;--fg:#e2e8f0;--muted:#94a3b8;--bd:#2a3340;--input:#1e2530;--code-bg:#11161e;--ok:#4ade80}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:14px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--fg);background:var(--bg)}
+[hidden]{display:none!important}
+a{color:var(--p)}
+
+/* ---- Hlavička ---- */
+.top{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--bd)}
+.top-inner{max-width:1280px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:6px;color:var(--muted);background:var(--p-light);border:1px solid var(--p-soft);text-decoration:none;flex-shrink:0;transition:transform .15s}
+.back:hover{color:var(--fg);transform:translateX(-2px)}
+.back svg{width:16px;height:16px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-logo{width:34px;height:34px;border-radius:8px;background:var(--p-light);color:var(--p-accent);display:grid;place-items:center;font-size:20px;flex-shrink:0}
+h1{font-size:16px;margin:0;line-height:1.2}
+.sub{font-size:12px;color:var(--muted)}
+.badge{display:inline-block;font-size:10px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);border:1px dashed var(--p-soft);border-radius:999px;padding:1px 7px;margin-left:6px;font-style:italic;vertical-align:2px}
+.tabs{display:flex;gap:4px;margin-left:auto;background:var(--p-light);padding:3px;border-radius:9px;border:1px solid var(--bd)}
+.tab{font:inherit;font-size:13px;border:0;background:none;color:var(--muted);padding:6px 12px;border-radius:7px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.tab:hover{color:var(--fg)}
+.tab[aria-selected="true"]{background:var(--panel);color:var(--fg);box-shadow:0 1px 3px rgba(15,23,42,.12);font-weight:600}
+
+main{max-width:1280px;margin:0 auto;padding:20px}
+.card-box{background:var(--panel);border:1px solid var(--bd);border-radius:var(--r);padding:18px 20px}
+h2{font-size:17px;margin:0 0 6px}
+h3{font-size:14px;margin:22px 0 6px}
+p.lead{margin:0 0 14px;color:var(--muted)}
+
+/* ---- Ovládací prvky ---- */
+.toolbar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:14px}
+.toolbar label{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+input[type=search],input[type=text],select,textarea{font:inherit;color:var(--fg);background:var(--input);border:1px solid var(--bd);border-radius:6px;padding:6px 10px}
+input[type=search]{width:230px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--p-soft);border-color:var(--p-accent)}
+input[type=range]{accent-color:var(--p-accent);width:120px}
+input[type=color]{width:34px;height:28px;padding:1px;border:1px solid var(--bd);border-radius:6px;background:var(--input);cursor:pointer}
+.btn{font:inherit;font-size:13px;display:inline-flex;align-items:center;gap:6px;border-radius:6px;padding:6px 12px;cursor:pointer;border:1px solid var(--bd);background:var(--panel);color:var(--fg);text-decoration:none;line-height:1.3}
+.btn:hover{border-color:var(--p-accent)}
+.btn-primary{background:var(--p);border-color:var(--p);color:#fff}
+.btn-primary:hover{background:var(--p-hover);border-color:var(--p-hover)}
+@media (prefers-color-scheme:dark){.btn-primary{color:#0f141b}}
+.btn-sm{padding:3px 9px;font-size:12px}
+.status{font-size:12px;color:var(--muted);min-height:1.5em}
+.status.ok{color:var(--ok)}
+
+/* ---- Přehled ikon ---- */
+.icons-layout{display:grid;grid-template-columns:1fr 300px;gap:18px;align-items:start}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+.grid button{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--bd);border-radius:6px;padding:16px 6px 10px;cursor:pointer;transition:border-color .12s,background .12s}
+.grid button:hover,.grid button:focus-visible{border-color:var(--p-accent);background:var(--p-light);outline:none}
+.grid button[aria-pressed="true"]{border-color:var(--p);box-shadow:inset 0 0 0 1px var(--p)}
+.grid .ga-icon{font-size:var(--s,32px);color:var(--c,var(--fg));display:block;margin:0 auto 10px}
+.grid span{font-size:11.5px;overflow-wrap:anywhere;color:var(--muted)}
+.empty{padding:30px;text-align:center;color:var(--muted)}
+
+.detail{position:sticky;top:78px}
+.detail-preview{display:grid;place-items:center;height:130px;border-radius:6px;background:var(--p-light);border:1px solid var(--bd);margin-bottom:10px}
+.detail-preview .ga-icon{font-size:72px;color:var(--c,var(--fg))}
+.detail-name{font-weight:600;font-size:15px;margin:0 0 2px;word-break:break-all}
+.detail-kw{font-size:12px;color:var(--muted);margin:0 0 10px}
+.sizes{display:flex;align-items:flex-end;gap:12px;margin:6px 0 12px;color:var(--c,var(--fg))}
+.sizes figure{margin:0;text-align:center}
+.sizes figcaption{font-size:10px;color:var(--muted);margin-top:3px}
+.snip{margin:0 0 8px}
+.detail .code pre{white-space:pre-wrap;word-break:break-all;padding-right:12px;padding-top:30px}
+.detail .code .copy{top:4px;right:4px}
+.snip-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-bottom:3px}
+
+/* ---- Kód ---- */
+.code{position:relative;margin:6px 0 12px}
+.code pre{margin:0;background:var(--code-bg);border:1px solid var(--bd);border-radius:6px;padding:10px 12px;padding-right:76px;overflow-x:auto;font:12.5px/1.5 Consolas,"Cascadia Mono","Courier New",monospace;white-space:pre}
+.code .copy{position:absolute;top:6px;right:6px}
+code{font:12.5px Consolas,"Cascadia Mono",monospace;background:var(--code-bg);border:1px solid var(--bd);border-radius:4px;padding:0 4px}
+
+/* ---- Ukázka v textu ---- */
+.demo-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+textarea{width:100%;min-height:170px;resize:vertical;line-height:1.55}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 0}
+.chip{font:inherit;font-size:12px;border:1px solid var(--bd);background:var(--panel);color:var(--fg);border-radius:999px;padding:2px 9px 2px 6px;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.chip:hover{border-color:var(--p-accent)}
+.render{border:1px dashed var(--p-soft);border-radius:6px;padding:14px 16px;min-height:170px;background:var(--panel)}
+.render p{margin:0 0 .7em}
+.render p:last-child{margin-bottom:0}
+.render .ga-icon{color:var(--ic,inherit)}
+.render.style-h{font-size:22px;font-weight:600;line-height:1.3}
+.render.style-btn p{margin:0 0 8px}
+
+/* galerie kontextů */
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:8px}
+.ex{border:1px solid var(--bd);border-radius:6px;padding:12px 14px}
+.ex-title{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-bottom:8px}
+.ex-body{min-height:46px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ex-body p{margin:0}
+/* tlačítka ve stylu Bootstrap 3 (GISAdmin) */
+.bs-btn{font:inherit;font-size:13px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:4px;border:1px solid #ccc;background:#fff;color:#333;cursor:pointer}
+.bs-btn:hover{background:#e6e6e6;border-color:#adadad}
+.bs-btn.primary{background:#337ab7;border-color:#2e6da4;color:#fff}
+.bs-btn.primary:hover{background:#286090}
+.bs-btn.icon-only{padding:6px 9px}
+.tb{display:inline-flex;border:1px solid #ccc;border-radius:4px;overflow:hidden;background:#fff}
+.tb button{border:0;border-right:1px solid #ddd;background:#fff;color:#333;padding:7px 10px;cursor:pointer;font-size:18px;line-height:1}
+.tb button:last-child{border-right:0}
+.tb button:hover{background:#f2f2f2}
+.tb button.active{color:#0077cc;background:#e8f2fb}
+.alert{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border-radius:4px;background:#d9edf7;border:1px solid #bce8f1;color:#31708f;font-size:13px;width:100%}
+.alert .ga-icon{font-size:18px;flex-shrink:0;margin-top:1px}
+.ex ul{margin:0;padding:0;list-style:none}
+.ex li{display:flex;align-items:center;gap:8px;padding:2px 0}
+.ex li .ga-icon{color:var(--p-accent);width:1.25em}
+.sz{display:flex;align-items:flex-end;gap:14px}
+
+/* ---- Návod ---- */
+.guide{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;align-items:start}
+.toc{position:sticky;top:78px;font-size:13px}
+.toc a{display:block;padding:4px 10px;border-left:2px solid var(--bd);color:var(--muted);text-decoration:none}
+.toc a:hover{color:var(--fg);border-left-color:var(--p-accent)}
+.guide section{scroll-margin-top:80px;margin-bottom:28px}
+.guide section:last-child{margin-bottom:0}
+.steps{counter-reset:s;list-style:none;padding:0;margin:8px 0}
+.steps>li{counter-increment:s;position:relative;padding-left:34px;margin-bottom:10px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--p-light);border:1px solid var(--p-soft);color:var(--fg);font-size:12px;font-weight:600;display:grid;place-items:center}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:6px 0 12px}
+th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--bd);vertical-align:top}
+th{font-size:12px;color:var(--muted);font-weight:600}
+td .ga-icon{font-size:18px;vertical-align:-3px;margin-right:4px}
+.note{border-left:3px solid var(--p-accent);background:var(--p-light);padding:8px 12px;border-radius:0 6px 6px 0;font-size:13px;margin:10px 0}
+.files{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+
+@media (max-width:980px){
+  .icons-layout,.demo-layout,.guide{grid-template-columns:minmax(0,1fr)}
+  .detail,.toc{position:static}
+  .toc{display:flex;flex-wrap:wrap;gap:4px}
+  .toc a{border-left:0;border:1px solid var(--bd);border-radius:999px;padding:3px 10px}
+}
+@media (max-width:640px){
+  .tabs{margin-left:0;width:100%}
+  .tab{flex:1;justify-content:center;padding:6px 6px}
+  input[type=search]{width:100%}
+  main{padding:12px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <a class="back" href="../../index.html" title="Zpět na rozcestník" aria-label="Zpět na rozcestník">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+    </a>
+    <div class="brand">
+      <div class="brand-logo"><i class="ga-icon ga-icon-layers" aria-hidden="true"></i></div>
+      <div>
+        <h1>GISAdmin Icon set <span class="badge">experimentální</span></h1>
+        <div class="sub">ga-icon · <span id="count">92</span> jednobarevných ikon jako font (jako Glyphicons / Font Awesome)</div>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Části nástroje">
+      <button type="button" class="tab" role="tab" data-tab="ikony" aria-selected="true"><i class="ga-icon ga-icon-table" aria-hidden="true"></i>Ikony</button>
+      <button type="button" class="tab" role="tab" data-tab="ukazka" aria-selected="false"><i class="ga-icon ga-icon-text" aria-hidden="true"></i>Ukázka v textu</button>
+      <button type="button" class="tab" role="tab" data-tab="navod" aria-selected="false"><i class="ga-icon ga-icon-question-circle" aria-hidden="true"></i>Návod</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ============================ IKONY ============================ -->
+<section id="tab-ikony" role="tabpanel">
+  <div class="icons-layout">
+    <div class="card-box">
+      <div class="toolbar">
+        <label>Hledat <input type="search" id="q" placeholder="např. vrstvy, layers, tisk…" autocomplete="off"></label>
+        <label>Velikost <input type="range" id="s" min="14" max="72" value="32"> <span id="s-val">32 px</span></label>
+        <label>Barva <input type="color" id="c" value="#334155"></label>
+        <button type="button" class="btn btn-sm" id="reset">Výchozí</button>
+        <span class="status" id="msg" role="status">Klik na ikonu = detail a kopírování kódu.</span>
+      </div>
+      <div class="grid" id="grid"></div>
+      <div class="empty" id="empty" hidden>Žádná ikona neodpovídá hledání.</div>
+    </div>
+
+    <aside class="card-box detail" id="detail" aria-live="polite">
+      <div class="detail-preview"><i class="ga-icon" id="d-big" aria-hidden="true"></i></div>
+      <p class="detail-name" id="d-name"></p>
+      <p class="detail-kw" id="d-kw"></p>
+      <div class="sizes" id="d-sizes"></div>
+      <div class="snip"><div class="snip-label">HTML</div><div class="code"><pre id="d-html"></pre></div></div>
+      <div class="snip"><div class="snip-label">Tlačítko</div><div class="code"><pre id="d-btn"></pre></div></div>
+      <div class="snip"><div class="snip-label">Třída / kód znaku</div><div class="code"><pre id="d-cls"></pre></div></div>
+      <button type="button" class="btn btn-primary" id="d-use"><i class="ga-icon ga-icon-text" aria-hidden="true"></i>Vložit do ukázky v textu</button>
+    </aside>
+  </div>
+</section>
+
+<!-- ======================== UKÁZKA V TEXTU ======================== -->
+<section id="tab-ukazka" role="tabpanel" hidden>
+  <div class="card-box">
+    <h2>Ukázka v textu</h2>
+    <p class="lead">Napište text a ikony vkládejte zkratkou <code>:název:</code> (např. <code>:layers:</code>). Vpravo uvidíte výsledek i hotové HTML.</p>
+    <div class="toolbar">
+      <label>Styl
+        <select id="t-style">
+          <option value="p">Odstavec</option>
+          <option value="h">Nadpis</option>
+          <option value="btn">Tlačítka (každý řádek)</option>
+          <option value="li">Seznam (každý řádek)</option>
+        </select>
+      </label>
+      <label>Velikost písma <input type="range" id="t-size" min="12" max="32" value="15"> <span id="t-size-val">15 px</span></label>
+      <label>Barva ikon <input type="color" id="t-color" value="#0077cc"></label>
+      <label><input type="checkbox" id="t-inherit"> stejná jako text</label>
+    </div>
+    <div class="demo-layout">
+      <div>
+        <textarea id="t-src" spellcheck="false" aria-label="Text ukázky"></textarea>
+        <div class="chips" id="t-chips" aria-label="Rychlé vložení ikony"></div>
+        <div style="margin-top:8px"><label style="font-size:13px;color:var(--muted)">Další ikona: <input type="search" id="t-pick" list="t-names" placeholder="název ikony" style="width:180px"></label>
+          <datalist id="t-names"></datalist>
+          <button type="button" class="btn btn-sm" id="t-pick-add">Vložit</button></div>
+      </div>
+      <div>
+        <div class="render" id="t-out"></div>
+        <div class="snip-label" style="margin-top:12px">Výsledné HTML</div>
+        <div class="code"><pre id="t-code"></pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-box" style="margin-top:18px">
+    <h2>Ikony v běžných situacích</h2>
+    <p class="lead">Ikona přebírá barvu a velikost okolního textu, proto zapadne do odstavce, tlačítka i lišty.</p>
+    <div class="gallery">
+      <div class="ex"><div class="ex-title">V odstavci</div><div class="ex-body"><p>Zapněte <i class="ga-icon ga-icon-layers"></i> <b>Vrstvy</b>, změřte vzdálenost <i class="ga-icon ga-icon-ruler"></i> a výsledek vytiskněte přes <i class="ga-icon ga-icon-print"></i> Tisk.</p></div></div>
+      <div class="ex"><div class="ex-title">Tlačítka (Bootstrap 3)</div><div class="ex-body">
+        <button class="bs-btn"><i class="ga-icon ga-icon-print" aria-hidden="true"></i> Tisk</button>
+        <button class="bs-btn primary"><i class="ga-icon ga-icon-check" aria-hidden="true"></i> Uložit</button>
+        <button class="bs-btn icon-only" title="Měření" aria-label="Měření"><i class="ga-icon ga-icon-ruler" aria-hidden="true"></i></button>
+      </div></div>
+      <div class="ex"><div class="ex-title">Mapová lišta (aktivní = modrá)</div><div class="ex-body">
+        <div class="tb" id="ex-tb">
+          <button class="active" title="Vrstvy"><i class="ga-icon ga-icon-layers"></i></button>
+          <button title="Hledat"><i class="ga-icon ga-icon-search"></i></button>
+          <button title="Měření"><i class="ga-icon ga-icon-ruler"></i></button>
+          <button title="Katastr"><i class="ga-icon ga-icon-cadastre"></i></button>
+          <button title="Street View"><i class="ga-icon ga-icon-streetview"></i></button>
+          <button title="Tisk"><i class="ga-icon ga-icon-print"></i></button>
+        </div>
+      </div></div>
+      <div class="ex"><div class="ex-title">Upozornění</div><div class="ex-body">
+        <div class="alert"><i class="ga-icon ga-icon-info-circle" aria-hidden="true"></i><span>Data katastru byla naposledy aktualizována 1. 12. 2026.</span></div>
+      </div></div>
+      <div class="ex"><div class="ex-title">Seznam</div><div class="ex-body"><ul>
+        <li><i class="ga-icon ga-icon-road"></i> Komunikace</li>
+        <li><i class="ga-icon ga-icon-water-pipe"></i> Vodovod</li>
+        <li><i class="ga-icon ga-icon-sewage"></i> Kanalizace</li>
+        <li><i class="ga-icon ga-icon-lamp"></i> Veřejné osvětlení</li>
+      </ul></div></div>
+      <div class="ex"><div class="ex-title">Velikosti a otáčení</div><div class="ex-body sz">
+        <i class="ga-icon ga-icon-map-marker"></i>
+        <i class="ga-icon ga-icon-map-marker ga-icon-lg"></i>
+        <i class="ga-icon ga-icon-map-marker ga-icon-2x"></i>
+        <i class="ga-icon ga-icon-map-marker ga-icon-3x"></i>
+        <i class="ga-icon ga-icon-refresh ga-icon-2x ga-icon-spin" title="ga-icon-spin"></i>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ NÁVOD ============================ -->
+<section id="tab-navod" role="tabpanel" hidden>
+  <div class="card-box guide">
+    <nav class="toc" aria-label="Obsah návodu">
+      <a href="#n-nasazeni">1. Nasazení</a>
+      <a href="#n-zaklad">2. Základní použití</a>
+      <a href="#n-tlacitka">3. Tlačítka</a>
+      <a href="#n-styl">4. Barva a velikost</a>
+      <a href="#n-js">5. JavaScript</a>
+      <a href="#n-leaflet">6. Značka v Leafletu</a>
+      <a href="#n-prechod">7. Přechod ze stávajících ikon</a>
+      <a href="#n-potize">8. Řešení potíží</a>
+    </nav>
+    <div>
+      <section id="n-nasazeni">
+        <h2>1. Nasazení</h2>
+        <p>Na server patří jen tři soubory. Musí zůstat <b>ve stejné složce</b>, CSS si fonty najde samo.</p>
+        <div class="files">
+          <a class="btn" href="ga-icon/ga-icon.css" download><i class="ga-icon ga-icon-import" aria-hidden="true"></i>ga-icon.css</a>
+          <a class="btn" href="ga-icon/ga-icon.woff2" download><i class="ga-icon ga-icon-import" aria-hidden="true"></i>ga-icon.woff2</a>
+          <a class="btn" href="ga-icon/ga-icon.woff" download><i class="ga-icon ga-icon-import" aria-hidden="true"></i>ga-icon.woff</a>
+        </div>
+        <ol class="steps">
+          <li>Nahrajte soubory na server, např. do složky <code>/ga-icon/</code>.</li>
+          <li>Do <code>&lt;head&gt;</code> za Bootstrap a Font Awesome vložte odkaz na CSS:
+            <div class="code"><pre data-code="link"></pre></div></li>
+          <li>Při každé změně sady zvyšte číslo za <code>?v=</code>, jinak prohlížeč může použít starší CSS z mezipaměti.</li>
+          <li>Kontrola: vložte na stránku <code>&lt;i class="ga-icon ga-icon-layers"&gt;&lt;/i&gt;</code> – má se ukázat <i class="ga-icon ga-icon-layers"></i>. V F12 › Síť se <code>ga-icon.css</code> i <code>ga-icon.woff2</code> načtou se stavem 200.</li>
+        </ol>
+        <h3>Když se ikony nezobrazí (nastavení serveru)</h3>
+        <table>
+          <tr><th>Oblast</th><th>Požadavek</th></tr>
+          <tr><td>MIME typy</td><td><code>.woff2</code> = <code>font/woff2</code>, <code>.woff</code> = <code>font/woff</code></td></tr>
+          <tr><td>Content-Security-Policy</td><td><code>font-src</code> a <code>style-src</code> musí povolit zdroj souborů, např. <code>'self'</code></td></tr>
+          <tr><td>Fonty z jiné domény</td><td>server s fonty musí posílat hlavičku <code>Access-Control-Allow-Origin</code></td></tr>
+        </table>
+        <p>IIS, pokud <code>.woff2</code> vrací 404 (<code>web.config</code>):</p>
+        <div class="code"><pre data-code="iis"></pre></div>
+      </section>
+
+      <section id="n-zaklad">
+        <h2>2. Základní použití</h2>
+        <p>Vždy <b>dvě třídy</b>: <code>ga-icon</code> a <code>ga-icon-&lt;název&gt;</code>. Názvy najdete na záložce <a href="#" data-goto="ikony">Ikony</a> (klik = zkopírování).</p>
+        <div class="code"><pre data-code="basic"></pre></div>
+      </section>
+
+      <section id="n-tlacitka">
+        <h2>3. Tlačítka</h2>
+        <p>Dekorativní ikoně dejte <code>aria-hidden="true"</code>. Tlačítko jen s ikonou potřebuje <code>title</code> a <code>aria-label</code>.</p>
+        <div class="code"><pre data-code="buttons"></pre></div>
+        <p><button class="bs-btn"><i class="ga-icon ga-icon-print" aria-hidden="true"></i> Tisk</button>
+           <button class="bs-btn icon-only" title="Měření" aria-label="Měření"><i class="ga-icon ga-icon-ruler" aria-hidden="true"></i></button></p>
+      </section>
+
+      <section id="n-styl">
+        <h2>4. Barva a velikost</h2>
+        <p>Ikona přebírá <code>color</code> a <code>font-size</code> z okolí, takže se mění běžným CSS:</p>
+        <div class="code"><pre data-code="css"></pre></div>
+        <table>
+          <tr><th>Třída</th><th>Účinek</th><th>Ukázka</th></tr>
+          <tr><td><code>ga-icon-lg</code></td><td>1,33× velikost textu</td><td><i class="ga-icon ga-icon-star ga-icon-lg"></i></td></tr>
+          <tr><td><code>ga-icon-2x</code></td><td>2×</td><td><i class="ga-icon ga-icon-star ga-icon-2x"></i></td></tr>
+          <tr><td><code>ga-icon-3x</code></td><td>3×</td><td><i class="ga-icon ga-icon-star ga-icon-3x"></i></td></tr>
+          <tr><td><code>ga-icon-spin</code></td><td>otáčení, např. při načítání</td><td><i class="ga-icon ga-icon-refresh ga-icon-spin"></i></td></tr>
+        </table>
+        <div class="note">Doporučená velikost je 16–40 px. U výrazně větších ikon může být vidět mírně zvlněná hrana.</div>
+      </section>
+
+      <section id="n-js">
+        <h2>5. Změna ikony v JavaScriptu</h2>
+        <div class="code"><pre data-code="js"></pre></div>
+      </section>
+
+      <section id="n-leaflet">
+        <h2>6. Značka v Leafletu</h2>
+        <div class="code"><pre data-code="leaflet"></pre></div>
+      </section>
+
+      <section id="n-prechod">
+        <h2>7. Přechod ze stávajících ikon</h2>
+        <p>Nahrazujte postupně, nejdřív nástroje, které používají obrázky:</p>
+        <div class="code"><pre data-code="img"></pre></div>
+        <table id="map-table">
+          <tr><th>Glyphicons</th><th>Font Awesome</th><th>ga-icon</th></tr>
+        </table>
+        <div class="note">Názvy Font Awesome se mezi verzemi mírně liší. Bootstrap a Font Awesome odeberte, až když jejich ikony nikde nezbývají.</div>
+      </section>
+
+      <section id="n-potize">
+        <h2>8. Řešení potíží</h2>
+        <table>
+          <tr><th>Projev</th><th>Příčina a řešení</th></tr>
+          <tr><td>Prázdný čtvereček</td><td>Nenačetl se font. Zkontrolujte, že je ve stejné složce jako CSS, a nastavení serveru (bod 1).</td></tr>
+          <tr><td>Nezobrazí se nic</td><td>Chybí základní třída <code>ga-icon</code>, je překlep v názvu, nebo se nenačetlo CSS.</td></tr>
+          <tr><td>Po aktualizaci chybí nová ikona</td><td>Staré CSS v mezipaměti – zvyšte <code>?v=</code>.</td></tr>
+          <tr><td>Nová ikona je slitá do plné plochy</td><td>SVG je kreslené čarami. Převeďte je na výplně (Inkscape: Křivka › Obtah na křivku).</td></tr>
+        </table>
+        <div class="note">Před ostrým nasazením ověřte licenci původních PNG ikon (úprava, převod do fontu, uvedení autora).</div>
+      </section>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ---------- Seznam ikon + české klíčové slovo pro hledání ---------- */
+  const ICONS = {
+    'adjust':'jas, úprava','airplane':'letadlo, letecké snímky','arrow-down':'šipka dolů','arrow-left':'šipka vlevo',
+    'arrow-right':'šipka vpravo','arrow-up':'šipka nahoru','atomicon-dark':'logo atomicon','bookmark':'záložka',
+    'bridge':'most','cadastre':'katastr, parcely','calendar':'kalendář, datum','camera':'kamera, foto',
+    'car':'auto, doprava','check':'ok, potvrdit, hotovo','chevron-down':'rozbalit, dolů','chevron-left':'zpět, vlevo',
+    'chevron-right':'další, vpravo','chevron-up':'sbalit, nahoru','cog':'nastavení, ozubené kolo','contrast':'kontrast',
+    'copy':'kopírovat','database':'databáze','direction':'směr, navigace','document':'dokument',
+    'dot-circle':'bod, výběr','electricity':'elektřina, energie','elevation-up':'výška, převýšení','envelope':'e-mail, obálka',
+    'export':'export, uložit','file-script':'skript, soubor','file-text':'textový soubor','flag':'vlajka, značka',
+    'folder-open':'otevřít, složka','globe':'svět, web','heart':'srdce, oblíbené','history':'historie',
+    'home':'domů, výchozí','import':'import, načíst, stáhnout','info-circle':'informace','key':'klíč, přístup',
+    'lamp':'lampa, veřejné osvětlení','layers':'vrstvy','light-bulb':'žárovka, nápad, tip','link':'odkaz',
+    'list':'seznam','location-circle':'poloha, moje poloha','magnet':'přichytávání, magnet','map-location':'mapa, lokalita',
+    'map-marker':'značka, špendlík','map-pin':'špendlík, bod','message':'zpráva, komentář','minus':'mínus, oddálit',
+    'minus-circle':'odebrat','mountains':'hory, terén, dmr','paperclip':'příloha','parking':'parkování',
+    'paste':'vložit','pencil':'upravit, tužka, editace','photo-camera':'fotoaparát, fotodokumentace','picture':'obrázek',
+    'plus':'plus, přiblížit, přidat','plus-circle':'přidat','print':'tisk','push-pin':'připíchnout, špendlík',
+    'question-circle':'nápověda, otázka','radio':'rádio, vysílač','refresh':'obnovit, načítání','road':'silnice, komunikace',
+    'ruler':'měření, pravítko','satellite':'satelit, ortofoto','search':'hledat, lupa','settings':'nastavení',
+    'sewage':'kanalizace','sign-right':'rozcestník, značka','square-edit':'upravit','star':'hvězda, oblíbené',
+    'streetview':'street view, panorama','table':'tabulka, atributy','tag':'štítek','tags':'štítky',
+    'text':'text, popisek','times':'zavřít, zrušit, křížek','trash':'smazat, koš','trash-full':'koš plný, smazat vše',
+    'tree-leafy':'strom, zeleň','user':'uživatel','users':'uživatelé, skupina','vertex-line':'linie, lomové body',
+    'vertex-line-curved':'křivka, oblouk','vertex-path':'cesta, polygon','water-glass':'voda, pitná voda','water-pipe':'vodovod, potrubí'
+  };
+  const NAMES = Object.keys(ICONS);
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const iconHtml = (n, aria) => '<i class="ga-icon ga-icon-' + n + '"' + (aria ? ' aria-hidden="true"' : '') + '></i>';
+
+  $('count').textContent = NAMES.length;
+
+  /* ---------- Kopírování ---------- */
+  async function copyText(text, btn) {
+    try { await navigator.clipboard.writeText(text); }
+    catch {
+      const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta);
+      ta.select(); document.execCommand('copy'); ta.remove();
+    }
+    if (btn) { const o = btn.textContent; btn.textContent = 'Zkopírováno'; setTimeout(() => btn.textContent = o, 1200); }
+  }
+  function addCopyButtons(root) {
+    root.querySelectorAll('.code').forEach(box => {
+      if (box.querySelector('.copy')) return;
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'btn btn-sm copy'; b.textContent = 'Kopírovat';
+      b.addEventListener('click', () => copyText(box.querySelector('pre').textContent, b));
+      box.appendChild(b);
+    });
+  }
+
+  /* ---------- Záložky ---------- */
+  const tabs = [...document.querySelectorAll('.tab')];
+  function showTab(name, push) {
+    if (!['ikony','ukazka','navod'].includes(name)) name = 'ikony';
+    tabs.forEach(t => t.setAttribute('aria-selected', String(t.dataset.tab === name)));
+    ['ikony','ukazka','navod'].forEach(n => $('tab-' + n).hidden = n !== name);
+    if (push) history.replaceState(null, '', '#' + name);
+    window.scrollTo(0, 0);
+  }
+  tabs.forEach(t => t.addEventListener('click', () => showTab(t.dataset.tab, true)));
+  document.querySelectorAll('[data-goto]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); showTab(a.dataset.goto, true); }));
+  const startHash = location.hash.slice(1);
+  if (startHash.startsWith('n-')) { showTab('navod'); setTimeout(() => $(startHash)?.scrollIntoView(), 0); }
+  else showTab(startHash || 'ikony');
+  window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (!h.startsWith('n-')) showTab(h); });
+  // odkazy v obsahu návodu neposouvají záložku
+  document.querySelectorAll('.toc a').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault(); document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth'});
+  }));
+
+  /* ---------- Přehled ikon ---------- */
+  const grid = $('grid');
+  grid.innerHTML = NAMES.map(n =>
+    '<button type="button" data-n="' + n + '" aria-pressed="false" title="' + esc(ICONS[n]) + '">' +
+    iconHtml(n, true) + '<span>' + n + '</span></button>').join('');
+  const btns = [...grid.children];
+  const searchIdx = btns.map(b => norm(b.dataset.n + ' ' + ICONS[b.dataset.n]));
+
+  $('q').addEventListener('input', e => {
+    const q = norm(e.target.value.trim());
+    let shown = 0;
+    btns.forEach((b, i) => { const hit = !q || searchIdx[i].includes(q); b.hidden = !hit; if (hit) shown++; });
+    $('empty').hidden = shown > 0;
+  });
+  const applySize = v => { grid.style.setProperty('--s', v + 'px'); $('s-val').textContent = v + ' px'; };
+  const applyColor = v => { document.documentElement.style.setProperty('--c', v); };
+  $('s').addEventListener('input', e => applySize(e.target.value));
+  $('c').addEventListener('input', e => applyColor(e.target.value));
+  $('reset').addEventListener('click', () => {
+    $('s').value = 32; applySize(32); $('c').value = '#334155';
+    document.documentElement.style.removeProperty('--c');
+  });
+
+  let current = 'layers';
+  function selectIcon(n) {
+    current = n;
+    btns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.n === n)));
+    $('d-big').className = 'ga-icon ga-icon-' + n;
+    $('d-name').textContent = 'ga-icon-' + n;
+    $('d-kw').textContent = ICONS[n];
+    $('d-sizes').innerHTML = [16, 20, 24, 32, 40].map(px =>
+      '<figure><i class="ga-icon ga-icon-' + n + '" style="font-size:' + px + 'px" aria-hidden="true"></i><figcaption>' + px + '</figcaption></figure>').join('');
+    $('d-html').textContent = iconHtml(n, false);
+    $('d-btn').textContent = '<button class="btn btn-default">\n  ' + iconHtml(n, true) + ' Text\n</button>';
+    const cp = getComputedStyle($('d-big'), '::before').content.replace(/"/g, '');
+    const code = cp && cp !== 'none' ? 'U+' + cp.codePointAt(0).toString(16).toUpperCase() : '';
+    $('d-cls').textContent = '.ga-icon-' + n + (code ? '   /* ' + code + ' */' : '');
+  }
+  grid.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    selectIcon(b.dataset.n);
+    const html = iconHtml(b.dataset.n, false);
+    copyText(html);
+    $('msg').textContent = 'Zkopírováno: ' + html;
+    $('msg').classList.add('ok');
+    clearTimeout(selectIcon.t); selectIcon.t = setTimeout(() => $('msg').classList.remove('ok'), 1500);
+    if (window.matchMedia('(max-width:980px)').matches) $('detail').scrollIntoView({behavior:'smooth', block:'start'});
+  });
+  $('d-use').addEventListener('click', () => { insertShortcode(current); showTab('ukazka', true); });
+
+  /* ---------- Ukázka v textu ---------- */
+  const src = $('t-src'), out = $('t-out');
+  src.value = 'Zapněte :layers: Vrstvy a vyhledejte parcelu :search: podle čísla.\n' +
+              'Vzdálenost změříte nástrojem :ruler: Měření.\n' +
+              'Hotovou mapu uložte :export: nebo vytiskněte :print:.';
+  const NAMESET = new Set(NAMES);
+  function renderLine(line) {
+    return esc(line).replace(/:([a-z0-9-]+):/g, (m, n) => NAMESET.has(n) ? iconHtml(n, true) : m);
+  }
+  function renderDemo() {
+    const style = $('t-style').value;
+    const lines = src.value.split(/\n/).map(l => l.trim()).filter(Boolean);
+    let html;
+    if (style === 'h') html = lines.map(l => '<h2>' + renderLine(l) + '</h2>').join('\n');
+    else if (style === 'btn') html = lines.map(l => '<button class="btn btn-default">' + renderLine(l) + '</button>').join('\n');
+    else if (style === 'li') html = '<ul>\n' + lines.map(l => '  <li>' + renderLine(l) + '</li>').join('\n') + '\n</ul>';
+    else html = lines.map(l => '<p>' + renderLine(l) + '</p>').join('\n');
+
+    // náhled: tlačítka v stylu BS3, nadpis bez výchozích okrajů
+    out.className = 'render style-' + style;
+    out.innerHTML = html
+      .replace(/<button class="btn btn-default">/g, '<p><button type="button" class="bs-btn">').replace(/<\/button>/g, '</button></p>')
+      .replace(/<h2>/g, '<p>').replace(/<\/h2>/g, '</p>')
+      .replace(/<ul>/g, '<ul style="margin:0;padding-left:1.2em">');
+    out.style.fontSize = $('t-size').value + 'px';
+    const inherit = $('t-inherit').checked;
+    out.style.setProperty('--ic', inherit ? 'inherit' : $('t-color').value);
+    $('t-color').disabled = inherit;
+    $('t-size-val').textContent = $('t-size').value + ' px';
+
+    const css = inherit ? '' : '/* CSS */\n.ga-icon { color: ' + $('t-color').value + '; }\n\n';
+    $('t-code').textContent = css + html;
+  }
+  function insertShortcode(n) {
+    const code = ':' + n + ':';
+    const s = src.selectionStart ?? src.value.length, e = src.selectionEnd ?? s;
+    const before = src.value.slice(0, s), after = src.value.slice(e);
+    const pad = before && !/\s$/.test(before) ? ' ' : '';
+    src.value = before + pad + code + ' ' + after;
+    const pos = (before + pad + code + ' ').length;
+    src.focus(); src.setSelectionRange(pos, pos);
+    renderDemo();
+  }
+  ['input','change'].forEach(ev => ['t-src','t-style','t-size','t-color','t-inherit'].forEach(id => $(id).addEventListener(ev, renderDemo)));
+  const QUICK = ['layers','search','ruler','print','map-marker','cadastre','check','times','info-circle','pencil','trash','export'];
+  $('t-chips').innerHTML = QUICK.map(n => '<button type="button" class="chip" data-n="' + n + '">' + iconHtml(n, true) + n + '</button>').join('');
+  $('t-chips').addEventListener('mousedown', e => e.preventDefault()); // zachová kurzor v textarea
+  $('t-chips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) insertShortcode(b.dataset.n); });
+  $('t-names').innerHTML = NAMES.map(n => '<option value="' + n + '">').join('');
+  const pickAdd = () => {
+    const n = $('t-pick').value.trim().replace(/^ga-icon-/, '');
+    if (NAMESET.has(n)) { insertShortcode(n); $('t-pick').value = ''; } else $('t-pick').focus();
+  };
+  $('t-pick-add').addEventListener('click', pickAdd);
+  $('t-pick').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); pickAdd(); } });
+  renderDemo();
+
+  // aktivní tlačítko v ukázkové liště
+  $('ex-tb').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    $('ex-tb').querySelectorAll('button').forEach(x => x.classList.toggle('active', x === b));
+  });
+
+  /* ---------- Kód v návodu ---------- */
+  const CODE = {
+    link: '<link rel="stylesheet" href="/ga-icon/ga-icon.css?v=1.0.0">',
+    iis: '<system.webServer>\n  <staticContent>\n    <remove fileExtension=".woff2" />\n    <mimeMap fileExtension=".woff2" mimeType="font/woff2" />\n  </staticContent>\n</system.webServer>',
+    basic: '<i class="ga-icon ga-icon-ruler"></i>',
+    buttons: '<button class="btn btn-default">\n  <i class="ga-icon ga-icon-print" aria-hidden="true"></i> Tisk\n</button>\n\n<!-- bez textu: doplňte title a aria-label -->\n<button class="btn btn-default" title="Měření" aria-label="Měření">\n  <i class="ga-icon ga-icon-ruler" aria-hidden="true"></i>\n</button>',
+    css: '.toolbar .ga-icon         { font-size: 20px; color: #333; }\n.toolbar .active .ga-icon { color: #0077cc; }',
+    js: "const icon = document.querySelector('#layers-btn .ga-icon');\nicon.classList.replace('ga-icon-chevron-down', 'ga-icon-chevron-up');",
+    leaflet: "const icon = L.divIcon({\n  className: '',          // vypne výchozí bílý čtverec\n  html: '<i class=\"ga-icon ga-icon-map-marker\" style=\"display:block;font-size:32px;color:#c0392b\"></i>',\n  iconSize: [32, 32],\n  iconAnchor: [16, 29]    // špička značky\n});\nL.marker([49.8, 15.5], { icon }).addTo(map);",
+    img: '<!-- dříve -->\n<img src="icons/layers.png" width="20">\n\n<!-- nově -->\n<i class="ga-icon ga-icon-layers" style="font-size:20px"></i>'
+  };
+  document.querySelectorAll('pre[data-code]').forEach(p => p.textContent = CODE[p.dataset.code]);
+
+  const MAP = [['search','search','search'],['print','print','print'],['home','home','home'],['cog','cog','cog'],
+    ['pencil','pencil','pencil'],['trash','trash','trash'],['ok','check','check'],['remove','times','times'],
+    ['plus','plus','plus'],['refresh','refresh','refresh'],['map-marker','map-marker','map-marker'],['user','user','user']];
+  $('map-table').insertAdjacentHTML('beforeend', MAP.map(([g, f, n]) =>
+    '<tr><td><code>glyphicon-' + g + '</code></td><td><code>fa-' + f + '</code></td><td>' + iconHtml(n, true) + '<code>ga-icon-' + n + '</code></td></tr>').join(''));
+
+  addCopyButtons(document);
+  selectIcon('layers');
+})();
+</script>
+</body>
+</html>
