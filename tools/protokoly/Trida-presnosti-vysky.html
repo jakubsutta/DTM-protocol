@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Třída přesnosti výšky podle zdroje Z</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23827717%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><path d=%22M2 20h20%22/><path d=%22M3 20l5.5-8 4 5 2.5-3 4 6%22/><path d=%22M19 3v7M17 5l2-2 2 2M17 8l2 2 2-2%22/></svg>">
+<link rel="stylesheet" href="../../assets/vendor/leaflet/leaflet.css">
+<style>
+:root{--or:#827717;--or-d:#6b6212;--ink:#1d2421;--mut:#5c6662;--line:#dde2de;--bg:#f3f5f2;--zps:#1f8a4c;--dmr:#d97a00;--ras:#b3261e;--non:#7b8480;--sel:#4483fc;--tint:#f4f3e2;--shd:0 2px 10px rgba(0,0,0,.12)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font:14px/1.45 'Segoe UI',system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+button,input,select,textarea{font:inherit;color:inherit}
+.app{display:grid;grid-template-columns:minmax(440px,560px) 1fr;height:100vh}
+.side{display:flex;flex-direction:column;min-height:0;background:#fff;border-right:1px solid var(--line)}
+header{padding:14px 18px 12px;border-bottom:1px solid var(--line)}
+h1{font-size:18px;line-height:1.25;margin:0 0 10px;font-weight:600}
+.load{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:#fff;border-radius:6px;padding:6px 12px;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:#aab3ad}
+.btn.pri{background:var(--or);border-color:var(--or);color:#fff;font-weight:600}
+.btn.pri:hover{background:var(--or-d);border-color:var(--or-d)}
+.btn:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid var(--sel);outline-offset:2px}
+.file{color:var(--mut);overflow-wrap:anywhere;flex:1 1 160px;font-size:13px}
+.set{padding:10px 18px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.set label{display:inline-flex;align-items:center;gap:6px}
+.set select{padding:4px 6px;border:1px solid var(--line);border-radius:5px;background:#fff}
+.dot{width:11px;height:11px;border-radius:3px;flex:none;display:inline-block}
+.note{margin:10px 18px 0;padding:8px 12px;background:#fff4e5;border:1px solid #f0cf9d;border-radius:6px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.note.err{background:#fdecea;border-color:#efb3ae}
+.note[hidden]{display:none}
+.bar{padding:10px 18px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.chip{border:1px solid var(--line);background:#fff;border-radius:6px;padding:4px 9px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.chip b{font-variant-numeric:tabular-nums}
+.chip[aria-pressed=true]{background:#e9effe;border-color:var(--sel)}
+.bar input{flex:1 1 110px;min-width:90px;padding:5px 9px;border:1px solid var(--line);border-radius:6px}
+.tw{flex:1;overflow:auto;min-height:120px;border-top:1px solid var(--line)}
+table{border-collapse:collapse;width:100%}
+th{position:sticky;top:0;background:#fff;box-shadow:0 1px 0 var(--line);text-align:left;font-weight:600;padding:0;z-index:1}
+th button{all:unset;cursor:pointer;padding:8px 8px;display:block;width:100%;box-sizing:border-box;white-space:nowrap}
+th button:focus-visible{outline:2px solid var(--sel);outline-offset:-2px}
+th.n button,td.n{text-align:right;font-variant-numeric:tabular-nums}
+td{padding:6px 8px;border-bottom:1px solid #edf0ed;vertical-align:middle}
+th:first-child button,td:first-child{padding-left:18px}
+th:last-child button,td:last-child{padding-right:18px}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:#f6f8f6}
+tbody tr.sel{background:#e9effe}
+td .id{color:var(--mut);font-size:12px;display:block}
+.share{display:flex;height:9px;width:100px;border-radius:2px;overflow:hidden;background:#e7ebe8}
+.share i{display:block;height:100%}
+.src{display:flex;align-items:center;gap:7px;white-space:nowrap}
+.cls{display:inline-block;min-width:26px;text-align:center;padding:2px 7px;border-radius:5px;color:#fff;font-weight:700;font-size:15px}
+.tight{color:#8a4b00;font-size:12px;display:block}
+footer{border-top:1px solid var(--line);padding:10px 18px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#msg{color:var(--mut);font-size:13px}
+.mapw{position:relative;min-width:0;min-height:0}
+#map{position:absolute;inset:0;background:#e6eae7}
+.mode{position:absolute;z-index:500;top:12px;left:58px;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:var(--shd);padding:7px 12px;display:flex;gap:6px 14px;flex-wrap:wrap;max-width:calc(100% - 250px)}
+.lg{display:inline-flex;gap:6px;align-items:center;color:var(--mut)}
+.mode label{display:inline-flex;gap:5px;align-items:center;cursor:pointer}
+.mode input{accent-color:var(--or);margin:0}
+.det{position:absolute;z-index:500;left:12px;bottom:24px;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:var(--shd);padding:12px 14px;width:290px;max-width:calc(100% - 24px)}
+.det[hidden]{display:none}
+.det h2{margin:0 24px 6px 0;font-size:16px;overflow-wrap:anywhere}
+.det table td{padding:3px 0;border:0}
+.det .x{position:absolute;right:6px;top:6px;border:0;background:none;font-size:18px;line-height:1;cursor:pointer;padding:6px 9px}
+.empty{padding:32px 18px;color:var(--mut)}
+.lbl{background:#fff;border:1px solid #9aa49e;border-radius:4px;padding:0 5px;font:600 12px 'Segoe UI',sans-serif;box-shadow:none;color:var(--ink)}
+.lbl::before{display:none}
+/* ---- ovládací prvky mapy v duchu UI nástroje (místo výchozího vzhledu Leafletu) ---- */
+.leaflet-container{font:inherit}
+.leaflet-top.leaflet-left .leaflet-control,.leaflet-top.leaflet-right .leaflet-control{margin-top:12px}
+.leaflet-left .leaflet-control{margin-left:12px}.leaflet-right .leaflet-control{margin-right:12px}
+.leaflet-bar,.leaflet-touch .leaflet-bar{border:1px solid var(--line);border-radius:8px;box-shadow:var(--shd);background:#fff;background-clip:padding-box;overflow:hidden}
+.leaflet-bar a,.leaflet-touch .leaflet-bar a{width:34px;height:34px;font:400 20px/33px 'Segoe UI',system-ui,sans-serif;color:var(--ink);background:#fff;border-bottom:1px solid var(--line);border-radius:0}
+.leaflet-bar a:last-child,.leaflet-touch .leaflet-bar a:last-child{border-bottom:0}
+.leaflet-bar a:hover,.leaflet-bar a:focus-visible{background:var(--tint);color:var(--or-d)}
+.leaflet-bar a:focus-visible{outline:2px solid var(--sel);outline-offset:-2px}
+.leaflet-bar a.leaflet-disabled,.leaflet-bar a.leaflet-disabled:hover{background:#fff;color:#c3cac5}
+.basemap{display:flex;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:var(--shd);padding:3px;gap:3px}
+.basemap button{border:0;background:none;border-radius:5px;padding:5px 11px;cursor:pointer;color:var(--mut);white-space:nowrap}
+.basemap button:hover{background:var(--tint);color:var(--ink)}
+.basemap button[aria-pressed=true]{background:var(--or);color:#fff;font-weight:600}
+.leaflet-control-scale-line{border:1px solid var(--mut);border-top:0;background:rgba(255,255,255,.85);color:var(--ink);font-size:11px;padding:0 6px;border-radius:0 0 3px 3px}
+.leaflet-container .leaflet-control-attribution{background:rgba(255,255,255,.85);color:var(--mut);font-size:11px;padding:1px 8px;border-top-left-radius:6px}
+.leaflet-control-attribution a{color:var(--or-d)}
+.leaflet-tooltip:not(.lbl){border:1px solid var(--line);border-radius:6px;box-shadow:var(--shd);color:var(--ink);font-size:12.5px;padding:4px 8px}
+body.drag::after{content:'Pusťte soubor CSV';position:fixed;inset:12px;border:3px dashed var(--or);border-radius:12px;background:rgba(255,255,255,.9);z-index:2000;display:grid;place-items:center;font-size:24px;font-weight:600}
+dialog{border:0;border-radius:10px;padding:18px;width:min(640px,92vw);box-shadow:0 8px 40px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(20,28,24,.45)}
+dialog h2{margin:0 0 10px;font-size:17px}
+dialog textarea{width:100%;height:240px;font:12px/1.4 Consolas,monospace;border:1px solid var(--line);border-radius:6px;padding:8px}
+dialog .load{justify-content:flex-end;margin-top:10px}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 60vh;height:auto}.side{border-right:0;min-width:0}.tw{max-height:60vh}}
+</style>
+</head>
+<body>
+<div class="app">
+<section class="side" aria-label="Objekty">
+  <header>
+    <h1>Třída přesnosti výšky podle zdroje Z</h1>
+    <div class="load">
+      <button class="btn pri" id="pick">Vybrat CSV</button>
+      <button class="btn" id="paste">Vložit text</button>
+      <span class="file" id="fname">Soubor z_zdroj_….csv z pluginu Doplnit Z, lze ho sem i přetáhnout.</span>
+      <input type="file" id="file" accept=".csv,.txt" hidden>
+    </div>
+  </header>
+  <div class="set">
+    <label><span class="dot" style="background:var(--zps)"></span>ZPS <select id="c-zps" aria-label="Třída pro ZPS"></select></label>
+    <label><span class="dot" style="background:var(--dmr)"></span>DMR online <select id="c-dmr" aria-label="Třída pro DMR online"></select></label>
+    <label><span class="dot" style="background:var(--ras)"></span>DMR rastr <select id="c-ras" aria-label="Třída pro DMR rastr"></select></label>
+    <label>Převaha podle <select id="by"><option value="n">počtu vrcholů</option><option value="len">délky</option></select></label>
+    <label>Objekt = <select id="grp"><option value="num">číslo</option><option value="id">číslo + ID prvku</option></select></label>
+  </div>
+  <div class="note" id="note" hidden><span id="notet"></span><button class="btn" id="noteb">Rozdělit podle ID</button></div>
+  <div class="bar" id="bar"></div>
+  <div class="tw" id="tw"><div class="empty">Zatím není načtené žádné CSV.</div></div>
+  <footer>
+    <button class="btn pri" id="exp" disabled>Stáhnout výsledek CSV</button>
+    <button class="btn" id="copy" disabled>Kopírovat do Excelu</button>
+    <span id="msg" role="status"></span>
+  </footer>
+</section>
+<section class="mapw" aria-label="Mapa">
+  <div id="map"></div>
+  <div class="mode">
+    <label><input type="radio" name="mode" value="obj" checked> Výsledná třída</label>
+    <label><input type="radio" name="mode" value="vtx"> Zdroj po vrcholech</label>
+    <label><input type="checkbox" id="lab"> Čísla objektů</label>
+    <span class="lg"><svg width="30" height="6" aria-hidden="true"><path d="M0 3h30" stroke="#5c6662" stroke-width="4" stroke-dasharray="9 5"/></svg> těsná převaha (pod 60 %)</span>
+  </div>
+  <div class="det" id="det" hidden></div>
+</section>
+</div>
+<dialog id="dlg"><h2>Vložit obsah CSV</h2><textarea id="ta" aria-label="Obsah CSV" placeholder="prvek_id;number;vrchol;x;y;z;zdroj;vzd_zps_m"></textarea>
+<div class="load"><button class="btn" id="dcancel">Zrušit</button><button class="btn pri" id="dok">Načíst</button></div></dialog>
+<script src="../../assets/vendor/leaflet/leaflet.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.11.0/proj4.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const G={zps:{name:'ZPS',col:'#1f8a4c'},dmr:{name:'DMR online',col:'#d97a00'},ras:{name:'DMR rastr',col:'#b3261e'},non:{name:'bez výšky',col:'#7b8480'}};
+const KEYS=['zps','dmr','ras'];
+const TIGHT=0.6;                       // pod 60 % je převaha těsná
+const DEF={zps:3,dmr:5,ras:9,by:'n',grp:'num'};
+let cfg=Object.assign({},DEF);
+try{Object.assign(cfg,JSON.parse(localStorage.getItem('trida-vysky')||'{}'))}catch(e){}
+cfg.grp='num';
+let rows=[],objs=[],numField='number',fileName='',selKey=null,filter='all',q='',sort={k:'key',d:1};
+
+/* ---- čtení CSV ---- */
+function parseCsv(text){
+  text=text.replace(/^﻿/,'');
+  const first=text.slice(0,(text+'\n').indexOf('\n'));
+  const sep=[';','\t',','].sort((a,b)=>first.split(b).length-first.split(a).length)[0];
+  const out=[];let row=[],f='',quo=false;
+  for(let i=0;i<text.length;i++){const c=text[i];
+    if(quo){if(c==='"'){if(text[i+1]==='"'){f+='"';i++}else quo=false}else f+=c}
+    else if(c==='"'&&f==='')quo=true;
+    else if(c===sep){row.push(f);f=''}
+    else if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n')i++;row.push(f);f='';if(row.some(v=>v!==''))out.push(row);row=[]}
+    else f+=c}
+  row.push(f);if(row.some(v=>v!==''))out.push(row);
+  return out;
+}
+const num=s=>{s=(s||'').trim().replace(/\s/g,'').replace(',','.');return s===''?NaN:Number(s)};
+function grpOf(s){
+  const t=(s||'').trim().toLowerCase();
+  if(t.startsWith('zps'))return'zps';
+  if(t.startsWith('rastr')||t.includes('rastr'))return'ras';
+  if(t.startsWith('dmr'))return'dmr';
+  return'non';
+}
+function load(text,name){
+  const t=parseCsv(text);
+  const h=(t[0]||[]).map(s=>s.trim());
+  const ix=n=>h.findIndex(v=>v.toLowerCase()===n);
+  const iId=ix('prvek_id'),iV=ix('vrchol'),iX=ix('x'),iY=ix('y'),iS=ix('zdroj');
+  const miss=[['prvek_id',iId],['x',iX],['y',iY],['zdroj',iS]].filter(a=>a[1]<0).map(a=>a[0]);
+  if(miss.length){note('V CSV chybí sloupce: '+miss.join(', ')+'. Vložte soubor z_zdroj_….csv z pluginu Doplnit Z.',true);return}
+  // atribut prvku stojí mezi prvek_id a vrchol (number nebo jiné zvolené pole)
+  let iN=ix('number');if(iN<0&&iV-iId===2)iN=iId+1;
+  const r=[];let bad=0;
+  for(const a of t.slice(1)){
+    const x=num(a[iX]),y=num(a[iY]),id=(a[iId]||'').trim();
+    if(!id||!isFinite(x)||!isFinite(y)){bad++;continue}
+    r.push({id,num:iN>=0?(a[iN]||'').trim():'',x,y,src:(a[iS]||'').trim()||'bez výšky',g:grpOf(a[iS])});
+  }
+  if(!r.length){note('V CSV nejsou žádné vrcholy se souřadnicemi.',true);return}
+  numField=iN>=0?h[iN]:'prvek_id';rows=r;fileName=name;selKey=null;filter='all';q='';cfg.grp='num';$('grp').value='num';
+  // délka připadající na vrchol = polovina přilehlých úseků
+  const by=new Map();for(const v of r){if(!by.has(v.id))by.set(v.id,[]);by.get(v.id).push(v)}
+  for(const p of by.values())p.forEach((v,i)=>{v.len=0;for(const o of[p[i-1],p[i+1]])if(o)v.len+=Math.hypot(v.x-o.x,v.y-o.y)/2;
+    const ll=proj4('KROVAK','WGS84',[v.x,v.y]);v.ll=[ll[1],ll[0]]});
+  $('fname').textContent=name+' – '+r.length.toLocaleString('cs')+' vrcholů, '+by.size+' prvků'+(bad?', přeskočeno '+bad+' neplatných řádků':'');
+  compute();fit();
+}
+
+/* ---- vyhodnocení ---- */
+function compute(){
+  const m=new Map(),ids=new Map();
+  for(const v of rows){
+    const n=v.num||'ID '+v.id;
+    if(!ids.has(n))ids.set(n,new Set());ids.get(n).add(v.id);
+    const key=cfg.grp==='id'?n+'\u0000'+v.id:n;
+    let o=m.get(key);
+    if(!o){o={key,num:n,ids:[],parts:new Map(),n:0,len:0,cn:{zps:0,dmr:0,ras:0,non:0},cl:{zps:0,dmr:0,ras:0,non:0},src:{}};m.set(key,o)}
+    if(!o.parts.has(v.id)){o.parts.set(v.id,[]);o.ids.push(v.id)}
+    o.parts.get(v.id).push(v);
+    o.n++;o.len+=v.len;o.cn[v.g]++;o.cl[v.g]+=v.len;
+    const s=o.src[v.src]=o.src[v.src]||{g:v.g,n:0,len:0};s.n++;s.len+=v.len;
+  }
+  objs=[...m.values()];
+  for(const o of objs){
+    o.multi=ids.get(o.num).size>1;
+    const useLen=cfg.by==='len'&&KEYS.some(k=>o.cl[k]>0),c=useLen?o.cl:o.cn;   // samostatné body délku nemají
+    const tot=c.zps+c.dmr+c.ras;o.m=c;o.tot=tot;
+    if(!tot){o.win='non';o.cls=null;o.share=0;o.tie=false;continue}
+    const max=Math.max(c.zps,c.dmr,c.ras),eq=KEYS.filter(k=>Math.abs(c[k]-max)<1e-6);
+    eq.sort((a,b)=>cfg[b]-cfg[a]);          // shoda -> horší třída
+    o.win=eq[0];o.tie=eq.length>1;o.cls=cfg[o.win];o.share=max/tot;
+  }
+  const multi=[...ids].filter(a=>a[1].size>1).sort((a,b)=>b[1].size-a[1].size);
+  if(cfg.grp==='num'&&multi.length)
+    note('Víc prvků se stejným číslem: '+multi.slice(0,4).map(a=>a[0]+' ('+a[1].size+')').join(', ')+(multi.length>4?' a další':'')+'. Teď se hodnotí dohromady.');
+  else $('note').hidden=true;
+  if(!objs.some(o=>o.key===selKey))selKey=null;
+  render();draw();
+}
+function note(t,err){$('notet').textContent=t;$('note').hidden=false;$('note').classList.toggle('err',!!err);$('noteb').hidden=!!err}
+const isTight=o=>o.cls!==null&&Math.round(o.share*100)<TIGHT*100;
+const pass=o=>(filter==='all'||(filter==='tight'?isTight(o):filter==='none'?o.cls===null:o.cls===+filter))&&(!q||(o.num+' '+o.ids.join(' ')).toLowerCase().includes(q));
+const title=o=>o.num+(cfg.grp==='id'&&o.multi&&o.num!=='ID '+o.ids[0]?' · ID '+o.ids[0]:'');
+const pct=v=>Math.round(v*100)+' %';
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+
+/* ---- tabulka ---- */
+const coll=new Intl.Collator('cs',{numeric:true});
+const SORT={key:(a,b)=>coll.compare(a.num,b.num)||coll.compare(a.ids[0],b.ids[0]),n:(a,b)=>a.n-b.n,win:(a,b)=>coll.compare(G[a.win].name,G[b.win].name),share:(a,b)=>a.share-b.share,cls:(a,b)=>(a.cls||99)-(b.cls||99)};
+function visible(){return objs.filter(pass).sort((a,b)=>sort.d*SORT[sort.k](a,b)||SORT.key(a,b))}
+function renderBar(){
+  const b=$('bar');b.textContent='';if(!objs.length)return;
+  const chip=(f,t,n,col)=>{const c=el('button','chip');c.setAttribute('aria-pressed',filter===f);if(col){const d=el('span','dot');d.style.background=col;c.append(d)}
+    c.append(t+' ',el('b','',n));c.onclick=()=>{filter=f;render();draw()};b.append(c)};
+  chip('all','Vše',objs.length);
+  for(const c of[...new Set(objs.map(o=>o.cls).filter(c=>c!==null))].sort()){const os=objs.filter(o=>o.cls===c),w=new Set(os.map(o=>o.win));chip(String(c),'Třída '+c,os.length,w.size===1?G[os[0].win].col:null)}
+  const t=objs.filter(isTight).length,z=objs.filter(o=>o.cls===null).length;
+  if(t||filter==='tight')chip('tight','Těsná převaha',t);
+  if(z)chip('none','Bez výšky',z,G.non.col);
+  const i=el('input');i.type='search';i.placeholder='Hledat číslo';i.setAttribute('aria-label','Hledat číslo');i.value=q;
+  i.oninput=()=>{q=i.value.trim().toLowerCase();renderTable();draw()};b.append(i);
+}
+function renderTable(){
+  const w=$('tw');w.textContent='';
+  const has=objs.length>0;$('exp').disabled=$('copy').disabled=!has;
+  if(!has){w.append(el('div','empty','Zatím není načtené žádné CSV.'));return}
+  const list=visible();
+  if(!list.length){w.append(el('div','empty','Výběru neodpovídá žádný objekt.'));return}
+  const t=el('table'),hr=el('tr'),th=el('thead');
+  for(const[k,l,n]of[['key','Číslo'],['n','Vrcholů',1],['win','Převládá'],['share','Podíl'],['cls','Třída',1]]){
+    const c=el('th',n?'n':''),x=el('button','',l+(sort.k===k?(sort.d>0?' ▲':' ▼'):''));
+    c.setAttribute('aria-sort',sort.k===k?(sort.d>0?'ascending':'descending'):'none');
+    x.onclick=()=>{sort=sort.k===k?{k,d:-sort.d}:{k,d:1};renderTable()};c.append(x);hr.append(c)}
+  th.append(hr);t.append(th);const tb=el('tbody');
+  for(const o of list){
+    const r=el('tr',o.key===selKey?'sel':'');r.tabIndex=0;r._k=o.key;
+    const a=el('td');a.append(el('b','',o.num));
+    const sub=cfg.grp==='id'?'ID '+o.ids[0]:o.ids.length>1?o.ids.length+' prvků':'';if(sub)a.append(el('span','id',sub));
+    const s=el('td'),sw=el('div','src'),d=el('span','dot');d.style.background=G[o.win].col;sw.append(d,G[o.win].name);s.append(sw);
+    const p=el('td'),sh=el('div','share');for(const k of KEYS)if(o.m[k]){const i=el('i');i.style.width=100*o.m[k]/o.tot+'%';i.style.background=G[k].col;sh.append(i)}
+    p.append(sh);if(o.cls!==null)p.append(el('span',isTight(o)?'tight':'id',pct(o.share)+(o.tie?' – shoda, horší třída':isTight(o)?' – těsně':'')));
+    const c=el('td','n'),cl=el('span','cls',o.cls===null?'–':o.cls);cl.style.background=G[o.win].col;c.append(cl);
+    r.append(a,el('td','n',o.n),s,p,c);
+    r.onclick=()=>select(o.key,true);r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(o.key,true)}};
+    tb.append(r)}
+  t.append(tb);w.append(t);
+}
+function render(){renderBar();renderTable();detail()}
+
+/* ---- mapa ---- */
+proj4.defs('KROVAK','+proj=krovak +lat_0=49.5 +lon_0=24.83333333333333 +alpha=30.28813972222222 +k=0.9999 +x_0=0 +y_0=0 +ellps=bessel +towgs84=570.8,85.7,462.8,4.998,1.587,5.261,3.56 +units=m +no_defs');
+const map=L.map('map',{preferCanvas:true,maxZoom:21}).setView([49.8,15.5],7);
+const tile=(n)=>L.tileLayer('https://ags.cuzk.gov.cz/arcgis1/rest/services/'+n+'/MapServer/tile/{z}/{y}/{x}',{maxNativeZoom:19,maxZoom:21,attribution:'© ČÚZK'});
+const base={'Základní mapa':tile('ZTM_WM'),'Ortofoto':tile('ORTOFOTO_WM')};
+base['Základní mapa'].addTo(map);
+const bm=L.control({position:'topright'});        // přepínač podkladu ve stylu tlačítek nástroje
+bm.onAdd=()=>{const d=L.DomUtil.create('div','basemap');d.setAttribute('role','group');d.setAttribute('aria-label','Podkladová mapa');
+  for(const n of Object.keys(base)){const b=L.DomUtil.create('button','',d);b.type='button';b.textContent=n;b.setAttribute('aria-pressed',map.hasLayer(base[n]));
+    b.onclick=()=>{for(const k in base)map.removeLayer(base[k]);base[n].addTo(map);for(const x of d.children)x.setAttribute('aria-pressed',x===b)}}
+  L.DomEvent.disableClickPropagation(d);return d};
+bm.addTo(map);L.control.scale({imperial:false,position:'bottomright'}).addTo(map);
+const lay=L.featureGroup().addTo(map),labs=L.layerGroup().addTo(map);
+function draw(){
+  lay.clearLayers();labs.clearLayers();
+  const vtx=document.querySelector('[name=mode]:checked').value==='vtx',lab=$('lab').checked;
+  const list=objs.filter(pass).sort((a,b)=>(a.key===selKey)-(b.key===selKey));
+  for(const o of list){
+    const sel=o.key===selKey,pick=e=>{L.DomEvent.stop(e);select(o.key,false)},tip=title(o)+' – třída '+(o.cls===null?'neurčena':o.cls);
+    for(const p of o.parts.values()){
+      const ll=p.map(v=>v.ll);
+      if(ll.length>1){
+        if(sel)L.polyline(ll,{color:'#4483fc',weight:13,opacity:.55,interactive:false}).addTo(lay);
+        L.polyline(ll,{color:'#fff',weight:vtx?4:7,opacity:.9,interactive:false}).addTo(lay);
+        L.polyline(ll,{color:vtx?'#5c6662':G[o.win].col,weight:vtx?2:4,dashArray:!vtx&&isTight(o)?'9 6':null}).on('click',pick).bindTooltip(tip,{sticky:true}).addTo(lay)}
+      if(vtx||ll.length===1)for(const v of p)L.circleMarker(v.ll,{radius:sel?6:4.5,color:'#fff',weight:1.2,fillColor:vtx?G[v.g].col:G[o.win].col,fillOpacity:1}).on('click',pick).bindTooltip(title(o)+' – '+v.src).addTo(lay);
+      if(lab)L.tooltip({permanent:true,direction:'center',className:'lbl'}).setLatLng(ll[Math.floor(ll.length/2)]).setContent(document.createTextNode(title(o)).textContent.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))).addTo(labs);
+    }}
+}
+function fit(o){const ll=(o?[...o.parts.values()].flat():rows).map(v=>v.ll);if(ll.length)map.fitBounds(L.latLngBounds(ll),{padding:[45,45],maxZoom:18})}
+function select(k,zoom){
+  selKey=k;for(const r of document.querySelectorAll('tbody tr'))r.classList.toggle('sel',r._k===k);
+  detail();draw();const o=objs.find(x=>x.key===k);if(!o)return;
+  if(zoom)fit(o);else{const r=[...document.querySelectorAll('tbody tr')].find(r=>r._k===k);if(r)r.scrollIntoView({block:'center'})}
+}
+function detail(){
+  const d=$('det'),o=objs.find(x=>x.key===selKey);d.hidden=!o;if(!o)return;d.textContent='';
+  const x=el('button','x','×');x.setAttribute('aria-label','Zavřít');x.onclick=()=>select(null);d.append(x);
+  d.append(el('h2','',title(o)+(o.cls===null?' – bez výšky':' – třída '+o.cls)));
+  const t=el('table');
+  for(const[s,v]of Object.entries(o.src).sort((a,b)=>b[1].n-a[1].n)){const r=el('tr'),a=el('td'),w=el('div','src'),i=el('span','dot');i.style.background=G[v.g].col;w.append(i,s);a.append(w);
+    r.append(a,el('td','n',v.n+' vrch.'),el('td','n',Math.round(v.len).toLocaleString('cs')+' m'));t.append(r)}
+  d.append(t);
+  if(o.ids.length>1)d.append(el('div','id','Složeno z '+o.ids.length+' prvků.'));
+}
+map.on('click',()=>{if(selKey!==null)select(null)});
+
+/* ---- výstup ---- */
+function table(){
+  const h=[numField,'trida_presnosti_vyska','prevlada','podil_pct','tesna_prevaha','vrcholu','zps','dmr_online','dmr_rastr','bez_vysky','prvek_id'];
+  return[h,...[...objs].sort(SORT.key).map(o=>[o.num,o.cls===null?'':o.cls,G[o.win].name,o.cls===null?'':Math.round(o.share*100),isTight(o)?'ano':'',o.n,o.cn.zps,o.cn.dmr,o.cn.ras,o.cn.non,o.ids.join(' ')])];
+}
+function say(t){$('msg').textContent=t;clearTimeout(say.t);say.t=setTimeout(()=>$('msg').textContent='',4000)}
+$('exp').onclick=()=>{
+  const s='﻿'+table().map(r=>r.map(v=>/[;"\n]/.test(v)?'"'+String(v).replace(/"/g,'""')+'"':v).join(';')).join('\r\n')+'\r\n';
+  const a=el('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/csv;charset=utf-8'}));a.download='trida_vysky_'+fileName.replace(/\.[^.]*$/,'').replace(/[^\p{L}\d_-]+/gu,'_')+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);say('Staženo: '+objs.length+' objektů');
+};
+$('copy').onclick=async()=>{
+  const s=table().map(r=>r.join('\t')).join('\n');
+  try{await navigator.clipboard.writeText(s)}catch(e){const t=el('textarea');t.value=s;document.body.append(t);t.select();document.execCommand('copy');t.remove()}
+  say('Zkopírováno: '+objs.length+' objektů');
+};
+
+/* ---- ovládání ---- */
+for(const k of KEYS){const s=$('c-'+k);for(const c of[1,2,3,4,5,9])s.add(new Option('třída '+c,c));s.value=cfg[k];s.onchange=()=>{cfg[k]=+s.value;save()}}
+for(const k of['by','grp']){$(k).value=cfg[k];$(k).onchange=()=>{cfg[k]=$(k).value;save()}}
+function save(){try{localStorage.setItem('trida-vysky',JSON.stringify(cfg))}catch(e){}filter='all';if(rows.length)compute()}
+$('noteb').onclick=()=>{$('grp').value=cfg.grp='id';save()};
+async function read(f){const b=await f.arrayBuffer();let t;try{t=new TextDecoder('utf-8',{fatal:true}).decode(b)}catch(e){t=new TextDecoder('windows-1250').decode(b)}load(t,f.name)}
+$('pick').onclick=()=>$('file').click();
+$('file').onchange=e=>{if(e.target.files[0])read(e.target.files[0]);e.target.value=''};
+$('paste').onclick=()=>{$('ta').value='';$('dlg').showModal()};
+$('dcancel').onclick=()=>$('dlg').close();
+$('dok').onclick=()=>{$('dlg').close();load($('ta').value,'vložený text')};
+for(const r of document.querySelectorAll('[name=mode],#lab'))r.onchange=draw;
+let dc=0;
+addEventListener('dragenter',e=>{e.preventDefault();dc++;document.body.classList.add('drag')});
+addEventListener('dragleave',()=>{if(--dc<=0){dc=0;document.body.classList.remove('drag')}});
+addEventListener('dragover',e=>e.preventDefault());
+addEventListener('drop',e=>{e.preventDefault();dc=0;document.body.classList.remove('drag');const f=e.dataTransfer.files[0];if(f)read(f)});
+</script>
+</body>
+</html>

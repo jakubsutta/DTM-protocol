@@ -1222,6 +1222,7 @@ h1.brand-title .brand-dot {
 .card.predani-tisk  { --c: #689f38; --bg: rgba(104, 159, 56, 0.10); }
 .card.jvf-validator { --c: #8b0000; --bg: rgba(139, 0, 0, 0.10); }
 .card.jvf-dui       { --c: #0f766e; --bg: rgba(15, 118, 110, 0.10); }
+.card.trida-vysky   { --c: #827717; --bg: rgba(130, 119, 23, 0.12); }
 
 .card.export        { --c: #d4cc30; --bg: rgba(212, 204, 48, 0.16); }
 .card.tabulky       { --c: #334155; --bg: rgba(51, 65, 85, 0.10); }
