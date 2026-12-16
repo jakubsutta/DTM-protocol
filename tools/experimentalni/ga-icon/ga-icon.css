@@ -1,7 +1,7 @@
 @font-face {
   font-family: "ga-icon";
-  src: url("ga-icon.woff2?20bd5614") format("woff2"),
-       url("ga-icon.woff?20bd5614") format("woff");
+  src: url("ga-icon.woff2?e6e0f9f9") format("woff2"),
+       url("ga-icon.woff?e6e0f9f9") format("woff");
   font-weight: normal;
   font-style: normal;
   font-display: block;
@@ -79,6 +79,7 @@
 .ga-icon-church::before { content: "\e9c9"; }
 .ga-icon-circle::before { content: "\e98c"; }
 .ga-icon-circle-selected::before { content: "\e98d"; }
+.ga-icon-circle-shape::before { content: "\e9fa"; }
 .ga-icon-clock::before { content: "\e964"; }
 .ga-icon-close::before { content: "\e98e"; }
 .ga-icon-cloud::before { content: "\e965"; }
@@ -132,6 +133,7 @@
 .ga-icon-flag-us::before { content: "\e9db"; }
 .ga-icon-folder-open::before { content: "\e920"; }
 .ga-icon-forest::before { content: "\e997"; }
+.ga-icon-free-draw-shape::before { content: "\e9fb"; }
 .ga-icon-fullscreen::before { content: "\e998"; }
 .ga-icon-gas::before { content: "\e9dc"; }
 .ga-icon-gift::before { content: "\e9dd"; }
@@ -154,6 +156,7 @@
 .ga-icon-layers::before { content: "\e929"; }
 .ga-icon-leaf::before { content: "\e9e2"; }
 .ga-icon-light-bulb::before { content: "\e92a"; }
+.ga-icon-line-shape::before { content: "\e9fc"; }
 .ga-icon-link::before { content: "\e92b"; }
 .ga-icon-list::before { content: "\e92c"; }
 .ga-icon-list-letters::before { content: "\e96f"; }
@@ -199,6 +202,7 @@
 .ga-icon-plus::before { content: "\e93c"; }
 .ga-icon-plus-circle::before { content: "\e93d"; }
 .ga-icon-police::before { content: "\e9e9"; }
+.ga-icon-polygon-shape::before { content: "\e9fd"; }
 .ga-icon-power::before { content: "\e973"; }
 .ga-icon-print::before { content: "\e93e"; }
 .ga-icon-push-pin::before { content: "\e93f"; }
@@ -236,6 +240,7 @@
 .ga-icon-square-edit::before { content: "\e94a"; }
 .ga-icon-square-empty::before { content: "\e9aa"; }
 .ga-icon-square-selected::before { content: "\e9ab"; }
+.ga-icon-square-shape::before { content: "\e9fe"; }
 .ga-icon-square-upload::before { content: "\e9ef"; }
 .ga-icon-star::before { content: "\e94b"; }
 .ga-icon-stats::before { content: "\e97d"; }
