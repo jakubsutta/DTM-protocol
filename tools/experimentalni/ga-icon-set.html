@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GISAdmin Icon set (ga-icon)</title>
 <link rel="icon" href="ga-icon-favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="ga-icon/ga-icon.css?v=1.3.0">
+<link rel="stylesheet" href="ga-icon/ga-icon.css?v=1.4.0">
 <style>
 /* ==========================================================================
    GISAdmin Icon set – náhled, ukázky a návod k fontu ga-icon
@@ -68,6 +68,9 @@ input[type=color]{width:34px;height:28px;padding:1px;border:1px solid var(--bd);
 .grid button[aria-pressed="true"]{border-color:var(--p);box-shadow:inset 0 0 0 1px var(--p)}
 .grid .ga-icon{font-size:var(--s,32px);color:var(--c,var(--fg));display:block;margin:0 auto 10px}
 .grid span{font-size:11.5px;overflow-wrap:anywhere;color:var(--muted)}
+.grid button{position:relative}
+.grid button.has-color::after{content:"";position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;
+  background:conic-gradient(#d7141a 0 33%,#ffce00 0 66%,#0055a4 0);opacity:.85}
 .empty{padding:30px;text-align:center;color:var(--muted)}
 
 .detail{position:sticky;top:78px}
@@ -168,7 +171,7 @@ td .ga-icon{font-size:18px;vertical-align:-3px;margin-right:4px}
       <div class="brand-logo"><i class="ga-icon ga-icon-layers" aria-hidden="true"></i></div>
       <div>
         <h1>GISAdmin Icon set <span class="badge">experimentální</span></h1>
-        <div class="sub">ga-icon · <span id="count">196</span> jednobarevných ikon jako font (jako Glyphicons / Font Awesome)</div>
+        <div class="sub">ga-icon · <span id="count">250</span> ikon jako font (jako Glyphicons / Font Awesome)</div>
       </div>
     </div>
     <nav class="tabs" role="tablist" aria-label="Části nástroje">
@@ -189,6 +192,7 @@ td .ga-icon{font-size:18px;vertical-align:-3px;margin-right:4px}
         <label>Hledat <input type="search" id="q" placeholder="např. vrstvy, layers, tisk…" autocomplete="off"></label>
         <label>Velikost <input type="range" id="s" min="14" max="72" value="32"> <span id="s-val">32 px</span></label>
         <label>Barva <input type="color" id="c" value="#334155"></label>
+        <label id="col-wrap" title="Ikony s barevnou variantou (vlajky) zobrazí v barvách"><input type="checkbox" id="col"> Barevné varianty</label>
         <button type="button" class="btn btn-sm" id="reset">Výchozí</button>
         <span class="status" id="msg" role="status">Klik na ikonu = detail a kopírování kódu.</span>
       </div>
@@ -204,6 +208,11 @@ td .ga-icon{font-size:18px;vertical-align:-3px;margin-right:4px}
       <div class="snip"><div class="snip-label">HTML</div><div class="code"><pre id="d-html"></pre></div></div>
       <div class="snip"><div class="snip-label">Tlačítko</div><div class="code"><pre id="d-btn"></pre></div></div>
       <div class="snip"><div class="snip-label">Třída / kód znaku</div><div class="code"><pre id="d-cls"></pre></div></div>
+      <div class="snip" id="d-color" hidden>
+        <div class="snip-label">Barevná varianta</div>
+        <div class="sizes" id="d-color-sizes"></div>
+        <div class="code"><pre id="d-color-html"></pre></div>
+      </div>
       <button type="button" class="btn btn-primary" id="d-use"><i class="ga-icon ga-icon-text" aria-hidden="true"></i>Vložit do ukázky v textu</button>
     </aside>
   </div>
@@ -213,7 +222,7 @@ td .ga-icon{font-size:18px;vertical-align:-3px;margin-right:4px}
 <section id="tab-ukazka" role="tabpanel" hidden>
   <div class="card-box">
     <h2>Ukázka v textu</h2>
-    <p class="lead">Napište text a ikony vkládejte zkratkou <code>:název:</code> (např. <code>:layers:</code>). Vpravo uvidíte výsledek i hotové HTML.</p>
+    <p class="lead">Napište text a ikony vkládejte zkratkou <code>:název:</code> (např. <code>:layers:</code>), barevnou variantu vlajky přes <code>:flag-cz+barva:</code>. Vpravo uvidíte výsledek i hotové HTML.</p>
     <div class="toolbar">
       <label>Styl
         <select id="t-style">
@@ -263,6 +272,11 @@ td .ga-icon{font-size:18px;vertical-align:-3px;margin-right:4px}
           <button title="Tisk"><i class="ga-icon ga-icon-print"></i></button>
         </div>
       </div></div>
+      <div class="ex"><div class="ex-title">Přepínač jazyka (barevné vlajky)</div><div class="ex-body">
+        <button class="bs-btn"><i class="ga-icon ga-icon-color ga-icon-flag-cz" aria-hidden="true"></i> Čeština</button>
+        <button class="bs-btn"><i class="ga-icon ga-icon-color ga-icon-flag-uk" aria-hidden="true"></i> English</button>
+        <button class="bs-btn"><i class="ga-icon ga-icon-color ga-icon-flag-ger" aria-hidden="true"></i> Deutsch</button>
+      </div></div>
       <div class="ex"><div class="ex-title">Upozornění</div><div class="ex-body">
         <div class="alert"><i class="ga-icon ga-icon-info-circle" aria-hidden="true"></i><span>Data katastru byla naposledy aktualizována 1. 12. 2026.</span></div>
       </div></div>
@@ -291,6 +305,7 @@ td .ga-icon{font-size:18px;vertical-align:-3px;margin-right:4px}
       <a href="#n-zaklad">2. Základní použití</a>
       <a href="#n-tlacitka">3. Tlačítka</a>
       <a href="#n-styl">4. Barva a velikost</a>
+      <a href="#n-barevne">4b. Barevné varianty</a>
       <a href="#n-js">5. JavaScript</a>
       <a href="#n-leaflet">6. Značka v Leafletu</a>
       <a href="#n-prechod">7. Přechod ze stávajících ikon</a>
@@ -351,6 +366,22 @@ td .ga-icon{font-size:18px;vertical-align:-3px;margin-right:4px}
         <div class="note">Doporučená velikost je 16–40 px. U výrazně větších ikon může být vidět mírně zvlněná hrana.</div>
       </section>
 
+      <section id="n-barevne">
+        <h2>4b. Barevné varianty (vlajky)</h2>
+        <p>Některé ikony (zatím vlajky) mají kromě jednobarevné podoby i <b>barevnou variantu</b>. Stačí přidat třídu <code>ga-icon-color</code>, název ikony zůstává stejný. V přehledu ikon je takové ikony poznáte podle barevné tečky.</p>
+        <div class="code"><pre data-code="color"></pre></div>
+        <p class="flag-demo">
+          <i class="ga-icon ga-icon-flag-cz ga-icon-2x"></i> <i class="ga-icon ga-icon-flag-uk ga-icon-2x"></i> <i class="ga-icon ga-icon-flag-ger ga-icon-2x"></i>
+          &nbsp;→&nbsp;
+          <i class="ga-icon ga-icon-color ga-icon-flag-cz ga-icon-2x"></i> <i class="ga-icon ga-icon-color ga-icon-flag-uk ga-icon-2x"></i> <i class="ga-icon ga-icon-color ga-icon-flag-ger ga-icon-2x"></i>
+        </p>
+        <ul>
+          <li>Velikost se mění stejně jako u ostatních ikon (<code>font-size</code>, <code>ga-icon-2x</code>…).</li>
+          <li>Barevná varianta má pevné barvy, vlastnost <code>color</code> na ni nepůsobí.</li>
+          <li>Obrázek je vložený přímo v <code>ga-icon.css</code>, nic dalšího se na server nenahrává.</li>
+        </ul>
+      </section>
+
       <section id="n-js">
         <h2>5. Změna ikony v JavaScriptu</h2>
         <div class="code"><pre data-code="js"></pre></div>
@@ -394,64 +425,84 @@ td .ga-icon{font-size:18px;vertical-align:-3px;margin-right:4px}
 
   /* ---------- Seznam ikon + české klíčové slovo pro hledání ---------- */
   const ICONS = {
-    '3d-circle':'3D, trojrozměrné zobrazení','adjust':'jas, úprava','ai-brain':'umělá inteligence, ai, mozek',
-    'ai-chat-gpt':'chatgpt, openai, ai','ai-claude':'claude, anthropic, ai','ai-gemini':'gemini, google ai, ai',
-    'airplane':'letadlo, letecké snímky','alarm':'budík, upomínka, termín','alert':'upozornění, varování, výstraha',
-    'anonymous':'anonym, neznámý uživatel','archive':'archiv, krabice, archivovat','arrow-down':'šipka dolů',
-    'arrow-left':'šipka vlevo','arrow-right':'šipka vpravo','arrow-up':'šipka nahoru','atomicon-dark':'logo atomicon',
-    'bell':'zvonek, oznámení, notifikace','bookmark':'záložka','bridge':'most','brightness-down':'jas snížit, ztmavit',
+    '3d-circle':'3D, trojrozměrné zobrazení','access-point':'přístupový bod, vysílač, signál','adjust':'jas, úprava',
+    'ai-brain':'umělá inteligence, ai, mozek','ai-chat-gpt':'chatgpt, openai, ai','ai-claude':'claude, anthropic, ai',
+    'ai-gemini':'gemini, google ai, ai','airplane':'letadlo, letecké snímky','alarm':'budík, upomínka, termín',
+    'alert':'upozornění, varování, výstraha','anonymous':'anonym, neznámý uživatel','archive':'archiv, krabice, archivovat',
+    'arrow-down':'šipka dolů','arrow-left':'šipka vlevo','arrow-right':'šipka vpravo','arrow-up':'šipka nahoru',
+    'atomicon-dark':'logo atomicon','beacon':'maják, výstražné světlo, siréna','bell':'zvonek, oznámení, notifikace',
+    'bicycle':'kolo, cyklistika, cyklostezka','bookmark':'záložka','bridge':'most','brightness-down':'jas snížit, ztmavit',
     'brightness-up':'jas zvýšit, zesvětlit','browser-chrome':'chrome, prohlížeč','browser-edge':'edge, prohlížeč',
-    'browser-firefox':'firefox, prohlížeč','browser-safari':'safari, prohlížeč','cadastre':'katastr, parcely',
-    'calculator':'kalkulačka, výpočet','calendar':'kalendář, datum','call':'telefon, volat, kontakt','camera':'kamera, foto',
-    'car':'auto, doprava','cart':'košík, nákup, objednávka','cd':'cd, disk, médium',
-    'certificate':'certifikát, osvědčení, ocenění','check':'ok, potvrdit, hotovo','chevron-down':'rozbalit, dolů',
-    'chevron-left':'zpět, vlevo','chevron-right':'další, vpravo','chevron-up':'sbalit, nahoru','circle':'kruh, přepínač vypnutý',
-    'circle-selected':'vybraný kruh, přepínač zapnutý','clock':'hodiny, čas','close':'zavřít, křížek, zrušit',
-    'cloud':'mrak, cloud, úložiště','cog':'nastavení, ozubené kolo','compass':'kompas, sever, orientace',
-    'contacts':'kontakty, adresář','contrast':'kontrast','cookie':'cookies, sušenka','copy':'kopírovat',
-    'credit-card':'platební karta, platba','cursor':'kurzor, výběr, ukazatel','cutlery':'příbor, restaurace, stravování',
-    'database':'databáze','direction':'směr, navigace','dock':'ukotvit dole, panel dole','dock-left':'ukotvit vlevo, panel vlevo',
+    'browser-firefox':'firefox, prohlížeč','browser-safari':'safari, prohlížeč','building':'budova, dům, úřad',
+    'bus':'autobus, mhd, zastávka','cadastre':'katastr, parcely','calculator':'kalkulačka, výpočet','calendar':'kalendář, datum',
+    'call':'telefon, volat, kontakt','camera':'kamera, foto','car':'auto, doprava','cart':'košík, nákup, objednávka',
+    'cd':'cd, disk, médium','certificate':'certifikát, osvědčení, ocenění','check':'ok, potvrdit, hotovo',
+    'chevron-down':'rozbalit, dolů','chevron-left':'zpět, vlevo','chevron-right':'další, vpravo','chevron-up':'sbalit, nahoru',
+    'church':'kostel, církev, kaple','circle':'kruh, přepínač vypnutý','circle-selected':'vybraný kruh, přepínač zapnutý',
+    'clock':'hodiny, čas','close':'zavřít, křížek, zrušit','cloud':'mrak, cloud, úložiště','cog':'nastavení, ozubené kolo',
+    'compass':'kompas, sever, orientace','contacts':'kontakty, adresář','contrast':'kontrast','cookie':'cookies, sušenka',
+    'copy':'kopírovat','copyright':'copyright, autorská práva','cord-electric':'elektrický kabel, zástrčka',
+    'cord-plug':'zástrčka, napájení','credit-card':'platební karta, platba','crop':'oříznout, výřez',
+    'cursor':'kurzor, výběr, ukazatel','cutlery':'příbor, restaurace, stravování','database':'databáze',
+    'direction':'směr, navigace','dock':'ukotvit dole, panel dole','dock-left':'ukotvit vlevo, panel vlevo',
     'dock-right':'ukotvit vpravo, panel vpravo','dock-top':'ukotvit nahoru, panel nahoře','document':'dokument',
-    'dot-circle':'bod, výběr','duplicate':'duplikovat, zdvojit','electricity':'elektřina, energie',
-    'elevation-up':'výška, převýšení','email':'e-mail, zavináč','envelope':'e-mail, obálka','export':'export, uložit',
-    'eye':'zobrazit, viditelné, náhled','eye-off':'skrýt, neviditelné, vypnout vrstvu','eyedropper':'kapátko, výběr barvy',
-    'file-script':'skript, soubor','file-text':'textový soubor','filter':'filtr, filtrovat','flag':'vlajka, značka',
-    'folder-open':'otevřít, složka','forest':'les, stromy, zeleň','fullscreen':'celá obrazovka, rozbalit','globe':'svět, web',
+    'dog':'pes, zvířata, psí výběh','dot-circle':'bod, výběr','duplicate':'duplikovat, zdvojit',
+    'electricity':'elektřina, energie','elevation-up':'výška, převýšení','email':'e-mail, zavináč','envelope':'e-mail, obálka',
+    'erase':'guma, vymazat','export':'export, uložit','eye':'zobrazit, viditelné, náhled',
+    'eye-off':'skrýt, neviditelné, vypnout vrstvu','eyedropper':'kapátko, výběr barvy','file-script':'skript, soubor',
+    'file-text':'textový soubor','filter':'filtr, filtrovat','firefighters':'hasiči, požární ochrana',
+    'fireworks':'ohňostroj, oslava, akce','flag':'vlajka, značka','flag-aut':'vlajka rakousko, rakouská, barevná',
+    'flag-cz':'vlajka česko, česká republika, čeština, barevná','flag-fra':'vlajka francie, francouzština, barevná',
+    'flag-ger':'vlajka německo, němčina, barevná','flag-hun':'vlajka maďarsko, maďarština, barevná',
+    'flag-pol':'vlajka polsko, polština, barevná','flag-sui':'vlajka švýcarsko, barevná',
+    'flag-svk':'vlajka slovensko, slovenština, barevná','flag-uk':'vlajka velká británie, angličtina, barevná',
+    'flag-us':'vlajka usa, spojené státy, angličtina, barevná','folder-open':'otevřít, složka','forest':'les, stromy, zeleň',
+    'fullscreen':'celá obrazovka, rozbalit','gas':'plyn, plynovod, plamen','gift':'dárek','globe':'svět, web',
     'google':'google, vyhledávač','handshake':'podání ruky, spolupráce, dohoda','hash':'mřížka, číslo, hashtag',
-    'heart':'srdce, oblíbené','history':'historie','home':'domů, výchozí','import':'import, načíst, stáhnout',
-    'info-circle':'informace','key':'klíč, přístup','lamp':'lampa, veřejné osvětlení','lasso':'laso, výběr oblasti',
-    'layers':'vrstvy','light-bulb':'žárovka, nápad, tip','link':'odkaz','list':'seznam',
-    'list-letters':'seznam s písmeny, abecední výčet','list-numbers':'číslovaný seznam','location-circle':'poloha, moje poloha',
-    'location-square':'lokalita na mapě, umístění','lock':'zámek, zamčeno, zamknout, zabezpečení',
-    'lock-open':'zámek otevřený, odemčeno, odemknout','logo-android':'android, mobil','logo-apple':'apple, iphone, mac',
-    'logo-facebook':'facebook, sociální síť','logo-linkedin':'linkedin, sociální síť','logo-microsoft':'microsoft, windows',
-    'logo-x':'x, twitter, sociální síť','logo-youtube':'youtube, video','magnet':'přichytávání, magnet',
+    'heart':'srdce, oblíbené','history':'historie','home':'domů, výchozí','home-flag':'domov, výchozí poloha, dům s vlajkou',
+    'hospital':'nemocnice, zdravotnictví, heliport','import':'import, načíst, stáhnout','inbox':'doručená pošta, schránka',
+    'info-circle':'informace','invert':'prohodit, výměna, obrátit','key':'klíč, přístup','lamp':'lampa, veřejné osvětlení',
+    'lasso':'laso, výběr oblasti','layers':'vrstvy','leaf':'list, zeleň, ekologie','light-bulb':'žárovka, nápad, tip',
+    'link':'odkaz','list':'seznam','list-letters':'seznam s písmeny, abecední výčet','list-numbers':'číslovaný seznam',
+    'location-circle':'poloha, moje poloha','location-square':'lokalita na mapě, umístění',
+    'lock':'zámek, zamčeno, zamknout, zabezpečení','lock-open':'zámek otevřený, odemčeno, odemknout',
+    'logo-android':'android, mobil','logo-apple':'apple, iphone, mac','logo-facebook':'facebook, sociální síť',
+    'logo-linkedin':'linkedin, sociální síť','logo-microsoft':'microsoft, windows','logo-x':'x, twitter, sociální síť',
+    'logo-youtube':'youtube, video','magnet':'přichytávání, magnet','map':'mapa, podkladová mapa','map-full':'mapa plná',
     'map-location':'mapa, lokalita','map-marker':'značka, špendlík','map-pin':'špendlík, bod','menu':'menu, hamburger, nabídka',
     'message':'zpráva, komentář','minus':'mínus, oddálit','minus-circle':'odebrat','mobile':'mobil, telefon, mobilní zařízení',
     'monitor':'monitor, počítač, obrazovka','moon':'měsíc, noc, tmavý režim','mountains':'hory, terén, dmr',
-    'move':'přesunout, posun','no-symbol':'zakázáno, zákaz, nedostupné','paperclip':'příloha','parking':'parkování',
-    'paste':'vložit','pencil':'upravit, tužka, editace','percent':'procenta','photo-camera':'fotoaparát, fotodokumentace',
-    'picture':'obrázek','plus':'plus, přiblížit, přidat','plus-circle':'přidat','power':'vypnout, zapnout, napájení',
-    'print':'tisk','push-pin':'připíchnout, špendlík','question-circle':'nápověda, otázka','radio':'rádio, vysílač',
-    'redo':'znovu, krok vpřed','refresh':'obnovit, načítání','reply':'odpovědět, zpět','reply-all':'odpovědět všem',
-    'resize':'změnit velikost, zvětšit','resize-horizontal':'změnit šířku, roztáhnout','road':'silnice, komunikace',
-    'robot':'robot, automat, ai','rotate':'otočit, rotace','route':'trasa, cesta z A do B','ruler':'měření, pravítko',
+    'move':'přesunout, posun','music':'hudba, nota','neighborhood':'sousedství, čtvrť, zástavba',
+    'no-symbol':'zakázáno, zákaz, nedostupné','number':'číslo, číslování, popisné číslo','paperclip':'příloha',
+    'park':'park, zeleň, lavička','parking':'parkování','paste':'vložit','pencil':'upravit, tužka, editace','percent':'procenta',
+    'photo-camera':'fotoaparát, fotodokumentace','picture':'obrázek','plus':'plus, přiblížit, přidat','plus-circle':'přidat',
+    'police':'policie, městská policie, odznak','power':'vypnout, zapnout, napájení','print':'tisk',
+    'push-pin':'připíchnout, špendlík','question-circle':'nápověda, otázka','radio':'rádio, vysílač',
+    'receipt':'účtenka, doklad, faktura','redo':'znovu, krok vpřed','refresh':'obnovit, načítání','reply':'odpovědět, zpět',
+    'reply-all':'odpovědět všem','resize':'změnit velikost, zvětšit','resize-horizontal':'změnit šířku, roztáhnout',
+    'retweet':'opakovat, sdílet znovu, cyklus','road':'silnice, komunikace','robot':'robot, automat, ai',
+    'rotate':'otočit, rotace','route':'trasa, cesta z A do B','ruler':'měření, pravítko',
     'sad-basic':'smutný smajlík, nespokojenost','satellite':'satelit, ortofoto','save':'uložit, stáhnout',
-    'scissors':'nůžky, vyjmout, rozdělit','search':'hledat, lupa','settings':'nastavení','sewage':'kanalizace','share':'sdílet',
-    'sidebar-left':'levý panel','sidebar-right':'pravý panel','sign-right':'rozcestník, značka',
-    'smile-basic':'smajlík, spokojenost','sort':'řadit, seřadit','square-edit':'upravit',
-    'square-empty':'prázdný čtverec, nezaškrtnuto','square-selected':'zaškrtnuto, vybraný čtverec','star':'hvězda, oblíbené',
-    'stats':'graf, statistika, vývoj','stats-bars':'sloupcový graf, statistika','step-back':'krok zpět',
+    'scissors':'nůžky, vyjmout, rozdělit','search':'hledat, lupa','security-camera':'kamera, kamerový systém, dohled',
+    'settings':'nastavení','sewage':'kanalizace','share':'sdílet','sidebar-left':'levý panel','sidebar-right':'pravý panel',
+    'sign-right':'rozcestník, značka','smile-basic':'smajlík, spokojenost','snowflake':'sněhová vločka, zima, zimní údržba',
+    'sort':'řadit, seřadit','square-download':'stáhnout, import','square-edit':'upravit',
+    'square-empty':'prázdný čtverec, nezaškrtnuto','square-selected':'zaškrtnuto, vybraný čtverec',
+    'square-upload':'nahrát, export','star':'hvězda, oblíbené','stats':'graf, statistika, vývoj',
+    'stats-bars':'sloupcový graf, statistika','statue':'socha, památka, pomník','step-back':'krok zpět',
     'step-forward':'krok vpřed','streetview':'street view, panorama','sun':'slunce, den, světlý režim',
     'superscript':'horní index, mocnina','switch':'přepnout, prohodit, výměna','sync':'synchronizace, synchronizovat',
     'table':'tabulka, atributy','tag':'štítek','tags':'štítky','terminal':'terminál, konzole, příkazová řádka',
     'text':'text, popisek','thumb-up':'palec nahoru, líbí se','thumbnails':'dlaždice, náhledy, mřížka',
-    'times':'zavřít, zrušit, křížek','traffic-lights':'semafor, světelná signalizace','trash':'smazat, koš',
-    'trash-full':'koš plný, smazat vše','tree-conifer':'jehličnan, strom, smrk','tree-leafy':'strom, zeleň','undo':'zpět, vrátit',
-    'user':'uživatel','users':'uživatelé, skupina','verified':'ověřeno, schváleno','vertex-circle':'kružnice, body kružnice',
-    'vertex-line':'linie, lomové body','vertex-line-curved':'křivka, oblouk','vertex-path':'cesta, polygon',
+    'times':'zavřít, zrušit, křížek','traffic-lights':'semafor, světelná signalizace','train':'vlak, železnice, nádraží',
+    'trash':'smazat, koš','trash-full':'koš plný, smazat vše','tree-conifer':'jehličnan, strom, smrk','tree-leafy':'strom, zeleň',
+    'truck':'nákladní auto, odvoz odpadu, svoz','tv':'televize, obrazovka','undo':'zpět, vrátit','user':'uživatel',
+    'user-female':'uživatelka, žena','user-minus':'odebrat uživatele','user-plus':'přidat uživatele','users':'uživatelé, skupina',
+    'verified':'ověřeno, schváleno','vertex-circle':'kružnice, body kružnice','vertex-line':'linie, lomové body',
+    'vertex-line-curved':'křivka, oblouk','vertex-path':'cesta, polygon',
     'vertex-path-edit':'upravit lomové body, editace geometrie','water-glass':'voda, pitná voda','water-pipe':'vodovod, potrubí',
-    'world-west':'svět, glóbus, západní polokoule'
+    'wifi':'wifi, bezdrátová síť, internet','wind-power':'větrná elektrárna, energie',
+    'world-west':'svět, glóbus, západní polokoule','wrench':'klíč, nářadí, údržba, oprava'
   };
   const NAMES = Object.keys(ICONS);
   const $ = id => document.getElementById(id);
@@ -508,6 +559,26 @@ td .ga-icon{font-size:18px;vertical-align:-3px;margin-right:4px}
   const btns = [...grid.children];
   const searchIdx = btns.map(b => norm(b.dataset.n + ' ' + ICONS[b.dataset.n]));
 
+  // ikony s barevnou variantou se zjistí přímo z ga-icon.css (pravidla .ga-icon-color.ga-icon-<název>)
+  const COLOR = new Set();
+  for (const sh of document.styleSheets) {
+    let rules; try { rules = sh.cssRules; } catch { continue; }
+    for (const r of rules) {
+      const m = /^\.ga-icon-color\.ga-icon-([a-z0-9-]+)$/.exec(r.selectorText || '');
+      if (m) COLOR.add(m[1]);
+    }
+  }
+  $('col-wrap').hidden = !COLOR.size;
+  btns.forEach(b => { if (COLOR.has(b.dataset.n)) { b.classList.add('has-color'); b.title += ' · má barevnou variantu'; } });
+  const useColor = n => $('col').checked && COLOR.has(n);
+  const iconHtmlC = (n, aria, color) => color
+    ? '<i class="ga-icon ga-icon-color ga-icon-' + n + '"' + (aria ? ' aria-hidden="true"' : '') + '></i>'
+    : iconHtml(n, aria);
+  $('col').addEventListener('change', () => {
+    btns.forEach(b => b.querySelector('.ga-icon').classList.toggle('ga-icon-color', useColor(b.dataset.n)));
+    selectIcon(current);
+  });
+
   $('q').addEventListener('input', e => {
     const q = norm(e.target.value.trim());
     let shown = 0;
@@ -527,7 +598,7 @@ td .ga-icon{font-size:18px;vertical-align:-3px;margin-right:4px}
   function selectIcon(n) {
     current = n;
     btns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.n === n)));
-    $('d-big').className = 'ga-icon ga-icon-' + n;
+    $('d-big').className = 'ga-icon ga-icon-' + n + (useColor(n) ? ' ga-icon-color' : '');
     $('d-name').textContent = 'ga-icon-' + n;
     $('d-kw').textContent = ICONS[n];
     $('d-sizes').innerHTML = [16, 20, 24, 32, 40].map(px =>
@@ -537,11 +608,18 @@ td .ga-icon{font-size:18px;vertical-align:-3px;margin-right:4px}
     const cp = getComputedStyle($('d-big'), '::before').content.replace(/"/g, '');
     const code = cp && cp !== 'none' ? 'U+' + cp.codePointAt(0).toString(16).toUpperCase() : '';
     $('d-cls').textContent = '.ga-icon-' + n + (code ? '   /* ' + code + ' */' : '');
+    const hasC = COLOR.has(n);
+    $('d-color').hidden = !hasC;
+    if (hasC) {
+      $('d-color-sizes').innerHTML = [16, 20, 24, 32, 40].map(px =>
+        '<figure><i class="ga-icon ga-icon-color ga-icon-' + n + '" style="font-size:' + px + 'px" aria-hidden="true"></i><figcaption>' + px + '</figcaption></figure>').join('');
+      $('d-color-html').textContent = iconHtmlC(n, false, true);
+    }
   }
   grid.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     selectIcon(b.dataset.n);
-    const html = iconHtml(b.dataset.n, false);
+    const html = iconHtmlC(b.dataset.n, false, useColor(b.dataset.n));
     copyText(html);
     $('msg').textContent = 'Zkopírováno: ' + html;
     $('msg').classList.add('ok');
@@ -557,7 +635,8 @@ td .ga-icon{font-size:18px;vertical-align:-3px;margin-right:4px}
               'Hotovou mapu uložte :export: nebo vytiskněte :print:.';
   const NAMESET = new Set(NAMES);
   function renderLine(line) {
-    return esc(line).replace(/:([a-z0-9-]+):/g, (m, n) => NAMESET.has(n) ? iconHtml(n, true) : m);
+    return esc(line).replace(/:([a-z0-9-]+)(\+barva)?:/g, (m, n, c) =>
+      NAMESET.has(n) ? iconHtmlC(n, true, !!c && COLOR.has(n)) : m);
   }
   function renderDemo() {
     const style = $('t-style').value;
@@ -620,6 +699,7 @@ td .ga-icon{font-size:18px;vertical-align:-3px;margin-right:4px}
     basic: '<i class="ga-icon ga-icon-ruler"></i>',
     buttons: '<button class="btn btn-default">\n  <i class="ga-icon ga-icon-print" aria-hidden="true"></i> Tisk\n</button>\n\n<!-- bez textu: doplňte title a aria-label -->\n<button class="btn btn-default" title="Měření" aria-label="Měření">\n  <i class="ga-icon ga-icon-ruler" aria-hidden="true"></i>\n</button>',
     css: '.toolbar .ga-icon         { font-size: 20px; color: #333; }\n.toolbar .active .ga-icon { color: #0077cc; }',
+    color: '<!-- jednobarevná (přebírá color) -->\n<i class="ga-icon ga-icon-flag-cz"></i>\n\n<!-- barevná varianta -->\n<i class="ga-icon ga-icon-color ga-icon-flag-cz"></i>\n\n<!-- např. přepínač jazyka -->\n<a href="?lang=en"><i class="ga-icon ga-icon-color ga-icon-flag-uk" aria-hidden="true"></i> English</a>',
     js: "const icon = document.querySelector('#layers-btn .ga-icon');\nicon.classList.replace('ga-icon-chevron-down', 'ga-icon-chevron-up');",
     leaflet: "const icon = L.divIcon({\n  className: '',          // vypne výchozí bílý čtverec\n  html: '<i class=\"ga-icon ga-icon-map-marker\" style=\"display:block;font-size:32px;color:#c0392b\"></i>',\n  iconSize: [32, 32],\n  iconAnchor: [16, 29]    // špička značky\n});\nL.marker([49.8, 15.5], { icon }).addTo(map);",
     img: '<!-- dříve -->\n<img src="icons/layers.png" width="20">\n\n<!-- nově -->\n<i class="ga-icon ga-icon-layers" style="font-size:20px"></i>'

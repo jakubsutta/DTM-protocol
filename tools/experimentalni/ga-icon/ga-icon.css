@@ -1,7 +1,7 @@
 @font-face {
   font-family: "ga-icon";
-  src: url("ga-icon.woff2?dba48dac") format("woff2"),
-       url("ga-icon.woff?dba48dac") format("woff");
+  src: url("ga-icon.woff2?20bd5614") format("woff2"),
+       url("ga-icon.woff?20bd5614") format("woff");
   font-weight: normal;
   font-style: normal;
   font-display: block;
@@ -33,6 +33,7 @@
 @keyframes ga-icon-spin { to { transform: rotate(360deg); } }
 
 .ga-icon-3d-circle::before { content: "\e95c"; }
+.ga-icon-access-point::before { content: "\e9c4"; }
 .ga-icon-adjust::before { content: "\e900"; }
 .ga-icon-ai-brain::before { content: "\e9b4"; }
 .ga-icon-ai-chat-gpt::before { content: "\e9b5"; }
@@ -48,7 +49,9 @@
 .ga-icon-arrow-right::before { content: "\e904"; }
 .ga-icon-arrow-up::before { content: "\e905"; }
 .ga-icon-atomicon-dark::before { content: "\e906"; }
+.ga-icon-beacon::before { content: "\e9c5"; }
 .ga-icon-bell::before { content: "\e95e"; }
+.ga-icon-bicycle::before { content: "\e9c6"; }
 .ga-icon-bookmark::before { content: "\e907"; }
 .ga-icon-bridge::before { content: "\e908"; }
 .ga-icon-brightness-down::before { content: "\e95f"; }
@@ -57,6 +60,8 @@
 .ga-icon-browser-edge::before { content: "\e9b9"; }
 .ga-icon-browser-firefox::before { content: "\e9ba"; }
 .ga-icon-browser-safari::before { content: "\e9bb"; }
+.ga-icon-building::before { content: "\e9c7"; }
+.ga-icon-bus::before { content: "\e9c8"; }
 .ga-icon-cadastre::before { content: "\e909"; }
 .ga-icon-calculator::before { content: "\e98a"; }
 .ga-icon-calendar::before { content: "\e90a"; }
@@ -71,6 +76,7 @@
 .ga-icon-chevron-left::before { content: "\e90f"; }
 .ga-icon-chevron-right::before { content: "\e910"; }
 .ga-icon-chevron-up::before { content: "\e911"; }
+.ga-icon-church::before { content: "\e9c9"; }
 .ga-icon-circle::before { content: "\e98c"; }
 .ga-icon-circle-selected::before { content: "\e98d"; }
 .ga-icon-clock::before { content: "\e964"; }
@@ -82,7 +88,11 @@
 .ga-icon-contrast::before { content: "\e913"; }
 .ga-icon-cookie::before { content: "\e98f"; }
 .ga-icon-copy::before { content: "\e914"; }
+.ga-icon-copyright::before { content: "\e9ca"; }
+.ga-icon-cord-electric::before { content: "\e9cb"; }
+.ga-icon-cord-plug::before { content: "\e9cc"; }
 .ga-icon-credit-card::before { content: "\e968"; }
+.ga-icon-crop::before { content: "\e9cd"; }
 .ga-icon-cursor::before { content: "\e969"; }
 .ga-icon-cutlery::before { content: "\e96a"; }
 .ga-icon-database::before { content: "\e915"; }
@@ -92,12 +102,14 @@
 .ga-icon-dock-right::before { content: "\e992"; }
 .ga-icon-dock-top::before { content: "\e993"; }
 .ga-icon-document::before { content: "\e917"; }
+.ga-icon-dog::before { content: "\e9ce"; }
 .ga-icon-dot-circle::before { content: "\e918"; }
 .ga-icon-duplicate::before { content: "\e96b"; }
 .ga-icon-electricity::before { content: "\e919"; }
 .ga-icon-elevation-up::before { content: "\e91a"; }
 .ga-icon-email::before { content: "\e994"; }
 .ga-icon-envelope::before { content: "\e91b"; }
+.ga-icon-erase::before { content: "\e9cf"; }
 .ga-icon-export::before { content: "\e91c"; }
 .ga-icon-eye::before { content: "\e995"; }
 .ga-icon-eye-off::before { content: "\e996"; }
@@ -105,10 +117,24 @@
 .ga-icon-file-script::before { content: "\e91d"; }
 .ga-icon-file-text::before { content: "\e91e"; }
 .ga-icon-filter::before { content: "\e96d"; }
+.ga-icon-firefighters::before { content: "\e9d0"; }
+.ga-icon-fireworks::before { content: "\e9d1"; }
 .ga-icon-flag::before { content: "\e91f"; }
+.ga-icon-flag-aut::before { content: "\e9d2"; }
+.ga-icon-flag-cz::before { content: "\e9d3"; }
+.ga-icon-flag-fra::before { content: "\e9d4"; }
+.ga-icon-flag-ger::before { content: "\e9d5"; }
+.ga-icon-flag-hun::before { content: "\e9d6"; }
+.ga-icon-flag-pol::before { content: "\e9d7"; }
+.ga-icon-flag-sui::before { content: "\e9d8"; }
+.ga-icon-flag-svk::before { content: "\e9d9"; }
+.ga-icon-flag-uk::before { content: "\e9da"; }
+.ga-icon-flag-us::before { content: "\e9db"; }
 .ga-icon-folder-open::before { content: "\e920"; }
 .ga-icon-forest::before { content: "\e997"; }
 .ga-icon-fullscreen::before { content: "\e998"; }
+.ga-icon-gas::before { content: "\e9dc"; }
+.ga-icon-gift::before { content: "\e9dd"; }
 .ga-icon-globe::before { content: "\e921"; }
 .ga-icon-google::before { content: "\e9bc"; }
 .ga-icon-handshake::before { content: "\e96e"; }
@@ -116,12 +142,17 @@
 .ga-icon-heart::before { content: "\e922"; }
 .ga-icon-history::before { content: "\e923"; }
 .ga-icon-home::before { content: "\e924"; }
+.ga-icon-home-flag::before { content: "\e9de"; }
+.ga-icon-hospital::before { content: "\e9df"; }
 .ga-icon-import::before { content: "\e925"; }
+.ga-icon-inbox::before { content: "\e9e0"; }
 .ga-icon-info-circle::before { content: "\e926"; }
+.ga-icon-invert::before { content: "\e9e1"; }
 .ga-icon-key::before { content: "\e927"; }
 .ga-icon-lamp::before { content: "\e928"; }
 .ga-icon-lasso::before { content: "\e99a"; }
 .ga-icon-layers::before { content: "\e929"; }
+.ga-icon-leaf::before { content: "\e9e2"; }
 .ga-icon-light-bulb::before { content: "\e92a"; }
 .ga-icon-link::before { content: "\e92b"; }
 .ga-icon-list::before { content: "\e92c"; }
@@ -139,6 +170,8 @@
 .ga-icon-logo-x::before { content: "\e9c2"; }
 .ga-icon-logo-youtube::before { content: "\e9c3"; }
 .ga-icon-magnet::before { content: "\e92e"; }
+.ga-icon-map::before { content: "\e9e3"; }
+.ga-icon-map-full::before { content: "\e9e4"; }
 .ga-icon-map-location::before { content: "\e92f"; }
 .ga-icon-map-marker::before { content: "\e930"; }
 .ga-icon-map-pin::before { content: "\e931"; }
@@ -151,8 +184,12 @@
 .ga-icon-moon::before { content: "\e972"; }
 .ga-icon-mountains::before { content: "\e935"; }
 .ga-icon-move::before { content: "\e9a0"; }
+.ga-icon-music::before { content: "\e9e5"; }
+.ga-icon-neighborhood::before { content: "\e9e6"; }
 .ga-icon-no-symbol::before { content: "\e9a1"; }
+.ga-icon-number::before { content: "\e9e7"; }
 .ga-icon-paperclip::before { content: "\e936"; }
+.ga-icon-park::before { content: "\e9e8"; }
 .ga-icon-parking::before { content: "\e937"; }
 .ga-icon-paste::before { content: "\e938"; }
 .ga-icon-pencil::before { content: "\e939"; }
@@ -161,17 +198,20 @@
 .ga-icon-picture::before { content: "\e93b"; }
 .ga-icon-plus::before { content: "\e93c"; }
 .ga-icon-plus-circle::before { content: "\e93d"; }
+.ga-icon-police::before { content: "\e9e9"; }
 .ga-icon-power::before { content: "\e973"; }
 .ga-icon-print::before { content: "\e93e"; }
 .ga-icon-push-pin::before { content: "\e93f"; }
 .ga-icon-question-circle::before { content: "\e940"; }
 .ga-icon-radio::before { content: "\e941"; }
+.ga-icon-receipt::before { content: "\e9ea"; }
 .ga-icon-redo::before { content: "\e9a3"; }
 .ga-icon-refresh::before { content: "\e942"; }
 .ga-icon-reply::before { content: "\e974"; }
 .ga-icon-reply-all::before { content: "\e975"; }
 .ga-icon-resize::before { content: "\e9a4"; }
 .ga-icon-resize-horizontal::before { content: "\e976"; }
+.ga-icon-retweet::before { content: "\e9eb"; }
 .ga-icon-road::before { content: "\e943"; }
 .ga-icon-robot::before { content: "\e9a5"; }
 .ga-icon-rotate::before { content: "\e9a6"; }
@@ -182,6 +222,7 @@
 .ga-icon-save::before { content: "\e9a8"; }
 .ga-icon-scissors::before { content: "\e978"; }
 .ga-icon-search::before { content: "\e946"; }
+.ga-icon-security-camera::before { content: "\e9ec"; }
 .ga-icon-settings::before { content: "\e947"; }
 .ga-icon-sewage::before { content: "\e948"; }
 .ga-icon-share::before { content: "\e9a9"; }
@@ -189,13 +230,17 @@
 .ga-icon-sidebar-right::before { content: "\e97a"; }
 .ga-icon-sign-right::before { content: "\e949"; }
 .ga-icon-smile-basic::before { content: "\e97b"; }
+.ga-icon-snowflake::before { content: "\e9ed"; }
 .ga-icon-sort::before { content: "\e97c"; }
+.ga-icon-square-download::before { content: "\e9ee"; }
 .ga-icon-square-edit::before { content: "\e94a"; }
 .ga-icon-square-empty::before { content: "\e9aa"; }
 .ga-icon-square-selected::before { content: "\e9ab"; }
+.ga-icon-square-upload::before { content: "\e9ef"; }
 .ga-icon-star::before { content: "\e94b"; }
 .ga-icon-stats::before { content: "\e97d"; }
 .ga-icon-stats-bars::before { content: "\e97e"; }
+.ga-icon-statue::before { content: "\e9f0"; }
 .ga-icon-step-back::before { content: "\e9ac"; }
 .ga-icon-step-forward::before { content: "\e9ad"; }
 .ga-icon-streetview::before { content: "\e94c"; }
@@ -212,12 +257,18 @@
 .ga-icon-thumbnails::before { content: "\e983"; }
 .ga-icon-times::before { content: "\e951"; }
 .ga-icon-traffic-lights::before { content: "\e984"; }
+.ga-icon-train::before { content: "\e9f1"; }
 .ga-icon-trash::before { content: "\e952"; }
 .ga-icon-trash-full::before { content: "\e953"; }
 .ga-icon-tree-conifer::before { content: "\e9b0"; }
 .ga-icon-tree-leafy::before { content: "\e954"; }
+.ga-icon-truck::before { content: "\e9f2"; }
+.ga-icon-tv::before { content: "\e9f3"; }
 .ga-icon-undo::before { content: "\e9b1"; }
 .ga-icon-user::before { content: "\e955"; }
+.ga-icon-user-female::before { content: "\e9f4"; }
+.ga-icon-user-minus::before { content: "\e9f5"; }
+.ga-icon-user-plus::before { content: "\e9f6"; }
 .ga-icon-users::before { content: "\e956"; }
 .ga-icon-verified::before { content: "\e985"; }
 .ga-icon-vertex-circle::before { content: "\e9b2"; }
@@ -227,4 +278,29 @@
 .ga-icon-vertex-path-edit::before { content: "\e9b3"; }
 .ga-icon-water-glass::before { content: "\e95a"; }
 .ga-icon-water-pipe::before { content: "\e95b"; }
+.ga-icon-wifi::before { content: "\e9f7"; }
+.ga-icon-wind-power::before { content: "\e9f8"; }
 .ga-icon-world-west::before { content: "\e986"; }
+.ga-icon-wrench::before { content: "\e9f9"; }
+
+/* Barevné varianty: přidejte třídu ga-icon-color */
+.ga-icon-color.ga-icon-flag-aut::before,
+.ga-icon-color.ga-icon-flag-cz::before,
+.ga-icon-color.ga-icon-flag-fra::before,
+.ga-icon-color.ga-icon-flag-ger::before,
+.ga-icon-color.ga-icon-flag-hun::before,
+.ga-icon-color.ga-icon-flag-pol::before,
+.ga-icon-color.ga-icon-flag-sui::before,
+.ga-icon-color.ga-icon-flag-svk::before,
+.ga-icon-color.ga-icon-flag-uk::before,
+.ga-icon-color.ga-icon-flag-us::before { visibility: hidden; }
+.ga-icon-color.ga-icon-flag-aut { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height='24'%3E%3Cdefs%3E%3CclipPath id='c'%3E%3Crect x='2' y='5.3' width='20' height='13.4' rx='1.4'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg clip-path='url(%23c)'%3E%3Crect x='2' y='5.3' width='20' height='4.477' fill='%23c8102e'/%3E%3Crect x='2' y='9.767' width='20' height='4.477' fill='%23ffffff'/%3E%3Crect x='2' y='14.233' width='20' height='4.467' fill='%23c8102e'/%3E%3C/g%3E%3Crect x='2.15' y='5.45' width='19.7' height='13.1' rx='1.25' fill='none' stroke='%23000000' stroke-opacity='.18' stroke-width='.3'/%3E%3C/svg%3E") center / contain no-repeat; }
+.ga-icon-color.ga-icon-flag-cz { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height='24'%3E%3Cdefs%3E%3CclipPath id='c'%3E%3Crect x='2' y='5.3' width='20' height='13.4' rx='1.4'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg clip-path='url(%23c)'%3E%3Crect x='2' y='5.3' width='20' height='6.7' fill='%23ffffff'/%3E%3Crect x='2' y='12' width='20' height='6.7' fill='%23d7141a'/%3E%3Cpath d='M2 5.3L12 12L2 18.7Z' fill='%2311457e'/%3E%3C/g%3E%3Crect x='2.15' y='5.45' width='19.7' height='13.1' rx='1.25' fill='none' stroke='%23000000' stroke-opacity='.18' stroke-width='.3'/%3E%3C/svg%3E") center / contain no-repeat; }
+.ga-icon-color.ga-icon-flag-fra { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height='24'%3E%3Cdefs%3E%3CclipPath id='c'%3E%3Crect x='2' y='5.3' width='20' height='13.4' rx='1.4'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg clip-path='url(%23c)'%3E%3Crect x='2' y='5.3' width='6.677' height='13.4' fill='%230055a4'/%3E%3Crect x='8.667' y='5.3' width='6.677' height='13.4' fill='%23ffffff'/%3E%3Crect x='15.333' y='5.3' width='6.667' height='13.4' fill='%23ef4135'/%3E%3C/g%3E%3Crect x='2.15' y='5.45' width='19.7' height='13.1' rx='1.25' fill='none' stroke='%23000000' stroke-opacity='.18' stroke-width='.3'/%3E%3C/svg%3E") center / contain no-repeat; }
+.ga-icon-color.ga-icon-flag-ger { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height='24'%3E%3Cdefs%3E%3CclipPath id='c'%3E%3Crect x='2' y='5.3' width='20' height='13.4' rx='1.4'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg clip-path='url(%23c)'%3E%3Crect x='2' y='5.3' width='20' height='4.477' fill='%23000000'/%3E%3Crect x='2' y='9.767' width='20' height='4.477' fill='%23dd0000'/%3E%3Crect x='2' y='14.233' width='20' height='4.467' fill='%23ffce00'/%3E%3C/g%3E%3Crect x='2.15' y='5.45' width='19.7' height='13.1' rx='1.25' fill='none' stroke='%23000000' stroke-opacity='.18' stroke-width='.3'/%3E%3C/svg%3E") center / contain no-repeat; }
+.ga-icon-color.ga-icon-flag-hun { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height='24'%3E%3Cdefs%3E%3CclipPath id='c'%3E%3Crect x='2' y='5.3' width='20' height='13.4' rx='1.4'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg clip-path='url(%23c)'%3E%3Crect x='2' y='5.3' width='20' height='4.477' fill='%23cd2a3e'/%3E%3Crect x='2' y='9.767' width='20' height='4.477' fill='%23ffffff'/%3E%3Crect x='2' y='14.233' width='20' height='4.467' fill='%23436f4d'/%3E%3C/g%3E%3Crect x='2.15' y='5.45' width='19.7' height='13.1' rx='1.25' fill='none' stroke='%23000000' stroke-opacity='.18' stroke-width='.3'/%3E%3C/svg%3E") center / contain no-repeat; }
+.ga-icon-color.ga-icon-flag-pol { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height='24'%3E%3Cdefs%3E%3CclipPath id='c'%3E%3Crect x='2' y='5.3' width='20' height='13.4' rx='1.4'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg clip-path='url(%23c)'%3E%3Crect x='2' y='5.3' width='20' height='6.71' fill='%23ffffff'/%3E%3Crect x='2' y='12' width='20' height='6.7' fill='%23dc143c'/%3E%3C/g%3E%3Crect x='2.15' y='5.45' width='19.7' height='13.1' rx='1.25' fill='none' stroke='%23000000' stroke-opacity='.18' stroke-width='.3'/%3E%3C/svg%3E") center / contain no-repeat; }
+.ga-icon-color.ga-icon-flag-sui { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height='24'%3E%3Cdefs%3E%3CclipPath id='c'%3E%3Crect x='2' y='5.3' width='20' height='13.4' rx='1.4'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg clip-path='url(%23c)'%3E%3Crect x='2' y='5.3' width='20' height='13.4' fill='%23da291c'/%3E%3Crect x='10.7' y='8' width='2.6' height='8' fill='%23ffffff'/%3E%3Crect x='8' y='10.7' width='8' height='2.6' fill='%23ffffff'/%3E%3C/g%3E%3Crect x='2.15' y='5.45' width='19.7' height='13.1' rx='1.25' fill='none' stroke='%23000000' stroke-opacity='.18' stroke-width='.3'/%3E%3C/svg%3E") center / contain no-repeat; }
+.ga-icon-color.ga-icon-flag-svk { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height='24'%3E%3Cdefs%3E%3CclipPath id='c'%3E%3Crect x='2' y='5.3' width='20' height='13.4' rx='1.4'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg clip-path='url(%23c)'%3E%3Crect x='2' y='5.3' width='20' height='4.477' fill='%23ffffff'/%3E%3Crect x='2' y='9.767' width='20' height='4.477' fill='%230b4ea2'/%3E%3Crect x='2' y='14.233' width='20' height='4.467' fill='%23ee1c25'/%3E%3Cpath d='M4.6 7.3h6.2v5.4c0 2.6-1.6 3.9-3.1 4.7c-1.5-.8-3.1-2.1-3.1-4.7z' fill='%23ffffff'/%3E%3Cpath d='M5.25 7.95h4.9v4.75c0 2.1-1.25 3.15-2.45 3.85c-1.2-.7-2.45-1.75-2.45-3.85z' fill='%23ee1c25'/%3E%3Cpath d='M7.4 8.6h.6v1.05h1.15v.6H8v1.15h1.5v.62H8v2.3h-.6v-2.3H5.9v-.62h1.5v-1.15H6.25v-.6H7.4z' fill='%23ffffff'/%3E%3Cpath d='M5.4 14.15q.75-1 1.55-.25q.75-.95 1.5 0q.8-.75 1.55.25c-.35.95-1.1 1.7-2.3 2.4c-1.2-.7-1.95-1.45-2.3-2.4z' fill='%230b4ea2'/%3E%3C/g%3E%3Crect x='2.15' y='5.45' width='19.7' height='13.1' rx='1.25' fill='none' stroke='%23000000' stroke-opacity='.18' stroke-width='.3'/%3E%3C/svg%3E") center / contain no-repeat; }
+.ga-icon-color.ga-icon-flag-uk { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height='24'%3E%3Cdefs%3E%3CclipPath id='c'%3E%3Crect x='2' y='5.3' width='20' height='13.4' rx='1.4'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg clip-path='url(%23c)'%3E%3Crect x='2' y='5.3' width='20' height='13.4' fill='%23012169'/%3E%3Cpath d='M2 5.3L22 18.7M22 5.3L2 18.7' stroke='%23ffffff' stroke-width='2.7'/%3E%3Cpath d='M2 5.3L22 18.7M22 5.3L2 18.7' stroke='%23c8102e' stroke-width='.9'/%3E%3Crect x='2' y='9.767' width='20' height='4.467' fill='%23ffffff'/%3E%3Crect x='9.767' y='5.3' width='4.467' height='13.4' fill='%23ffffff'/%3E%3Crect x='2' y='10.66' width='20' height='2.68' fill='%23c8102e'/%3E%3Crect x='10.66' y='5.3' width='2.68' height='13.4' fill='%23c8102e'/%3E%3C/g%3E%3Crect x='2.15' y='5.45' width='19.7' height='13.1' rx='1.25' fill='none' stroke='%23000000' stroke-opacity='.18' stroke-width='.3'/%3E%3C/svg%3E") center / contain no-repeat; }
+.ga-icon-color.ga-icon-flag-us { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height='24'%3E%3Cdefs%3E%3CclipPath id='c'%3E%3Crect x='2' y='5.3' width='20' height='13.4' rx='1.4'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg clip-path='url(%23c)'%3E%3Crect x='2' y='5.3' width='20' height='1.041' fill='%23b22234'/%3E%3Crect x='2' y='6.331' width='20' height='1.041' fill='%23ffffff'/%3E%3Crect x='2' y='7.362' width='20' height='1.041' fill='%23b22234'/%3E%3Crect x='2' y='8.392' width='20' height='1.041' fill='%23ffffff'/%3E%3Crect x='2' y='9.423' width='20' height='1.041' fill='%23b22234'/%3E%3Crect x='2' y='10.454' width='20' height='1.041' fill='%23ffffff'/%3E%3Crect x='2' y='11.485' width='20' height='1.041' fill='%23b22234'/%3E%3Crect x='2' y='12.515' width='20' height='1.041' fill='%23ffffff'/%3E%3Crect x='2' y='13.546' width='20' height='1.041' fill='%23b22234'/%3E%3Crect x='2' y='14.577' width='20' height='1.041' fill='%23ffffff'/%3E%3Crect x='2' y='15.608' width='20' height='1.041' fill='%23b22234'/%3E%3Crect x='2' y='16.638' width='20' height='1.041' fill='%23ffffff'/%3E%3Crect x='2' y='17.669' width='20' height='1.041' fill='%23b22234'/%3E%3Crect x='2' y='5.3' width='8' height='7.215' fill='%233c3b6e'/%3E%3Ccircle cx='2.8' cy='6.202' r='.33' fill='%23ffffff'/%3E%3Ccircle cx='4.4' cy='6.202' r='.33' fill='%23ffffff'/%3E%3Ccircle cx='6' cy='6.202' r='.33' fill='%23ffffff'/%3E%3Ccircle cx='7.6' cy='6.202' r='.33' fill='%23ffffff'/%3E%3Ccircle cx='9.2' cy='6.202' r='.33' fill='%23ffffff'/%3E%3Ccircle cx='2.8' cy='8.006' r='.33' fill='%23ffffff'/%3E%3Ccircle cx='4.4' cy='8.006' r='.33' fill='%23ffffff'/%3E%3Ccircle cx='6' cy='8.006' r='.33' fill='%23ffffff'/%3E%3Ccircle cx='7.6' cy='8.006' r='.33' fill='%23ffffff'/%3E%3Ccircle cx='9.2' cy='8.006' r='.33' fill='%23ffffff'/%3E%3Ccircle cx='2.8' cy='9.81' r='.33' fill='%23ffffff'/%3E%3Ccircle cx='4.4' cy='9.81' r='.33' fill='%23ffffff'/%3E%3Ccircle cx='6' cy='9.81' r='.33' fill='%23ffffff'/%3E%3Ccircle cx='7.6' cy='9.81' r='.33' fill='%23ffffff'/%3E%3Ccircle cx='9.2' cy='9.81' r='.33' fill='%23ffffff'/%3E%3Ccircle cx='2.8' cy='11.613' r='.33' fill='%23ffffff'/%3E%3Ccircle cx='4.4' cy='11.613' r='.33' fill='%23ffffff'/%3E%3Ccircle cx='6' cy='11.613' r='.33' fill='%23ffffff'/%3E%3Ccircle cx='7.6' cy='11.613' r='.33' fill='%23ffffff'/%3E%3Ccircle cx='9.2' cy='11.613' r='.33' fill='%23ffffff'/%3E%3C/g%3E%3Crect x='2.15' y='5.45' width='19.7' height='13.1' rx='1.25' fill='none' stroke='%23000000' stroke-opacity='.18' stroke-width='.3'/%3E%3C/svg%3E") center / contain no-repeat; }
