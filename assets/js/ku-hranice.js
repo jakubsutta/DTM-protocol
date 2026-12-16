@@ -8,13 +8,19 @@
              vrstva.addTo(map); vrstva.setOpacity(0.5);
    Vzhled se mění v KU_STYLE níže; barvu si moduly nastavují přes options.style
    (DTM modrá, Katastr červená).
+
+   Stejnou vrstvou lze kreslit i jiné celky z RÚIAN se stejnými poli kod/nazev,
+   např. kraje (MapServer/17 VyssiUzemneSamospravnyCelek):
+     new L.KuBoundaryLayer({ queryUrl: L.KuBoundaryLayer.RUIAN + "/17/query",
+       pane: "krajHranicePane", detail: function (z) { … }, style: { minZoom: 6, … } });
    ========================================================================== */
 (function () {
   "use strict";
 
   if (typeof L === "undefined") return;
 
-  var KU_QUERY_URL = "https://ags.cuzk.cz/arcgis/rest/services/RUIAN/MapServer/7/query";
+  var RUIAN_URL = "https://ags.cuzk.cz/arcgis/rest/services/RUIAN/MapServer";
+  var KU_QUERY_URL = RUIAN_URL + "/7/query";
 
   // Výchozí vzhled hranic KÚ
   var KU_STYLE = {
@@ -108,7 +114,9 @@
       pane: "kuHranicePane",
       zIndex: 430,
       attribution: "ČÚZK RÚIAN (katastrální území)",
-      style: null
+      style: null,
+      queryUrl: null,          // jiná vrstva RÚIAN (výchozí KÚ = MapServer/7)
+      detail: null             // function (zoom) → maxAllowableOffset ve stupních
     },
 
     initialize: function (options) {
@@ -155,6 +163,7 @@
 
     // Míra zjednodušení geometrie (ve stupních) podle přiblížení
     _detailForZoom: function (zoom) {
+      if (typeof this.options.detail === "function") return this.options.detail(zoom);
       return zoom >= 15 ? 0.00001 : 0.0001;
     },
 
@@ -181,7 +190,7 @@
     _fetch: function (bounds, detail) {
       var self = this;
       var reqId = ++this._requestId;
-      var url = KU_QUERY_URL +
+      var url = (this.options.queryUrl || KU_QUERY_URL) +
         "?geometry=" + encodeURIComponent([bounds.getWest(), bounds.getSouth(), bounds.getEast(), bounds.getNorth()].join(",")) +
         "&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects" +
         "&outFields=kod,nazev&returnGeometry=true&outSR=4326" +
@@ -206,7 +215,7 @@
           self._render();
         })
         .catch(function (err) {
-          console.warn("Hranice KÚ: nepodařilo se načíst data z RÚIAN", err);
+          console.warn("Hranice (" + self.options.attribution + "): nepodařilo se načíst data z RÚIAN", err);
         });
     },
 
@@ -256,4 +265,6 @@
       });
     }
   });
+
+  L.KuBoundaryLayer.RUIAN = RUIAN_URL;
 })();

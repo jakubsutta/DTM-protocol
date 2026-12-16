@@ -4,7 +4,7 @@
     {
       "name": "hub",
       "runtimeExecutable": "python",
-      "runtimeArgs": ["-m", "http.server", "8765"],
+      "runtimeArgs": ["-c", "import http.server as h, socketserver as s; S = type('S', (s.ThreadingMixIn, h.HTTPServer), {'daemon_threads': True}); print('Serving on http://localhost:8765/', flush=True); S(('', 8765), h.SimpleHTTPRequestHandler).serve_forever()"],
       "port": 8765
     },
     {

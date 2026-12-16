@@ -13,6 +13,7 @@
 <script src="jvf_model_1502.js"></script>
 <script src="jvf_syntax.js"></script>
 <script src="jvf_checks.js"></script>
+<script src="../../assets/js/ku-hranice.js?v=20261216a"></script>
 <style>
 :root{--bg:#f8f5f5;--card:#fff;--line:#eadede;--tx:#1f2933;--mut:#7b8794;--acc:#8b0000;--err:#d32f2f;--warn:#f59e0b;--info:#2563eb;--ok:#2e9e5b}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -47,9 +48,34 @@ aside{width:400px;flex:none;background:var(--card);border-left:1px solid var(--l
 #set.open{display:block}#set h3{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin:12px 0 6px}#set h3:first-child{margin-top:0}
 #set label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:5px 0;font-size:13px}#set label.c{justify-content:flex-start}#set input[type=number]{width:80px}#set input[type=text]{width:100%}
 #set p{color:var(--mut);font-size:12px;margin-top:10px}
-.leg{background:#fff;padding:8px 10px;border-radius:8px;box-shadow:0 1px 6px rgba(0,0,0,.2);font-size:12px;line-height:1.7}.leg i{display:inline-block;width:11px;height:11px;border-radius:50%;border:1px solid #000;margin-right:6px;vertical-align:-1px}
+.leg{background:var(--card);padding:8px 10px;border:1px solid var(--line);border-radius:8px;box-shadow:0 2px 10px rgba(0,0,0,.12);font-size:12px;line-height:1.7}
+/* Ovládací prvky Leafletu v motivu validátoru (bílé karty, tenký okraj, vínová) */
+.leaflet-container{font:inherit}
+.leaflet-bar,.leaflet-touch .leaflet-bar,.leaflet-control-layers,.leaflet-touch .leaflet-control-layers{border:1px solid var(--line);border-radius:8px;box-shadow:0 2px 10px rgba(0,0,0,.12);background:var(--card);background-clip:padding-box}
+.leaflet-bar a,.leaflet-touch .leaflet-bar a{width:34px;height:34px;line-height:32px;font:500 20px/32px 'Segoe UI',system-ui,sans-serif;color:var(--tx);background:var(--card);border-bottom:1px solid var(--line)}
+.leaflet-bar a:first-child,.leaflet-touch .leaflet-bar a:first-child{border-top-left-radius:7px;border-top-right-radius:7px}
+.leaflet-bar a:last-child,.leaflet-touch .leaflet-bar a:last-child{border-bottom:none;border-bottom-left-radius:7px;border-bottom-right-radius:7px}
+.leaflet-bar a:hover,.leaflet-bar a:focus{background:#fdf3f3;color:var(--acc)}
+.leaflet-bar a.leaflet-disabled,.leaflet-bar a.leaflet-disabled:hover{background:var(--card);color:#cfc3c3}
+.leaflet-control-layers-toggle,.leaflet-touch .leaflet-control-layers-toggle{width:36px;height:36px;border-radius:7px;background-size:20px 20px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238b0000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3 2 8l10 5 10-5-10-5z'/%3E%3Cpath d='m2 13 10 5 10-5'/%3E%3Cpath d='m2 17.5 10 5 10-5' opacity='.55'/%3E%3C/svg%3E")}
+.leaflet-control-layers-toggle:hover{background-color:#fdf3f3}
+.leaflet-control-layers-expanded{padding:10px 12px 8px;min-width:230px;max-width:290px;color:var(--tx);font-size:13px;border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,.15)}
+.leaflet-control-layers-base::before,.leaflet-control-layers-overlays::before{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);font-weight:600;margin-bottom:4px}
+.leaflet-control-layers-base::before{content:'Podkladová mapa'}.leaflet-control-layers-overlays::before{content:'Vrstvy'}
+.leaflet-control-layers label{display:block;margin:2px -6px;padding:3px 6px;border-radius:5px;cursor:pointer;line-height:1.3}
+.leaflet-control-layers label:hover{background:#fdf3f3}
+.leaflet-control-layers label>span{display:flex;align-items:flex-start;gap:7px}
+.leaflet-control-layers label small{display:block;color:var(--mut);font-size:11px}
+.leaflet-control-layers input{accent-color:var(--acc);margin:2px 0 0;flex:none;top:0}
+.leaflet-control-layers-separator{border-top:1px solid var(--line);margin:8px -12px 8px}
+.lc-note{margin:8px -12px -8px;padding:6px 12px;border-top:1px solid var(--line);font-size:11px;color:var(--mut);background:#fbf8f8;border-radius:0 0 10px 10px}
+.lc-note.warn{color:#92400e;background:#fef6e7}
+.leaflet-container .leaflet-control-attribution{background:rgba(255,255,255,.85);color:var(--mut);font-size:11px;padding:1px 8px;border-top-left-radius:6px}
+.leaflet-control-attribution a{color:var(--acc)}
+.leaflet-container a.leaflet-popup-close-button{color:var(--mut);font:400 18px/22px 'Segoe UI',system-ui,sans-serif;width:22px;height:22px;top:6px;right:6px;border-radius:6px}
+.leaflet-container a.leaflet-popup-close-button:hover{color:var(--acc);background:#fdf3f3}.leg i{display:inline-block;width:11px;height:11px;border-radius:50%;border:1px solid #000;margin-right:6px;vertical-align:-1px}
 .leaflet-popup-content-wrapper{border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.18)}
-.leaflet-popup-content{margin:12px 14px!important;line-height:1.4}
+.leaflet-popup-content{margin:12px 32px 12px 14px!important;line-height:1.4}
 .pop-box{font-size:12px;line-height:1.4;max-width:380px;min-width:270px}
 .pop-head{margin-bottom:6px;border-bottom:1px solid var(--line);padding-bottom:5px}
 .pop-title{font-weight:700;font-size:13.5px;color:var(--acc);display:flex;align-items:center;justify-content:space-between;gap:6px}
@@ -129,7 +155,29 @@ const ortoT=L.tileLayer('https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO_
 const osm=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:22,maxNativeZoom:19,attribution:'© OpenStreetMap'});
 const blank=L.tileLayer('data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==',{maxZoom:22});
 const dataG=L.layerGroup().addTo(map), errG=L.layerGroup().addTo(map), hlG=L.layerGroup().addTo(map);
-L.control.layers({'Ortofoto ČÚZK':orto,'Ortofoto ČÚZK (dlaždice)':ortoT,'OpenStreetMap':osm,'Bez podkladu':blank},{'Data JVF':dataG,'Místa chyb':errG},{collapsed:true}).addTo(map);
+/* DTM ČR – WMS IS DMVS ČÚZK. Server jede přes HTTP/1.1 (prohlížeč k němu pustí jen 6 požadavků naráz),
+   proto dlaždice 512 px (4× méně požadavků) a žádné načítání během animace zoomu. Změřeno na nových
+   místech: 512 px 2–4 s, 256 px 5–7 s, WMTS 6–16 s (rychlé jen tam, kde už ho má ČÚZK v cache).
+   ČÚZK vrstvy kreslí až od přiblížení 14. */
+const DMVS='https://dmvs.cuzk.gov.cz/api/wms/', DTM_MINZ=14;
+const dtmW=(svc,op)=>L.tileLayer.wms(DMVS+svc,{layers:svc,format:'image/png',transparent:true,version:'1.3.0',uppercase:true,
+  tileSize:512,minZoom:DTM_MINZ,maxZoom:22,opacity:op,zIndex:5,updateWhenZooming:false,keepBuffer:1,attribution:'© ČÚZK IS DMVS'});
+const dtmZPS=L.layerGroup([dtmW('dtm_zps_plochy_bar',.45),dtmW('dtm_zps_linie_body',.85)]);
+const dtmDI=L.layerGroup([dtmW('dtm_di_ver',.9)]), dtmTI=L.layerGroup([dtmW('dtm_ti_ver',.9)]), dtmPRI=L.layerGroup([dtmW('dtm_pripojky',.9)]);
+const DTM_ALL=[dtmZPS,dtmDI,dtmTI,dtmPRI];
+/* Hranice KÚ a krajů – vektorově z RÚIAN (sdílený modul assets/js/ku-hranice.js jako v Modulu DTM) */
+const kuHr=new L.KuBoundaryLayer({opacity:1});
+const krajHr=new L.KuBoundaryLayer({queryUrl:L.KuBoundaryLayer.RUIAN+'/17/query',pane:'krajHranicePane',zIndex:425,attribution:'ČÚZK RÚIAN (kraje)',
+  detail:z=>z>=13?0.0001:z>=10?0.0005:0.002,
+  style:{color:'#334155',weight:3,dashArray:'16 5 3 5 3 5',haloWeight:7,labelColor:'#1e293b',minZoom:6,labelMinZoom:8}});
+const lc=L.control.layers({'Ortofoto ČÚZK':orto,'Ortofoto ČÚZK (dlaždice)':ortoT,'OpenStreetMap':osm,'Bez podkladu':blank},
+  {'Data JVF':dataG,'Místa chyb':errG,'DTM – ZPS':dtmZPS,'DTM – DI':dtmDI,'DTM – TI':dtmTI,'DTM – přípojky TI':dtmPRI,'Hranice KÚ':kuHr,'Hranice krajů':krajHr},{collapsed:false}).addTo(map);
+{ const n=L.DomUtil.create('div','lc-note',lc.getContainer().querySelector('.leaflet-control-layers-list'));
+  const upd=()=>{ const z=map.getZoom(), dtm=DTM_ALL.some(l=>map.hasLayer(l))&&z<DTM_MINZ, ku=map.hasLayer(kuHr)&&z<12;
+    n.textContent=dtm&&ku?'Vrstvy DTM a hranice KÚ se zobrazí až po přiblížení.':ku?'Hranice KÚ se zobrazí až po přiblížení.'
+      :z<DTM_MINZ?'Vrstvy DTM (ČÚZK) se zobrazí až po přiblížení.':'DTM: WMS IS DMVS ČÚZK · hranice: RÚIAN ČÚZK.';
+    n.classList.toggle('warn',dtm||ku); };
+  map.on('zoomend overlayadd overlayremove',upd); upd(); }
 const leg=L.control({position:'bottomleft'}); leg.onAdd=()=>{const d=L.DomUtil.create('div','leg');d.innerHTML=`<i style="background:${GREEN}"></i>objekt v pořádku<br><i style="background:${RED}"></i>objekt s chybou<br><i style="background:${SEV.WARN}"></i>varování`;return d}; leg.addTo(map);
 window.addEventListener('resize',()=>map.invalidateSize()); setTimeout(()=>map.invalidateSize(),50);
 
