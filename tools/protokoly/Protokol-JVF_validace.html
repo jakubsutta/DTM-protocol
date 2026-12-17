@@ -84,9 +84,7 @@
     .chip-ok { background: #e8f5e9; color: #2e7d32; } .chip-warn { background: #fff8e1; color: #e65100; } .chip-err { background: #ffebee; color: #c62828; }
 
     .prot-note { font-size: 11px; color: #90a4ae; font-style: italic; background: #f9f9f9; border-left: 3px solid #cfd8dc; padding: 7px 12px; border-radius: 0 4px 4px 0; margin-bottom: 16px; }
-    .prot-footer { margin-top: 30px; padding-top: 12px; border-top: 1px solid #eceff1; display: flex; justify-content: space-between; align-items: flex-end; font-size: 10px; color: #b0bec5; }
     .sign-block { text-align: center; } .sign-line { width: 55mm; border-top: 1px solid #b0bec5; margin: 32mm auto 4px; } /* místo pro razítko a podpis */
-    .prot-stamp { font-size: 10px; color: #cfd8dc; text-align: right; }
     .prot-page { position: absolute; bottom: 12mm; right: 20mm; font-size: 9px; color: #b0bec5; }
 
     /* ---- Našeptávač obcí ---- */
@@ -97,10 +95,25 @@
     .autocomplete-item:last-child { border-bottom: none; }
     .autocomplete-item:hover, .autocomplete-item.active { background: #eef3ff; color: #4483fc; }
     .autocomplete-item small { color: #90a4ae; font-size: 10px; margin-left: 6px; }
+    /* ---- Patička protokolu: značka Atomicon + datum vytvoření ---- */
+    .prot-footer { margin-top: 30px; padding-top: 10px; border-top: 1px solid #eceff1; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .prot-brand { display: flex; align-items: center; gap: 7px; }
+    .prot-brand .ga-icon.prot-brand-logo { font-size: 18px; color: #cfd8dc; vertical-align: 0; }
+    .prot-brand-text, .prot-stamp { display: flex; flex-direction: column; gap: 1px; line-height: 1.25; }
+    .prot-brand-label, .prot-stamp-label { font-size: 7px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #cfd8dc; }
+    .prot-brand-name { font-size: 10px; font-weight: 400; color: #b0bec5; letter-spacing: 0.01em; }
+    .prot-brand-name b { font-weight: 600; color: #b0bec5; }
+    .prot-stamp { text-align: right; font-size: 10px; color: #b0bec5; font-variant-numeric: tabular-nums; }
+    .add-file-btn .ga-icon { font-size: 10px; vertical-align: -0.05em; margin-right: 3px; }
+    .file-remove .ga-icon { font-size: 11px; vertical-align: middle; }
+    .result-icon .ga-icon { font-size: 18px; display: block; }
+    .btn .ga-icon { margin-right: 4px; }
 </style>
 
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%234483fc%22 stroke-width=%221.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><path d=%22M12 3l6.5 2.6v4.9c0 4.4-2.7 7.9-6.5 9.6-3.8-1.7-6.5-5.2-6.5-9.6V5.6L12 3z%22/><path d=%22M8.7 12.1l2.3 2.3 4.5-4.6%22/></svg>">
 <link rel="stylesheet" href="../../assets/css/preview-actions.css">
+<!-- GISAdmin icon set (ga-icon) -->
+<link rel="stylesheet" href="../experimentalni/ga-icon/ga-icon.css?v=1.6.0">
 <script src="../../assets/js/preview-actions.js" defer></script>
 </head>
 <body>
@@ -153,10 +166,10 @@
         <div class="field"><label>Poznámka</label><textarea id="poznamka"></textarea></div>
 
         <div class="section-label">Soubory</div>
-        <button class="btn btn-primary" style="margin-bottom:8px; font-size:11px; padding:8px 12px;" onclick="document.getElementById('jsonImportInput').click()">📂 Import JSON validace</button>
+        <button class="btn btn-primary" style="margin-bottom:8px; font-size:11px; padding:8px 12px;" onclick="document.getElementById('jsonImportInput').click()"><i class="ga-icon ga-icon-folder-open" aria-hidden="true"></i> Import JSON validace</button>
         <input type="file" id="jsonImportInput" accept=".json,application/json" style="display:none" onchange="importJsonValidace(this)">
         <div id="files-container"></div>
-        <button class="add-file-btn" onclick="addFile()">+ Přidat soubor</button>
+        <button class="add-file-btn" onclick="addFile()"><i class="ga-icon ga-icon-plus" aria-hidden="true"></i> Přidat soubor</button>
 
     </div>
 
@@ -164,11 +177,11 @@
     <div class="preview-panel">
         <div class="preview-actions" data-anchor="#protokol" style="--pa-primary-bg: #4483fc; --pa-primary-hover: #1a58cc; --pa-secondary-bg: #f8cfcf; --pa-secondary-fg: #9b0a0a; --pa-secondary-hover: #f3b8b8">
             <button type="button" class="preview-action preview-action-primary" onclick="window.print()" title="Uložit jako PDF (Ctrl+P)" aria-label="PDF">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M12 12v6"/><path d="m9 15 3 3 3-3"/></svg>
+                <i class="ga-icon ga-icon-file-pdf" aria-hidden="true"></i>
                 <span class="preview-action-label">PDF</span>
             </button>
             <button type="button" class="preview-action preview-action-secondary preview-action-danger" onclick="resetForm()" title="Vymazat formulář" aria-label="Vymazat">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+                <i class="ga-icon ga-icon-trash" aria-hidden="true"></i>
                 <span class="preview-action-label">Vymazat</span>
             </button>
         </div>
@@ -182,7 +195,7 @@
             <div class="prot-subtitle" id="p-subtitle">Datum validace: —</div>
 
             <div class="prot-result success" id="p-result">
-                <span class="result-icon">✓</span>
+                <span class="result-icon"><i class="ga-icon ga-icon-check" aria-hidden="true"></i></span>
                 <span class="result-text">Validace proběhla úspěšně<small>Všechny soubory splňují požadavky JVF DTM 1.4.3</small></span>
             </div>
 
@@ -224,8 +237,17 @@
             </div>
 
             <div class="prot-footer">
-                <div>Protokol vygenerován nástrojem Atomicon JVF Validator Report</div>
-                <div class="prot-stamp" id="p-generated"></div>
+                <div class="prot-brand">
+                    <i class="ga-icon ga-icon-atomicon-dark prot-brand-logo" aria-hidden="true"></i>
+                    <div class="prot-brand-text">
+                        <span class="prot-brand-label">Protokol vygenerován nástrojem</span>
+                        <span class="prot-brand-name">Atomicon <b>JVF Validator Report</b></span>
+                    </div>
+                </div>
+                <div class="prot-stamp">
+                    <span class="prot-stamp-label">Datum a čas vytvoření</span>
+                    <span id="p-generated"></span>
+                </div>
             </div>
             <div class="prot-page">1 / 1</div>
         </div>
@@ -369,9 +391,9 @@ window.onload = initMap;
 
 // ==== STANDARDNÍ LOGIKA ====
 const VYSLEDKY = {
-    success: { cls: 'success', icon: '✓', text: 'Validace proběhla úspěšně', sub: 'Všechny soubory splňují požadavky JVF DTM', chip: 'chip-ok', chipText: 'OK' },
-    warning: { cls: 'warning', icon: '⚠', text: 'Validace proběhla úspěšně s upozorněními', sub: 'Doporučuje se přezkoumat upozornění', chip: 'chip-warn', chipText: 'Upozornění' },
-    error: { cls: 'error', icon: '✕', text: 'Validace selhala', sub: 'Soubory nesplňují požadavky JVF DTM', chip: 'chip-err', chipText: 'Chyba' }
+    success: { cls: 'success', icon: '<i class="ga-icon ga-icon-check" aria-hidden="true"></i>', text: 'Validace proběhla úspěšně', sub: 'Všechny soubory splňují požadavky JVF DTM', chip: 'chip-ok', chipText: 'OK' },
+    warning: { cls: 'warning', icon: '<i class="ga-icon ga-icon-alert" aria-hidden="true"></i>', text: 'Validace proběhla úspěšně s upozorněními', sub: 'Doporučuje se přezkoumat upozornění', chip: 'chip-warn', chipText: 'Upozornění' },
+    error: { cls: 'error', icon: '<i class="ga-icon ga-icon-times" aria-hidden="true"></i>', text: 'Validace selhala', sub: 'Soubory nesplňují požadavky JVF DTM', chip: 'chip-err', chipText: 'Chyba' }
 };
 
 let fileCount = 0;
@@ -383,7 +405,7 @@ function addFile() {
         <input type="text" placeholder="Typ objektu" oninput="updatePreview()" id="ftyp-${id}">
         <select onchange="updatePreview()" id="fcast-${id}"><option value="TI">TI</option><option value="DI">DI</option><option value="ZPS">ZPS</option></select>
         <select onchange="updatePreview()" id="fvys-${id}"><option value="success">OK</option><option value="warning">Upozornění</option><option value="error">Chyba</option></select>
-        </div><button class="file-remove" onclick="removeFile(${id})">×</button>`;
+        </div><button class="file-remove" onclick="removeFile(${id})" title="Odebrat soubor" aria-label="Odebrat soubor"><i class="ga-icon ga-icon-close" aria-hidden="true"></i></button>`;
     document.getElementById('files-container').appendChild(div); updatePreview();
 }
 function removeFile(id) { document.getElementById('file-' + id)?.remove(); updatePreview(); }
@@ -504,7 +526,7 @@ function applyJsonValidace(json) {
                     <option value="warning"${blokVysledek==='warning'?' selected':''}>Upozornění</option>
                     <option value="error"${blokVysledek==='error'?' selected':''}>Chyba</option>
                 </select>
-            </div><button class="file-remove" onclick="removeFile(${id})">×</button>`;
+            </div><button class="file-remove" onclick="removeFile(${id})" title="Odebrat soubor" aria-label="Odebrat soubor"><i class="ga-icon ga-icon-close" aria-hidden="true"></i></button>`;
 
             document.getElementById('files-container').appendChild(div);
         });
@@ -569,7 +591,7 @@ function updatePreview() {
             rows += `<tr><td class="mono">${val('fname-'+id) || '—'}</td><td>${val('ftyp-'+id) || '—'}</td><td>${val('fcast-'+id) || 'TI'}</td><td><span class="chip ${fv.chip}">${fv.chipText}</span></td></tr>`;
         }); tbody.innerHTML = rows;
     }
-    document.getElementById('p-generated').textContent = 'Vygenerováno: ' + new Date().toLocaleString('cs-CZ');
+    document.getElementById('p-generated').textContent = new Date().toLocaleString('cs-CZ');
 }
 
 document.getElementById('datumValidace').value = new Date().toISOString().slice(0, 10);

@@ -69,7 +69,7 @@
     .prot-title-row .prot-subtitle { margin-bottom: 0; }
     .prot-status { flex: none; display: flex; align-items: center; gap: 9px; background: #e8f5e9; border: 1px solid #c8e6c9; border-radius: 6px; padding: 7px 14px 7px 9px; color: #1b5e20; font-size: 12px; font-weight: 700; line-height: 1.2; }
     .prot-status-icon { width: 22px; height: 22px; flex: none; border-radius: 50%; background: #43a047; display: flex; align-items: center; justify-content: center; }
-    .prot-status-icon svg { width: 12px; height: 12px; }
+    .prot-status-icon .ga-icon { font-size: 11px; color: #fff; vertical-align: 0; }
     .prot-status small { display: block; font-size: 8px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #66a36a; margin-bottom: 2px; }
 
     .prot-section { margin-bottom: 18px; }
@@ -91,9 +91,7 @@
     .chip { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 10px; font-weight: 600; background: #e8f5e9; color: #2e7d32; }
 
     .prot-note { font-size: 11px; color: #90a4ae; font-style: italic; background: #f9f9f9; border-left: 3px solid #cfd8dc; padding: 7px 12px; border-radius: 0 4px 4px 0; margin-bottom: 16px; }
-    .prot-footer { margin-top: 30px; padding-top: 12px; border-top: 1px solid #eceff1; display: flex; justify-content: space-between; align-items: flex-end; font-size: 10px; color: #b0bec5; }
     .sign-block { text-align: center; } .sign-line { width: 55mm; border-top: 1px solid #b0bec5; margin: 32mm auto 4px; } /* místo pro razítko a podpis */
-    .prot-stamp { font-size: 10px; color: #cfd8dc; text-align: right; }
 
     /* ---- Našeptávač obcí ---- */
     .autocomplete-wrap { position: relative; flex: 1; }
@@ -103,10 +101,23 @@
     .autocomplete-item:last-child { border-bottom: none; }
     .autocomplete-item:hover, .autocomplete-item.active { background: #fff3ef; color: #ea521f; }
     .autocomplete-item small { color: #90a4ae; font-size: 10px; margin-left: 6px; }
+    /* ---- Patička protokolu: značka Atomicon + datum vytvoření ---- */
+    .prot-footer { margin-top: 30px; padding-top: 10px; border-top: 1px solid #eceff1; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .prot-brand { display: flex; align-items: center; gap: 7px; }
+    .prot-brand .ga-icon.prot-brand-logo { font-size: 18px; color: #cfd8dc; vertical-align: 0; }
+    .prot-brand-text, .prot-stamp { display: flex; flex-direction: column; gap: 1px; line-height: 1.25; }
+    .prot-brand-label, .prot-stamp-label { font-size: 7px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #cfd8dc; }
+    .prot-brand-name { font-size: 10px; font-weight: 400; color: #b0bec5; letter-spacing: 0.01em; }
+    .prot-brand-name b { font-weight: 600; color: #b0bec5; }
+    .prot-stamp { text-align: right; font-size: 10px; color: #b0bec5; font-variant-numeric: tabular-nums; }
+    .add-file-btn .ga-icon { font-size: 10px; vertical-align: -0.05em; margin-right: 3px; }
+    .file-remove .ga-icon { font-size: 11px; vertical-align: middle; }
 </style>
 
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23ea521f%22 stroke-width=%221.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><ellipse cx=%2212%22 cy=%2217.5%22 rx=%226%22 ry=%222.1%22/><path d=%22M6 17.5V10.3%22/><path d=%22M18 17.5V10.3%22/><ellipse cx=%2212%22 cy=%2210.3%22 rx=%226%22 ry=%222.1%22/><path d=%22M12 2v6.3%22/><path d=%22M9 5.3l3 3 3-3%22/></svg>">
 <link rel="stylesheet" href="../../assets/css/preview-actions.css">
+<!-- GISAdmin icon set (ga-icon) -->
+<link rel="stylesheet" href="../experimentalni/ga-icon/ga-icon.css?v=1.6.0">
 <script src="../../assets/js/preview-actions.js" defer></script>
 </head>
 <body>
@@ -147,7 +158,7 @@
 
         <div class="section-label">Vložené soubory</div>
         <div id="files-container"></div>
-        <button class="add-file-btn" onclick="addFile()">+ Přidat soubor</button>
+        <button class="add-file-btn" onclick="addFile()"><i class="ga-icon ga-icon-plus" aria-hidden="true"></i> Přidat soubor</button>
 
     </div>
 
@@ -155,11 +166,11 @@
     <div class="preview-panel">
         <div class="preview-actions" data-anchor="#protokol" style="--pa-primary-bg: #ea521f; --pa-primary-hover: #bd3203; --pa-secondary-bg: #f8cfcf; --pa-secondary-fg: #9b0a0a; --pa-secondary-hover: #f3b8b8">
             <button type="button" class="preview-action preview-action-primary" onclick="window.print()" title="Uložit jako PDF (Ctrl+P)" aria-label="PDF">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M12 12v6"/><path d="m9 15 3 3 3-3"/></svg>
+                <i class="ga-icon ga-icon-file-pdf" aria-hidden="true"></i>
                 <span class="preview-action-label">PDF</span>
             </button>
             <button type="button" class="preview-action preview-action-secondary preview-action-danger" onclick="resetForm()" title="Vymazat formulář" aria-label="Vymazat">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+                <i class="ga-icon ga-icon-trash" aria-hidden="true"></i>
                 <span class="preview-action-label">Vymazat</span>
             </button>
         </div>
@@ -175,7 +186,7 @@
                     <div class="prot-subtitle" id="p-subtitle">Datum vložení: —</div>
                 </div>
                 <div class="prot-status" id="p-result">
-                    <span class="prot-status-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+                    <span class="prot-status-icon"><i class="ga-icon ga-icon-check" aria-hidden="true"></i></span>
                     <span><small>Stav</small>Vloženo do DTM</span>
                 </div>
             </div>
@@ -217,8 +228,17 @@
             </div>
 
             <div class="prot-footer">
-                <div>Protokol vygenerován nástrojem Atomicon DTM Report</div>
-                <div class="prot-stamp" id="p-generated"></div>
+                <div class="prot-brand">
+                    <i class="ga-icon ga-icon-atomicon-dark prot-brand-logo" aria-hidden="true"></i>
+                    <div class="prot-brand-text">
+                        <span class="prot-brand-label">Protokol vygenerován nástrojem</span>
+                        <span class="prot-brand-name">Atomicon <b>DTM Report</b></span>
+                    </div>
+                </div>
+                <div class="prot-stamp">
+                    <span class="prot-stamp-label">Datum a čas vytvoření</span>
+                    <span id="p-generated"></span>
+                </div>
             </div>
         </div>
     </div>
@@ -381,7 +401,7 @@ function addFile() {
         <input type="text" placeholder="Typ objektu" oninput="updatePreview()" id="ftyp-${id}">
         <input type="text" placeholder="ID podání (např. POD-123)" oninput="updatePreview()" id="fid-${id}">
         <select onchange="updatePreview()" id="fcast-${id}"><option value="TI">TI</option><option value="DI">DI</option><option value="ZPS">ZPS</option></select>
-        </div><button class="file-remove" onclick="removeFile(${id})">×</button>`;
+        </div><button class="file-remove" onclick="removeFile(${id})" title="Odebrat soubor" aria-label="Odebrat soubor"><i class="ga-icon ga-icon-close" aria-hidden="true"></i></button>`;
     document.getElementById('files-container').appendChild(div); updatePreview();
 }
 function removeFile(id) { document.getElementById('file-' + id)?.remove(); updatePreview(); }
@@ -426,7 +446,7 @@ function updatePreview() {
             rows += `<tr><td>${val('ftyp-'+id) || '—'}</td><td class="mono" style="font-weight:600;color:#1a5276;">${val('fid-'+id) || '—'}</td><td>${val('fcast-'+id) || 'TI'}</td><td><span class="chip">Vloženo</span></td></tr>`;
         }); tbody.innerHTML = rows;
     }
-    document.getElementById('p-generated').textContent = 'Vygenerováno: ' + new Date().toLocaleString('cs-CZ');
+    document.getElementById('p-generated').textContent = new Date().toLocaleString('cs-CZ');
 }
 
 document.getElementById('datumVlozeni').value = new Date().toISOString().slice(0, 10);

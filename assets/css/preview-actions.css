@@ -54,6 +54,7 @@
 
 .preview-actions .preview-action:active { transform: scale(0.96); }
 .preview-actions .preview-action svg { width: 20px; height: 20px; flex-shrink: 0; }
+.preview-actions .preview-action .ga-icon { font-size: 20px; flex-shrink: 0; vertical-align: 0; }
 
 .preview-actions .preview-action-label {
     max-width: 0;

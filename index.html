@@ -1401,11 +1401,11 @@
                         </svg>
                         Novinky
                     </span>
-                    <span class="changelog-date" title="Zobrazit historii změn">16. 12. 2026</span>
+                    <span class="changelog-date" title="Zobrazit historii změn">17. 12. 2026</span>
                 </div>
                 <ul class="changelog-list">
-                    <li><span class="changelog-arrow">→</span><span class="changelog-text">Nový nástroj Třída přesnosti výšky (sekce 1)</span></li>
-                    <li><span class="changelog-arrow">→</span><span class="changelog-text">třída podle zdroje Z z CSV, mapa, export CSV</span></li>
+                    <li><span class="changelog-arrow">→</span><span class="changelog-text">ikony GISAdmin icon setu v Modulu DTM a Katastr</span></li>
+                    <li><span class="changelog-arrow">→</span><span class="changelog-text">nová patička protokolů, mapa v JVF DUI</span></li>
                 </ul>
                 <button type="button" class="changelog-more-btn" id="changelog-open-modal" aria-label="Zobrazit starší novinky a historii změn">
                     <span>Zobrazit celou historii (18 verzí)</span>
@@ -2238,11 +2238,25 @@
                 </button>
             </div>
             <div class="changelog-modal-body">
-                <!-- 16. 12. 2026 -->
+                <!-- 17. 12. 2026 -->
                 <div class="changelog-timeline-item is-current">
                     <div class="changelog-timeline-header">
-                        <span class="changelog-timeline-date">16. 12. 2026</span>
+                        <span class="changelog-timeline-date">17. 12. 2026</span>
                         <span class="changelog-timeline-tag">Aktuální verze</span>
+                    </div>
+                    <ul class="changelog-timeline-list">
+                        <li><span class="tl-arrow">→</span><strong>Modul DTM a Modul Katastr – GISAdmin icon set:</strong> Všechny ikony v panelu vrstev, ovládání mapy (zoom, podklad, výšky, hledání, měření), vyhledávání, popupech, legendě i v liště nástrojů vybrané parcely jsou nově z GISAdmin icon setu (ga-icon). Barevné symboly ve znakovém klíči zůstávají.</li>
+                        <li><span class="tl-arrow">→</span><strong>Generátory protokolů (DTM Report, JVF Validator Report):</strong> Ikony z GISAdmin icon setu (PDF, vymazat, přidání a odebrání souboru, import JSON, výsledek validace) a nová decentní patička protokolu s logem Atomicon, názvem nástroje a datem a časem vytvoření.</li>
+                        <li><span class="tl-arrow">→</span><strong>JVF DUI – mapa:</strong> Ovládání mapy v motivu nástroje místo výchozího vzhledu Leafletu – zoom, přepínač podkladové mapy s ikonou vrstev, atribuce a legenda.</li>
+                        <li><span class="tl-arrow">→</span><strong>CAD Viewer:</strong> Ikony panelu, tlačítek a dialogu exportu do SHP z GISAdmin icon setu.</li>
+                    </ul>
+                </div>
+
+                <!-- 16. 12. 2026 -->
+                <div class="changelog-timeline-item">
+                    <div class="changelog-timeline-header">
+                        <span class="changelog-timeline-date">16. 12. 2026</span>
+                        <span class="changelog-timeline-tag tag-past">Verze</span>
                     </div>
                     <ul class="changelog-timeline-list">
                         <li><span class="tl-arrow">→</span><strong>Třída přesnosti výšky:</strong> Nový nástroj v sekci 1) Protokoly, validace, JVF. Načte CSV <code>z_zdroj_….csv</code> z pluginu Doplnit Z (výběrem, přetažením nebo vložením textu) a každému objektu určí třídu přesnosti výšky podle převládajícího zdroje Z (ZPS, DMR online, DMR rastr).</li>
