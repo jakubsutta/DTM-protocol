@@ -1,7 +1,7 @@
 @font-face {
   font-family: "ga-icon";
-  src: url("ga-icon.woff2?e6e0f9f9") format("woff2"),
-       url("ga-icon.woff?e6e0f9f9") format("woff");
+  src: url("ga-icon.woff2?1f25c392") format("woff2"),
+       url("ga-icon.woff?1f25c392") format("woff");
   font-weight: normal;
   font-style: normal;
   font-display: block;
@@ -115,8 +115,20 @@
 .ga-icon-eye::before { content: "\e995"; }
 .ga-icon-eye-off::before { content: "\e996"; }
 .ga-icon-eyedropper::before { content: "\e96c"; }
+.ga-icon-file-csv::before { content: "\e9ff"; }
+.ga-icon-file-dgn::before { content: "\ea00"; }
+.ga-icon-file-doc::before { content: "\ea01"; }
+.ga-icon-file-dwg::before { content: "\ea02"; }
+.ga-icon-file-dxf::before { content: "\ea03"; }
+.ga-icon-file-geojson::before { content: "\ea04"; }
+.ga-icon-file-jvf::before { content: "\ea05"; }
+.ga-icon-file-pdf::before { content: "\ea06"; }
 .ga-icon-file-script::before { content: "\e91d"; }
+.ga-icon-file-shp::before { content: "\ea07"; }
 .ga-icon-file-text::before { content: "\e91e"; }
+.ga-icon-file-txt::before { content: "\ea08"; }
+.ga-icon-file-xls::before { content: "\ea09"; }
+.ga-icon-file-xml::before { content: "\ea0a"; }
 .ga-icon-filter::before { content: "\e96d"; }
 .ga-icon-firefighters::before { content: "\e9d0"; }
 .ga-icon-fireworks::before { content: "\e9d1"; }
@@ -150,8 +162,14 @@
 .ga-icon-inbox::before { content: "\e9e0"; }
 .ga-icon-info-circle::before { content: "\e926"; }
 .ga-icon-invert::before { content: "\e9e1"; }
+.ga-icon-jenda::before { content: "\ea0b"; }
 .ga-icon-key::before { content: "\e927"; }
 .ga-icon-lamp::before { content: "\e928"; }
+.ga-icon-lang-css::before { content: "\ea0c"; }
+.ga-icon-lang-django::before { content: "\ea0d"; }
+.ga-icon-lang-html::before { content: "\ea0e"; }
+.ga-icon-lang-javascript::before { content: "\ea0f"; }
+.ga-icon-lang-python::before { content: "\ea10"; }
 .ga-icon-lasso::before { content: "\e99a"; }
 .ga-icon-layers::before { content: "\e929"; }
 .ga-icon-leaf::before { content: "\e9e2"; }
@@ -168,8 +186,12 @@
 .ga-icon-logo-android::before { content: "\e9bd"; }
 .ga-icon-logo-apple::before { content: "\e9be"; }
 .ga-icon-logo-facebook::before { content: "\e9bf"; }
+.ga-icon-logo-github::before { content: "\ea11"; }
+.ga-icon-logo-instagram::before { content: "\ea12"; }
 .ga-icon-logo-linkedin::before { content: "\e9c0"; }
 .ga-icon-logo-microsoft::before { content: "\e9c1"; }
+.ga-icon-logo-qgis::before { content: "\ea13"; }
+.ga-icon-logo-wagtail::before { content: "\ea14"; }
 .ga-icon-logo-x::before { content: "\e9c2"; }
 .ga-icon-logo-youtube::before { content: "\e9c3"; }
 .ga-icon-magnet::before { content: "\e92e"; }
