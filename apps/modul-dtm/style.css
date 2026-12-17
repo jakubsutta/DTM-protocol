@@ -236,7 +236,8 @@ html, body {
   color: #ffffff !important;
 }
 
-.app-header .header-btn svg {
+.app-header .header-btn svg,
+.app-header .header-btn ga-icon {
   flex-shrink: 0;
   color: #ffffff;
 }
@@ -497,11 +498,13 @@ html, body {
   letter-spacing: 0.04em;
 }
 
-.sidebar-title svg {
+.sidebar-title svg,
+.sidebar-title ga-icon {
   color: #103778;
 }
 
-[data-theme="dark"] .sidebar-title svg {
+[data-theme="dark"] .sidebar-title svg,
+[data-theme="dark"] .sidebar-title ga-icon {
   color: #60a5fa;
 }
 
@@ -571,7 +574,8 @@ html, body {
   user-select: none;
 }
 
-.sidebar-tab-btn svg {
+.sidebar-tab-btn svg,
+.sidebar-tab-btn ga-icon {
   display: block;
   opacity: 0.8;
   transition: opacity 0.15s ease;
@@ -592,7 +596,8 @@ html, body {
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
 }
 
-.sidebar-tab-btn.active svg {
+.sidebar-tab-btn.active svg,
+.sidebar-tab-btn.active ga-icon {
   color: #103778;
   opacity: 1;
 }
@@ -603,7 +608,8 @@ html, body {
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
 }
 
-[data-theme="dark"] .sidebar-tab-btn.active svg {
+[data-theme="dark"] .sidebar-tab-btn.active svg,
+[data-theme="dark"] .sidebar-tab-btn.active ga-icon {
   color: #60a5fa;
 }
 
@@ -704,7 +710,8 @@ html, body {
   border-color: rgba(56, 189, 248, 0.3);
 }
 
-.dtm-notice svg {
+.dtm-notice svg,
+.dtm-notice ga-icon {
   flex-shrink: 0;
   margin-top: 1px;
 }
@@ -1039,7 +1046,8 @@ html, body {
   color: #103778;
 }
 
-.layer-icon svg {
+.layer-icon svg,
+.layer-icon ga-icon {
   display: block;
 }
 
@@ -1452,11 +1460,13 @@ input:checked + .slider-round:before {
   display: none;
 }
 
-.dtm-details-summary svg {
+.dtm-details-summary svg,
+.dtm-details-summary ga-icon {
   transition: transform 0.18s ease;
 }
 
-.dtm-all-props-details[open] .dtm-details-summary svg {
+.dtm-all-props-details[open] .dtm-details-summary svg,
+.dtm-all-props-details[open] .dtm-details-summary ga-icon {
   transform: rotate(180deg);
 }
 
@@ -1571,6 +1581,7 @@ input:checked + .slider-round:before {
 .dtm-empty-icon {
   width: 32px;
   height: 32px;
+  font-size: 32px;
   color: var(--text-muted);
   opacity: 0.7;
 }
@@ -1616,7 +1627,8 @@ input:checked + .slider-round:before {
   transform: translateY(-1px);
 }
 
-.btn-nahlizeni svg {
+.btn-nahlizeni svg,
+.btn-nahlizeni ga-icon {
   flex-shrink: 0;
 }
 
@@ -3276,6 +3288,40 @@ input:checked + .slider-round:before {
   flex-shrink: 0;
   border-radius: 4px;
   background: #f1f5f9;
+}
+
+/* --------------------------------------------------------------------------
+   GISAdmin icon set (ga-icon) – ikony v celém modulu
+   -------------------------------------------------------------------------- */
+.layer-icon .ga-icon {
+  font-size: 15px;
+}
+
+.group-chevron-icon .ga-icon {
+  display: block;
+}
+
+.btn-close-popover .ga-icon,
+.search-clear-btn .ga-icon {
+  font-size: 11px;
+  vertical-align: middle;
+}
+
+.leaflet-control-zoom a .ga-icon {
+  font-size: 13px;
+  vertical-align: -0.1em;
+}
+
+/* Křížek zavření popupu Leafletu jako ikona ga-icon-close */
+.leaflet-container a.leaflet-popup-close-button span {
+  display: none;
+}
+
+.leaflet-container a.leaflet-popup-close-button::before {
+  content: "\e98e";
+  font-family: "ga-icon";
+  font-size: 12px;
+  line-height: 1;
 }
 
 /* Responsive */

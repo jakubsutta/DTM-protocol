@@ -32,7 +32,7 @@
 
   var MENUS = [
     {
-      key: "analysis", label: "Analýza", title: "Stavby na parcele, sousední parcely a odstup od hranice",
+      key: "analysis", ga: "search", label: "Analýza", title: "Stavby na parcele, sousední parcely a odstup od hranice",
       icon: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/><path d="M8 11h6"/><path d="M11 8v6"/>',
       items: [
         ["buildings", "Co je na parcele", "stavby, adresy, zastavěná plocha"],
@@ -41,7 +41,7 @@
       ]
     },
     {
-      key: "export", label: "Export", title: "Stažení vybraných parcel a odkaz",
+      key: "export", ga: "square-download", label: "Export", title: "Stažení vybraných parcel a odkaz",
       icon: '<path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/>',
       items: [
         ["csv", "Seznam parcel (CSV)", "pro Excel"],
@@ -171,8 +171,10 @@
     return MENUS.map(function (m) {
       return '<span class="parcel-tools-menu-wrap">' +
         '<button type="button" class="parcel-tools-btn" data-menu="' + m.key + '" aria-haspopup="true" aria-expanded="false" aria-label="' + m.label + '" title="' + m.title + '">' +
-          util.ICON + m.icon + '</svg><span>' + m.label + '</span>' +
-          '<svg class="parcel-tools-caret" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>' +
+          util.iconHtml(m.icon, m.ga) + '<span>' + m.label + '</span>' +
+          (window.JENDA_GA_ICON
+            ? '<i class="ga-icon ga-icon-chevron-down parcel-tools-caret" aria-hidden="true"></i>'
+            : '<svg class="parcel-tools-caret" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>') +
         '</button>' +
         '<div class="parcel-tools-menu" role="menu" aria-label="' + m.label + '" hidden>' +
           m.items.map(function (it) {
@@ -193,7 +195,7 @@
     panel.hidden = true;
     panel.innerHTML =
       '<header><h3></h3><button type="button" class="parcel-tools-btn" aria-label="Zavřít panel" title="Zavřít">' +
-        util.ICON + '<path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></header>' +
+        util.iconHtml('<path d="M18 6 6 18"/><path d="m6 6 12 12"/>', "close") + '</button></header>' +
       '<div class="parcel-tools-panel-body"></div>';
     L.DomEvent.disableClickPropagation(panel);
     L.DomEvent.disableScrollPropagation(panel);

@@ -80,7 +80,8 @@
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.parcel-tools-btn svg {
+.parcel-tools-btn svg,
+.parcel-tools-btn .ga-icon {
   flex-shrink: 0;
   color: var(--parcel-tools-text);
 }
@@ -101,7 +102,8 @@
   color: #ffffff;
 }
 
-.parcel-tools-btn.is-active svg {
+.parcel-tools-btn.is-active svg,
+.parcel-tools-btn.is-active .ga-icon {
   color: #ffffff;
 }
 
@@ -110,7 +112,8 @@
   cursor: not-allowed;
 }
 
-.parcel-tools-clear svg {
+.parcel-tools-clear svg,
+.parcel-tools-clear .ga-icon {
   color: currentColor;
 }
 
@@ -485,4 +488,13 @@
 
 .parcel-tools-panel output {
   display: block;
+}
+
+/* Ikony z GISAdmin icon setu (ga-icon) – velikost odpovídá SVG ikonám */
+.parcel-tools-btn .ga-icon {
+  font-size: 15px;
+}
+
+.parcel-tools-btn .ga-icon.parcel-tools-caret {
+  font-size: 10px;
 }

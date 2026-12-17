@@ -118,6 +118,9 @@
       zoomDisp.textContent = state.map.getZoom();
       zoomIn.parentNode.insertBefore(zoomDisp, zoomOut);
     }
+    // Ikony + / − z GISAdmin icon setu místo textu
+    if (zoomIn && !zoomIn.querySelector(".ga-icon")) zoomIn.innerHTML = '<i class="ga-icon ga-icon-plus" aria-hidden="true"></i>';
+    if (zoomOut && !zoomOut.querySelector(".ga-icon")) zoomOut.innerHTML = '<i class="ga-icon ga-icon-minus" aria-hidden="true"></i>';
   }
 
   // 2. Basemap Control (výběr Ortofoto / ZTM / OSM)
@@ -129,16 +132,12 @@
 
         container.innerHTML =
           '<button type="button" id="btn-basemap-toggle" class="basemap-toggle-btn" title="Přepnout podkladovou mapu" aria-label="Podkladové mapy">' +
-            '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
-              '<polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>' +
-              '<line x1="8" y1="2" x2="8" y2="18"></line>' +
-              '<line x1="16" y1="6" x2="16" y2="22"></line>' +
-            '</svg>' +
+            '<i class="ga-icon ga-icon-map" style="font-size:17px" aria-hidden="true"></i>' +
           '</button>' +
           '<div id="basemap-popover" class="basemap-popover">' +
             '<div class="basemap-popover-header">' +
               '<span>Podkladová mapa</span>' +
-              '<button type="button" id="btn-close-basemap" class="btn-close-popover" title="Zavřít">✕</button>' +
+              '<button type="button" id="btn-close-basemap" class="btn-close-popover" title="Zavřít" aria-label="Zavřít"><i class="ga-icon ga-icon-close" aria-hidden="true"></i></button>' +
             '</div>' +
             '<div class="base-map-options">' +
               '<label class="base-map-item active" data-basemap="orto">' +
@@ -229,9 +228,7 @@
         var container = L.DomUtil.create("div", "leaflet-bar leaflet-control elevation-control");
         container.innerHTML =
           '<button type="button" id="btn-elevation-toggle" class="elevation-toggle-btn" title="Měření nadmořské výšky (DMR 5G ČÚZK)" aria-label="Měření výšky">' +
-            '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
-              '<path d="m8 3 4 8 5-5 5 15H2L8 3z"></path>' +
-            '</svg>' +
+            '<i class="ga-icon ga-icon-mountains" style="font-size:17px" aria-hidden="true"></i>' +
           '</button>';
 
         L.DomEvent.disableClickPropagation(container);
@@ -298,10 +295,7 @@
 
         container.innerHTML =
           '<button type="button" id="btn-search-toggle" class="search-toggle-btn" title="Hledat adresu, parcelu nebo KÚ (RÚIAN)" aria-label="Vyhledávání">' +
-            '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
-              '<circle cx="11" cy="11" r="8"></circle>' +
-              '<line x1="21" y1="21" x2="16.65" y2="16.65"></line>' +
-            '</svg>' +
+            '<i class="ga-icon ga-icon-search" style="font-size:17px" aria-hidden="true"></i>' +
           '</button>' +
           '<div id="search-flyout" class="search-flyout">' +
             '<div class="search-flyout-header">' +
@@ -310,12 +304,12 @@
                 '<button type="button" class="search-tab-btn" data-tab="parcela">Parcela</button>' +
                 '<button type="button" class="search-tab-btn" data-tab="ku">Kat. území</button>' +
               '</div>' +
-              '<button type="button" id="btn-close-search" class="btn-close-popover" title="Zavřít">✕</button>' +
+              '<button type="button" id="btn-close-search" class="btn-close-popover" title="Zavřít" aria-label="Zavřít"><i class="ga-icon ga-icon-close" aria-hidden="true"></i></button>' +
             '</div>' +
             '<div class="search-tab-content active" id="tab-adresa">' +
               '<div class="search-input-wrapper">' +
                 '<input type="text" id="search-input-adresa" class="search-input" placeholder="Zadejte obec, ulici, č.p. ..." autocomplete="off">' +
-                '<button type="button" id="btn-clear-search-adresa" class="btn-clear-input" title="Vymazat">✕</button>' +
+                '<button type="button" id="btn-clear-search-adresa" class="btn-clear-input" title="Vymazat" aria-label="Vymazat"><i class="ga-icon ga-icon-close" aria-hidden="true"></i></button>' +
               '</div>' +
               '<div id="search-results-adresa" class="search-results-list"></div>' +
             '</div>' +
@@ -349,7 +343,7 @@
             '<div class="search-tab-content" id="tab-ku">' +
               '<div class="search-input-wrapper">' +
                 '<input type="text" id="search-input-ku" class="search-input" placeholder="Název katastrálního území..." autocomplete="off">' +
-                '<button type="button" id="btn-clear-search-ku" class="btn-clear-input" title="Vymazat">✕</button>' +
+                '<button type="button" id="btn-clear-search-ku" class="btn-clear-input" title="Vymazat" aria-label="Vymazat"><i class="ga-icon ga-icon-close" aria-hidden="true"></i></button>' +
               '</div>' +
               '<div id="search-results-ku" class="search-results-list"></div>' +
             '</div>' +
@@ -696,7 +690,7 @@
       var num = props.cisloparcely || (props.kmenovecislo + (props.poddelenicisla ? "/" + props.poddelenicisla : ""));
       resultsEl.innerHTML =
         '<div style="padding:8px 6px; font-size:11.5px; color:#16a34a; font-weight:600; display:flex; align-items:center; gap:6px;">' +
-          '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>' +
+          '<i class="ga-icon ga-icon-check" style="font-size:14px" aria-hidden="true"></i>' +
           '<span>Parcela č. ' + num + ' byla nalezena a zobrazena na mapě.</span>' +
         '</div>';
     }
@@ -789,29 +783,17 @@
 
         container.innerHTML =
           '<button type="button" id="btn-measure-toggle" class="measure-toggle-btn" title="Měření vzdálenosti a plochy" aria-label="Měření">' +
-            '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
-              '<path d="M21.3 8.7 8.7 21.3c-1 1-2.6 1-3.6 0l-1.4-1.4c-1-1-1-2.6 0-3.6L16.3 3.7c1-1 2.6-1 3.6 0l1.4 1.4c1 1 1 2.6 0 3.6z"></path>' +
-              '<path d="m7.5 10.5 2 2"></path>' +
-              '<path d="m10.5 7.5 2 2"></path>' +
-              '<path d="m13.5 4.5 2 2"></path>' +
-              '<path d="m4.5 13.5 2 2"></path>' +
-            '</svg>' +
+            '<i class="ga-icon ga-icon-ruler" style="font-size:17px" aria-hidden="true"></i>' +
           '</button>' +
           '<div id="measure-popover" class="measure-popover">' +
             '<div class="measure-popover-header">' +
               '<span>Měření v mapě</span>' +
-              '<button type="button" id="btn-close-measure" class="btn-close-popover" title="Zavřít">✕</button>' +
+              '<button type="button" id="btn-close-measure" class="btn-close-popover" title="Zavřít" aria-label="Zavřít"><i class="ga-icon ga-icon-close" aria-hidden="true"></i></button>' +
             '</div>' +
             '<div class="measure-options">' +
               '<button type="button" class="measure-mode-btn" data-measure="line">' +
                 '<div class="measure-mode-icon">' +
-                  '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">' +
-                    '<polyline points="4 19 10 7 15 15 20 5"></polyline>' +
-                    '<circle cx="4" cy="19" r="2" fill="currentColor"></circle>' +
-                    '<circle cx="10" cy="7" r="2" fill="currentColor"></circle>' +
-                    '<circle cx="15" cy="15" r="2" fill="currentColor"></circle>' +
-                    '<circle cx="20" cy="5" r="2" fill="currentColor"></circle>' +
-                  '</svg>' +
+                  '<i class="ga-icon ga-icon-line-shape" style="font-size:16px" aria-hidden="true"></i>' +
                 '</div>' +
                 '<div class="measure-mode-info">' +
                   '<span class="measure-mode-title">Měření délky / linie</span>' +
@@ -820,14 +802,7 @@
               '</button>' +
               '<button type="button" class="measure-mode-btn" data-measure="area">' +
                 '<div class="measure-mode-icon">' +
-                  '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">' +
-                    '<polygon points="12 2 22 8.5 18 21 6 21 2 8.5 12 2" stroke-dasharray="2 2"></polygon>' +
-                    '<circle cx="12" cy="2" r="2" fill="currentColor"></circle>' +
-                    '<circle cx="22" cy="8.5" r="2" fill="currentColor"></circle>' +
-                    '<circle cx="18" cy="21" r="2" fill="currentColor"></circle>' +
-                    '<circle cx="6" cy="21" r="2" fill="currentColor"></circle>' +
-                    '<circle cx="2" cy="8.5" r="2" fill="currentColor"></circle>' +
-                  '</svg>' +
+                  '<i class="ga-icon ga-icon-polygon-shape" style="font-size:16px" aria-hidden="true"></i>' +
                 '</div>' +
                 '<div class="measure-mode-info">' +
                   '<span class="measure-mode-title">Měření plochy</span>' +
@@ -837,7 +812,7 @@
             '</div>' +
             '<div class="measure-popover-footer">' +
               '<button type="button" id="btn-measure-clear" class="btn-measure-clear" title="Smazat nakreslené měření">' +
-                '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>' +
+                '<i class="ga-icon ga-icon-trash" style="font-size:12px" aria-hidden="true"></i>' +
                 '<span>Vymazat měření</span>' +
               '</button>' +
               '<div class="measure-hint">' +
@@ -2015,7 +1990,7 @@
           wmsGraphicHtml +
           (def.docUrl
             ? '<div style="margin-top:6px; text-align:right;"><a href="' + def.docUrl + '" target="_blank" rel="noopener noreferrer" class="legend-doc-link">' +
-                '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>' +
+                '<i class="ga-icon ga-icon-export" style="font-size:11px" aria-hidden="true"></i>' +
                 '<span>' + (def.docTitle || "Dokumentace ČÚZK") + '</span>' +
               '</a></div>'
             : "") +
@@ -2025,7 +2000,7 @@
 
     var docLinkHtml = def.docUrl
       ? '<a href="' + def.docUrl + '" target="_blank" rel="noopener noreferrer" class="legend-doc-link">' +
-          '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>' +
+          '<i class="ga-icon ga-icon-export" style="font-size:11px" aria-hidden="true"></i>' +
           '<span>' + (def.docTitle || "Znakový klíč (PDF)") + '</span>' +
         '</a>'
       : '<span style="font-size:9.5px; color:var(--text-muted);">' + def.provider + '</span>';
@@ -2054,18 +2029,13 @@
     return (
       '<div class="legend-empty-state">' +
         '<div class="legend-empty-icon">' +
-          '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">' +
-            '<rect x="3" y="3" width="18" height="18" rx="2"></rect>' +
-            '<line x1="8" y1="7" x2="16" y2="7"></line>' +
-            '<line x1="8" y1="12" x2="16" y2="12"></line>' +
-            '<line x1="8" y1="17" x2="12" y2="17"></line>' +
-          '</svg>' +
+          '<i class="ga-icon ga-icon-list" style="font-size:34px" aria-hidden="true"></i>' +
         '</div>' +
         '<div class="legend-empty-title">Žádná vrstva není aktivní</div>' +
         '<div class="legend-empty-text">V mapě momentálně není zapnutá žádná vrstva katastru ani RÚIAN.</div>' +
         '<div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">' +
           '<button type="button" class="btn-legend-switch-tab" id="btn-empty-goto-layers">' +
-            '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>' +
+            '<i class="ga-icon ga-icon-layers" style="font-size:13px" aria-hidden="true"></i>' +
             '<span>Vybrat vrstvy</span>' +
           '</button>' +
           '<button type="button" class="btn-sidebar-action active" id="btn-empty-show-all" style="border:1px solid rgba(201,98,98,0.4);">' +
@@ -2189,12 +2159,7 @@
         btn.setAttribute("title", "Zobrazit legendu vrstvy");
         btn.setAttribute("aria-label", "Legenda vrstvy " + KAT_LEGEND_DATA[layerKey].title);
         btn.innerHTML =
-          '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
-            '<rect x="3" y="3" width="18" height="18" rx="2"></rect>' +
-            '<line x1="8" y1="7" x2="16" y2="7"></line>' +
-            '<line x1="8" y1="12" x2="16" y2="12"></line>' +
-            '<line x1="8" y1="17" x2="12" y2="17"></line>' +
-          '</svg>';
+          '<i class="ga-icon ga-icon-list" style="font-size:12px" aria-hidden="true"></i>';
 
         if (switchControl && switchControl.parentNode === mainRow) {
           mainRow.insertBefore(rightControls, switchControl);
@@ -2238,11 +2203,7 @@
         subBtn.setAttribute("title", "Zobrazit legendu vrstvy");
         subBtn.setAttribute("aria-label", "Legenda vrstvy " + KAT_LEGEND_DATA[subKey].title);
         subBtn.innerHTML =
-          '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
-            '<rect x="3" y="3" width="18" height="18" rx="2"></rect>' +
-            '<line x1="8" y1="7" x2="16" y2="7"></line>' +
-            '<line x1="8" y1="12" x2="16" y2="12"></line>' +
-          '</svg>';
+          '<i class="ga-icon ga-icon-list" style="font-size:11px" aria-hidden="true"></i>';
 
         subItem.appendChild(subBtn);
 
@@ -2886,7 +2847,7 @@
 
         '<div class="dtm-popup-footer" style="margin-top:10px; display:flex; flex-direction:column; gap:6px;">' +
           '<a href="' + nahlizeniUrl + '" target="_blank" rel="noopener noreferrer" class="btn-nahlizeni-link" style="display:inline-flex; align-items:center; justify-content:center; gap:6px; width:100%; padding:8px 12px; font-size:11.5px; font-weight:700; color:#ffffff; background:linear-gradient(135deg,#c96262 0%,#b85454 100%); border-radius:6px; text-decoration:none; box-shadow:0 2px 6px rgba(184,84,84,0.3);">' +
-            '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>' +
+            '<i class="ga-icon ga-icon-export" style="font-size:14px" aria-hidden="true"></i>' +
             '<span>Otevřít v Nahlížení do KN (ČÚZK)</span>' +
           '</a>' +
           (vdpUrl ?
@@ -3199,9 +3160,7 @@
       '<div class="dtm-popup-card elevation-popup-card">' +
         '<div class="dtm-popup-top">' +
           '<div class="dtm-popup-badge" style="background-color:rgba(2, 132, 199, 0.12); color:#0284c7; border:1px solid rgba(2, 132, 199, 0.3);">' +
-            '<svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" style=\"margin-right:4px;\">' +
-              '<path d=\"m8 3 4 8 5-5 5 15H2L8 3z\"></path>' +
-            '</svg>' +
+            '<i class="ga-icon ga-icon-mountains" style="font-size:12px; margin-right:4px" aria-hidden="true"></i>' +
             'Výškový bod (DMR 5G)' +
           '</div>' +
           '<span class="elevation-sys-tag">Bpv (Balt po vyrovnání)</span>' +
@@ -3217,7 +3176,7 @@
           '</div>' +
           (hasElev ? (
             '<button type="button" class="btn-elevation-copy-main" id="btn-copy-elev" title="Kopírovat hodnotu nadmořské výšky do schránky">' +
-              '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>' +
+              '<i class="ga-icon ga-icon-copy" style="font-size:13px" aria-hidden="true"></i>' +
               '<span>Kopírovat výšku (' + elevFormatted + ' m)</span>' +
             '</button>'
           ) : "") +
@@ -3252,7 +3211,7 @@
         '<div class="dtm-popup-footer">' +
           '<span class="elevation-source-info">ČÚZK DMR 5G (rastr 2 m)</span>' +
           '<button type="button" class="btn-copy-all-xyz" id="btn-copy-all" title="Kopírovat souřadnice i výšku Y, X, Z">' +
-            '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>' +
+            '<i class="ga-icon ga-icon-copy" style="font-size:11px" aria-hidden="true"></i>' +
             '<span>Kopírovat Y, X, Z</span>' +
           '</button>' +
         '</div>' +

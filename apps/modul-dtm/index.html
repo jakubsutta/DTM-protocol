@@ -16,10 +16,12 @@
 
   <!-- Shared Atomicon Design System -->
   <link rel="stylesheet" href="../../assets/css/design-system.css">
+  <!-- GISAdmin icon set (ga-icon) – ikony celého modulu -->
+  <link rel="stylesheet" href="../../tools/experimentalni/ga-icon/ga-icon.css?v=1.6.0">
   <!-- Lišta nástrojů vybrané parcely -->
-  <link rel="stylesheet" href="../../assets/css/parcel-tools.css?v=20261213m">
+  <link rel="stylesheet" href="../../assets/css/parcel-tools.css?v=20261217a">
   <!-- Modul DTM Styles -->
-  <link rel="stylesheet" href="style.css?v=20261213a">
+  <link rel="stylesheet" href="style.css?v=20261217a">
 </head>
 <body>
 
@@ -28,20 +30,13 @@
     <header class="app-header">
       <div class="header-left">
         <a href="../../index.html" class="btn-back-dashboard" title="Zpět na hlavní přehled J.E.N.D.A.">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="19" y1="12" x2="5" y2="12"></line>
-            <polyline points="12 19 5 12 12 5"></polyline>
-          </svg>
+          <i class="ga-icon ga-icon-arrow-left" style="font-size:14px" aria-hidden="true"></i>
           <span>Dashboard</span>
         </a>
 
         <div class="brand-wrapper">
           <div class="brand-logo-icon">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
-              <polyline points="2 17 12 22 22 17"></polyline>
-              <polyline points="2 12 12 17 22 12"></polyline>
-            </svg>
+            <i class="ga-icon ga-icon-layers" style="font-size:18px" aria-hidden="true"></i>
           </div>
           <div class="brand-title">
             <strong>Modul DTM</strong>
@@ -74,20 +69,11 @@
           <!-- Přepínání záložek: Vrstvy vs Legenda -->
           <div class="sidebar-tabs-nav" role="tablist">
             <button type="button" class="sidebar-tab-btn active" id="tab-btn-layers" role="tab" aria-selected="true" title="Přepnout na výběr vrstev">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
-                <polyline points="2 17 12 22 22 17"></polyline>
-                <polyline points="2 12 12 17 22 12"></polyline>
-              </svg>
+              <i class="ga-icon ga-icon-layers" style="font-size:13px" aria-hidden="true"></i>
               <span>Vrstvy</span>
             </button>
             <button type="button" class="sidebar-tab-btn" id="tab-btn-legend" role="tab" aria-selected="false" title="Přepnout na znakový klíč a legendu">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="3" width="18" height="18" rx="2"></rect>
-                <line x1="8" y1="7" x2="16" y2="7"></line>
-                <line x1="8" y1="12" x2="16" y2="12"></line>
-                <line x1="8" y1="17" x2="12" y2="17"></line>
-              </svg>
+              <i class="ga-icon ga-icon-list" style="font-size:13px" aria-hidden="true"></i>
               <span>Legenda</span>
               <span class="legend-badge-count" id="legend-active-count" style="display: none;">0</span>
             </button>
@@ -117,11 +103,7 @@
             </div>
 
             <div class="dtm-notice">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <circle cx="12" cy="12" r="10"></circle>
-                <line x1="12" y1="16" x2="12" y2="12"></line>
-                <line x1="12" y1="8" x2="12.01" y2="8"></line>
-              </svg>
+              <i class="ga-icon ga-icon-info-circle" style="font-size:12px" aria-hidden="true"></i>
               <span>Vrstvy DTM od zoomu 14+. Kliknutím do mapy zobrazíte atributy sítě; parcelu jen se zapnutou katastrální mapou.</span>
             </div>
 
@@ -129,7 +111,7 @@
             <div class="layer-group-card" data-group="dtm_di">
               <div class="layer-group-header" title="Klikněte pro rozbalení / sbalení podskupin DI">
                 <div class="layer-group-left">
-                  <span class="layer-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21 8 3"/><path d="M20 21 16 3"/><path d="M12 4v2"/><path d="M12 10v3"/><path d="M12 17v3"/></svg></span>
+                  <span class="layer-icon" aria-hidden="true"><i class="ga-icon ga-icon-road" style="font-size:15px" aria-hidden="true"></i></span>
                   <span class="layer-title">Dopravní infrastruktura (DI)</span>
                   <span class="group-count-badge" id="badge-count-di">0/3</span>
                 </div>
@@ -139,9 +121,7 @@
                     <span class="slider-round"></span>
                   </label>
                   <span class="group-chevron-icon" aria-hidden="true">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                      <polyline points="6 9 12 15 18 9"></polyline>
-                    </svg>
+                    <i class="ga-icon ga-icon-chevron-down" style="font-size:14px" aria-hidden="true"></i>
                   </span>
                 </div>
               </div>
@@ -179,7 +159,7 @@
             <div class="layer-group-card" data-group="dtm_ti">
               <div class="layer-group-header" title="Klikněte pro rozbalení / sbalení podskupin TI">
                 <div class="layer-group-left">
-                  <span class="layer-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v4a6 6 0 0 1-12 0V8Z"/></svg></span>
+                  <span class="layer-icon" aria-hidden="true"><i class="ga-icon ga-icon-cord-plug" style="font-size:15px" aria-hidden="true"></i></span>
                   <span class="layer-title">Technická infrastruktura (TI)</span>
                   <span class="group-count-badge" id="badge-count-ti">0/7</span>
                 </div>
@@ -189,9 +169,7 @@
                     <span class="slider-round"></span>
                   </label>
                   <span class="group-chevron-icon" aria-hidden="true">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                      <polyline points="6 9 12 15 18 9"></polyline>
-                    </svg>
+                    <i class="ga-icon ga-icon-chevron-down" style="font-size:14px" aria-hidden="true"></i>
                   </span>
                 </div>
               </div>
@@ -257,7 +235,7 @@
             <div class="layer-card" data-layer="dtm_pripojky">
               <div class="layer-card-main">
                 <label class="layer-label-group">
-                  <span class="layer-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5" r="2"/><circle cx="18" cy="19" r="2"/><path d="M6 7v4a6 6 0 0 0 6 6h4"/><path d="M6 11V21"/></svg></span>
+                  <span class="layer-icon" aria-hidden="true"><i class="ga-icon ga-icon-route" style="font-size:15px" aria-hidden="true"></i></span>
                   <span class="layer-title">Přípojky TI</span>
                 </label>
                 <label class="switch-control" title="Zapnout / vypnout Přípojky TI">
@@ -276,7 +254,7 @@
             <div class="layer-card" data-layer="dtm_zps_lb">
               <div class="layer-card-main">
                 <label class="layer-label-group">
-                  <span class="layer-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="19" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><path d="M6.5 17.5l4-4"/><path d="M13.5 10.5l4-4"/></svg></span>
+                  <span class="layer-icon" aria-hidden="true"><i class="ga-icon ga-icon-vertex-line" style="font-size:15px" aria-hidden="true"></i></span>
                   <span class="layer-title">ZPS – Linie a body</span>
                 </label>
                 <label class="switch-control" title="Zapnout / vypnout ZPS linie a body">
@@ -295,7 +273,7 @@
             <div class="layer-card" data-layer="dtm_zps_pl_bar">
               <div class="layer-card-main">
                 <label class="layer-label-group">
-                  <span class="layer-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r="1.2"/><circle cx="17.5" cy="10.5" r="1.2"/><circle cx="8.5" cy="7.5" r="1.2"/><circle cx="6.5" cy="12.5" r="1.2"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.5-.7 1.5-1.5 0-.4-.1-.7-.4-1-.2-.3-.4-.6-.4-1 0-.8.7-1.5 1.5-1.5H16c3.3 0 6-2.7 6-6 0-5-4.5-9-10-9z"/></svg></span>
+                  <span class="layer-icon" aria-hidden="true"><i class="ga-icon ga-icon-eyedropper" style="font-size:15px" aria-hidden="true"></i></span>
                   <span class="layer-title">ZPS – Plochy (barevné)</span>
                 </label>
                 <label class="switch-control" title="Zapnout / vypnout ZPS barevné plochy">
@@ -314,7 +292,7 @@
             <div class="layer-card" data-layer="dtm_zps_pl_seda">
               <div class="layer-card-main">
                 <label class="layer-label-group">
-                  <span class="layer-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>
+                  <span class="layer-icon" aria-hidden="true"><i class="ga-icon ga-icon-thumbnails" style="font-size:15px" aria-hidden="true"></i></span>
                   <span class="layer-title">ZPS – Plochy (šedé)</span>
                 </label>
                 <label class="switch-control" title="Zapnout / vypnout ZPS šedé plochy">
@@ -336,7 +314,7 @@
             <div class="layer-card" data-layer="kn">
               <div class="layer-card-main">
                 <label class="layer-label-group">
-                  <span class="layer-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="1.5"/><path d="M3 12h8v9"/><path d="M11 12l5-9"/><path d="M11 12h10"/></svg></span>
+                  <span class="layer-icon" aria-hidden="true"><i class="ga-icon ga-icon-cadastre" style="font-size:15px" aria-hidden="true"></i></span>
                   <span class="layer-title">Katastrální mapa (ČÚZK)</span>
                 </label>
                 <label class="switch-control" title="Zapnout / vypnout Katastrální mapu">
@@ -355,7 +333,7 @@
             <div class="layer-card" data-layer="ku_hranice">
               <div class="layer-card-main">
                 <label class="layer-label-group">
-                  <span class="layer-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 6-3 11H6L3 9z" stroke-dasharray="3.5 2.5"/><circle cx="12" cy="12" r="1.3"/></svg></span>
+                  <span class="layer-icon" aria-hidden="true"><i class="ga-icon ga-icon-polygon-shape" style="font-size:15px" aria-hidden="true"></i></span>
                   <span class="layer-title">Hranice katastrálních území</span>
                 </label>
                 <label class="switch-control" title="Zapnout / vypnout hranice katastrálních území">
@@ -374,7 +352,7 @@
             <div class="layer-card" data-layer="adresni_mista">
               <div class="layer-card-main">
                 <label class="layer-label-group">
-                  <span class="layer-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+                  <span class="layer-icon" aria-hidden="true"><i class="ga-icon ga-icon-map-marker" style="font-size:15px" aria-hidden="true"></i></span>
                   <span class="layer-title">Adresní místa (čísla domů)</span>
                 </label>
                 <label class="switch-control" title="Zapnout / vypnout adresní místa (od přiblížení 17)">
@@ -421,11 +399,13 @@
   <!-- Vlastní vrstva adresních míst (RÚIAN, canvas) -->
   <script src="../../assets/js/adresni-mista.js?v=20261210a"></script>
   <!-- Lišta nástrojů vybrané parcely (rozměry, lomové body, výměra) -->
-  <script src="../../assets/js/parcel-tools.js?v=20261213m"></script>
-  <script src="../../assets/js/parcel-tools-extra.js?v=20261213m"></script>
+  <!-- Sdílené nástroje parcel kreslí ikony z ga-icon místo SVG -->
+  <script>window.JENDA_GA_ICON = true;</script>
+  <script src="../../assets/js/parcel-tools.js?v=20261217a"></script>
+  <script src="../../assets/js/parcel-tools-extra.js?v=20261217a"></script>
   <!-- Shared Atomicon Core (Theme manager) -->
   <script src="../../assets/js/atomicon-core.js"></script>
   <!-- App JS -->
-  <script src="app.js?v=20261213m"></script>
+  <script src="app.js?v=20261217a"></script>
 </body>
 </html>

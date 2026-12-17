@@ -36,17 +36,26 @@
   var LABEL_HEIGHT = 17;      // výška popisku v px (pro kontrolu překryvů)
 
   var ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+
+  // Ikona tlačítka: SVG, nebo ikona z GISAdmin icon setu (ga-icon), pokud ji stránka
+  // zapne přes window.JENDA_GA_ICON = true a připojí ga-icon.css
+  function iconHtml(svgInner, gaName) {
+    if (window.JENDA_GA_ICON && gaName) {
+      return '<i class="ga-icon ga-icon-' + gaName + '" aria-hidden="true"></i>';
+    }
+    return ICON + svgInner + '</svg>';
+  }
   var TOOLS = [
     {
-      key: "dims", label: "Rozměry", title: "Zobrazit délky všech stran vybrané parcely v metrech",
+      key: "dims", ga: "ruler", label: "Rozměry", title: "Zobrazit délky všech stran vybrané parcely v metrech",
       icon: '<path d="M21.3 8.7 8.7 21.3a1 1 0 0 1-1.4 0l-4.6-4.6a1 1 0 0 1 0-1.4L15.3 2.7a1 1 0 0 1 1.4 0l4.6 4.6a1 1 0 0 1 0 1.4Z"/><path d="m7.5 10.5 2 2"/><path d="m10.5 7.5 2 2"/><path d="m13.5 4.5 2 2"/><path d="m4.5 13.5 2 2"/>'
     },
     {
-      key: "points", label: "Lomové body", title: "Zobrazit lomové body vybrané parcely (po najetí myší souřadnice S-JTSK)",
+      key: "points", ga: "vertex-path", label: "Lomové body", title: "Zobrazit lomové body vybrané parcely (po najetí myší souřadnice S-JTSK)",
       icon: '<path d="M6.6 6.2 17 7.6"/><path d="m18.6 9.6-2 7.6"/><path d="M14 18.6 7 16"/><path d="M5 14V8"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="8" r="2"/><circle cx="16" cy="19" r="2"/><circle cx="5" cy="16" r="2"/>'
     },
     {
-      key: "area", label: "Výměra", title: "Zobrazit výměru a obvod uprostřed vybrané parcely",
+      key: "area", ga: "square-shape", label: "Výměra", title: "Zobrazit výměru a obvod uprostřed vybrané parcely",
       icon: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="m8 16 8-8"/><path d="M12 8h4v4"/><path d="M12 16H8v-4"/>'
     }
   ];
@@ -54,11 +63,11 @@
   // Jednorázové akce s vybranou parcelou
   var ACTIONS = [
     {
-      key: "info", label: "Informace", title: "Zobrazit údaje o vybrané parcele",
+      key: "info", ga: "info-circle", label: "Informace", title: "Zobrazit údaje o vybrané parcele",
       icon: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>'
     },
     {
-      key: "center", label: "Vycentrovat", title: "Vycentrovat mapu na vybranou parcelu",
+      key: "center", ga: "dot-circle", label: "Vycentrovat", title: "Vycentrovat mapu na vybranou parcelu",
       icon: '<circle cx="12" cy="12" r="7"/><path d="M12 2v5"/><path d="M12 17v5"/><path d="M2 12h5"/><path d="M17 12h5"/>'
     }
   ];
@@ -478,17 +487,17 @@
           '<span class="parcel-tools-sep"></span>' +
           ACTIONS.map(function (t) {
             return '<button type="button" class="parcel-tools-btn" data-action="' + t.key + '" aria-label="' + t.label + '" title="' + t.title + '" disabled>' +
-              ICON + t.icon + '</svg><span>' + t.label + '</span></button>';
+              iconHtml(t.icon, t.ga) + '<span>' + t.label + '</span></button>';
           }).join("") +
           '<span class="parcel-tools-sep"></span>' +
           TOOLS.map(function (t) {
             return '<button type="button" class="parcel-tools-btn" data-tool="' + t.key + '" aria-pressed="false" aria-label="' + t.label + '" title="' + t.title + '">' +
-              ICON + t.icon + '</svg><span>' + t.label + '</span></button>';
+              iconHtml(t.icon, t.ga) + '<span>' + t.label + '</span></button>';
           }).join("") +
           (this._menuHtml ? '<span class="parcel-tools-sep"></span>' + this._menuHtml() : "") +
           '<span class="parcel-tools-sep"></span>' +
           '<button type="button" class="parcel-tools-btn parcel-tools-clear" aria-label="Zrušit výběr parcely" title="Zrušit výběr parcely" disabled>' +
-            ICON + '<path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span>Zrušit</span></button>' +
+            iconHtml('<path d="M18 6 6 18"/><path d="m6 6 12 12"/>', "close") + '<span>Zrušit</span></button>' +
         '</div>' +
         '<div class="parcel-tools-note" hidden></div>';
 
@@ -842,7 +851,7 @@
   // Pomocné funkce pro parcel-tools-extra.js
   ParcelTools.util = {
     queryRuian: queryRuian, formatNumber: formatNumber, geojsonRings: geojsonRings,
-    isValidId: isValidId, dist: dist, ICON: ICON, MAX_PARCELS: MAX_PARCELS
+    isValidId: isValidId, dist: dist, ICON: ICON, iconHtml: iconHtml, MAX_PARCELS: MAX_PARCELS
   };
 
   window.ParcelTools = ParcelTools;
