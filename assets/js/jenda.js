@@ -59,9 +59,11 @@
     var ROTATE_MS = 6500;
 
     // Hlášky pro aktuální pozadí (počítá se při každém zobrazení – pozadí se dá přepnout kdykoli)
+    // Sezónní hlášky (např. vánoční z assets/js/xmas.js) jdou na začátek: window.JENDA_EXTRA_MESSAGES
     function currentMessages() {
         var olomouc = isOlomoucBg();
-        return MESSAGES.filter(function (m) { return olomouc || !m.onlyOlomouc; });
+        var extra = Array.isArray(window.JENDA_EXTRA_MESSAGES) ? window.JENDA_EXTRA_MESSAGES : [];
+        return extra.concat(MESSAGES).filter(function (m) { return olomouc || !m.onlyOlomouc; });
     }
 
     // ---------- PIXEL ART (20 × 28) ----------
@@ -76,8 +78,20 @@
         L: '#1f2937', l: '#cbd5e1',                           // pásek, přezka
         P: '#1e3a8a', p: '#172a63',                           // kalhoty
         K: '#292524', k: '#57534e',                           // boty
-        r: '#dc2626', G: '#f1f5f9', g: '#64748b'              // výtyčka (červená / bílá), anténa
+        r: '#dc2626', G: '#f1f5f9', g: '#64748b',             // výtyčka (červená / bílá), anténa
+        C: '#dc2626', c: '#991b1b', D: '#f87171',             // santovská čepice: červená, stín, odlesk
+        F: '#ffffff', f: '#cbd5e1'                            // bílý lem a bambule, stín
     };
+    // O Vánocích (<html data-season="xmas">, viz assets/js/xmas.js) má místo helmy santovskou čepici
+    var XMAS = document.documentElement.getAttribute('data-season') === 'xmas';
+    var SANTA_HAT = [
+        '......CCCCCc........',
+        '.....CDDCCCCcc......',
+        '....CDDCCCCCCcc.ff..',
+        '....CCCCCCCCCCCcFFf.',
+        '...fFFFFFFFFFFFFfFF.',
+        '..fFFFFFFFFFFFFFFf..'
+    ];
     var BODY = [
         '.......HHHHHH.......',
         '.....HHwwHHHHHH.....',
@@ -129,7 +143,8 @@
     }
     function bodyRects() {
         var out = [];
-        BODY.forEach(function (row, y) {
+        var rows = XMAS ? SANTA_HAT.concat(BODY.slice(SANTA_HAT.length)) : BODY;
+        rows.forEach(function (row, y) {
             row.split('').forEach(function (ch, x) { if (ch !== '.') out.push([x, y, ch]); });
         });
         return rects(out);
@@ -141,6 +156,9 @@
     function svg(viewBox) {
         return '<svg viewBox="' + viewBox + '" shape-rendering="crispEdges" aria-hidden="true">' + ART + '</svg>';
     }
+
+    // Kresba s animovanými skupinami (ruka, mrknutí) – používá ji vánoční přání (assets/js/xmas.js)
+    window.JENDA_MASCOT_ART = ART;
 
     // Statická verze maskota (mávající ruka, bez animace) – používá ji prohlídka (assets/js/tour.js)
     window.JENDA_MASCOT_SVG = '<svg viewBox="0 0 20 28" shape-rendering="crispEdges" aria-hidden="true">' +
@@ -236,7 +254,7 @@
     root.className = 'jenda-root';
     root.innerHTML =
         '<button type="button" class="jenda-teaser" aria-expanded="false" aria-label="Rozklikni mě – maskot J.E.N.D.A.">' +
-            '<span class="jenda-teaser-face">' + svg('3 0 15 15') + '</span>rozklikni mě' +
+            '<span class="jenda-teaser-face">' + svg(XMAS ? '3 0 17 16' : '3 0 15 15') + '</span>rozklikni mě' +
         '</button>' +
         '<div class="jenda-stage">' +
             '<div class="jenda-figure" title="J.E.N.D.A.">' + svg('0 0 20 28') + '</div>' +

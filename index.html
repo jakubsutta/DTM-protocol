@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="assets/css/hub.css?v=20261216a">
     <link rel="stylesheet" href="assets/css/tour.css?v=20261211b">
     <link rel="stylesheet" href="assets/css/hub-v2.css?v=20261212h">
+    <link rel="stylesheet" href="assets/css/xmas.css?v=20261222a">
     <script>
         // Vzhled hned při načtení (před vykreslením), aby neproblikla jiná fotka na pozadí:
         // <html data-mode="light|dark" data-bg="plain|olomouc|lugano|…">. Zbytek logiky je dole u nabídky Vzhled.
@@ -27,6 +28,12 @@
             if (['plain', 'olomouc', 'lugano', 'como', 'yellowstone', 'cartoon', 'forest', 'office', 'beach', 'gradient'].indexOf(bg) === -1) bg = v2 ? 'plain' : 'olomouc';
             html.setAttribute('data-mode', theme);
             html.setAttribute('data-bg', bg);
+
+            // Vánoční motiv 22. 12. 2026 – 2. 1. 2027 (assets/css/xmas.css + assets/js/xmas.js).
+            // Pro vyzkoušení mimo termín ?vanoce=1, vypnutí ?vanoce=0.
+            var now = new Date(), force = /[?&]vanoce=([01])/.exec(location.search);
+            var xmas = force ? force[1] === '1' : (now >= new Date(2026, 11, 22) && now < new Date(2027, 0, 3));
+            if (xmas) html.setAttribute('data-season', 'xmas');
 
             // Nový vzhled (zkušební) – jen pro toho, kdo ho zapnul tlačítkem „Nový vzhled“.
             // Styly: assets/css/hub-v2.css, logika: assets/js/hub-v2.js.
@@ -2517,7 +2524,8 @@
         </div>
     </div>
 
-    <script src="assets/js/jenda.js?v=20261212a"></script>
+    <script src="assets/js/jenda.js?v=20261222a"></script>
+    <script src="assets/js/xmas.js?v=20261222a"></script>
     <script src="assets/js/tour.js?v=20261214a"></script>
     <script src="assets/js/hub-v2.js?v=20261212d"></script>
 </body>
