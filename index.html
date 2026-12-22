@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="favicon.svg?v=20261125d" type="image/svg+xml">
     <title>J.E.N.D.A. – Jednoduché Efektivní Nástroje Do Atomiconu</title>
-    <link rel="stylesheet" href="assets/css/hub.css?v=20261216a">
+    <link rel="stylesheet" href="assets/css/hub.css?v=20261222a">
     <link rel="stylesheet" href="assets/css/tour.css?v=20261211b">
     <link rel="stylesheet" href="assets/css/hub-v2.css?v=20261212h">
     <link rel="stylesheet" href="assets/css/xmas.css?v=20261222a">
@@ -397,6 +397,14 @@
             <rect x="2.5" y="4.5" width="19" height="15" rx="3" />
             <line x1="10.5" y1="4.5" x2="7" y2="19.5" />
             <line x1="17" y1="4.5" x2="13.5" y2="19.5" />
+        </symbol>
+        <symbol id="icon-vanocni-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+            stroke-linecap="round" stroke-linejoin="round">
+            <!-- Santova čepice s bambulí -->
+            <path d="M5 17 C5.5 11.5 8 6.5 12.5 4.5 C16 3 18.5 6 19.5 10 L20 17" />
+            <path d="M12.5 4.5 C10 3.6 7.6 4.4 6.2 6.2" />
+            <circle cx="5.2" cy="7.6" r="1.6" />
+            <rect x="3.5" y="16.5" width="17.5" height="3.8" rx="1.9" />
         </symbol>
     </svg>
 
@@ -1121,11 +1129,48 @@
                 </div>
             </div>
 
-            <!-- SLOUPEC 7: EXPERIMENTÁLNÍ NÁSTROJE -->
+            <!-- SLOUPEC 7: OSTATNÍ, PŘÁNÍ, OBRÁZKY -->
+            <div class="column">
+                <div class="column-header" role="button" tabindex="0"
+                    aria-label="Sbalit nebo rozbalit sekci Ostatní, přání, obrázky">
+                    <h2 class="column-title">7) Ostatní, přání, obrázky</h2>
+                    <div class="column-meta">
+                        <span class="column-count">1</span>
+                        <button type="button" class="column-collapse-btn" aria-label="Sbalit / rozbalit sekci"
+                            title="Sbalit / rozbalit sekci" tabindex="-1">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="cards">
+                    <a href="./tools/ostatni/Vanocni-logo.html" target="_blank" rel="noopener noreferrer"
+                        class="card vanocni-logo" data-tool-id="vanocni-logo" title="Vánoční logo">
+                        <button type="button" class="card-fav-btn" aria-label="Označit jako oblíbené"
+                            title="Přidat do oblíbených" tabindex="-1"><svg viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon
+                                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                                </polygon>
+                            </svg></button>
+                        <div class="card-icon"><svg>
+                                <use href="#icon-vanocni-logo" xlink:href="#icon-vanocni-logo" />
+                            </svg></div>
+                        <div class="card-body">
+                            <div class="card-title">Vánoční logo</div>
+                            <div class="card-desc">logo s čepicí, motivy a přáním, PNG/PDF</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- SLOUPEC 8: EXPERIMENTÁLNÍ NÁSTROJE -->
             <div class="column">
                 <div class="column-header" role="button" tabindex="0"
                     aria-label="Sbalit nebo rozbalit sekci Experimentální nástroje">
-                    <h2 class="column-title">7) Experimentální nástroje</h2>
+                    <h2 class="column-title">8) Experimentální nástroje</h2>
                     <div class="column-meta">
                         <span class="column-count">5</span>
                         <button type="button" class="column-collapse-btn" aria-label="Sbalit / rozbalit sekci"
@@ -2526,7 +2571,7 @@
 
     <script src="assets/js/jenda.js?v=20261222a"></script>
     <script src="assets/js/xmas.js?v=20261222a"></script>
-    <script src="assets/js/tour.js?v=20261214a"></script>
+    <script src="assets/js/tour.js?v=20261222a"></script>
     <script src="assets/js/hub-v2.js?v=20261212d"></script>
 </body>
 

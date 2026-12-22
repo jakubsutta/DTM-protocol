@@ -29,7 +29,7 @@
         {
             target: '#columns-wrapper',
             title: 'Nástroje v sekcích',
-            text: 'Nástroje jsou rozdělené do 7 sekcí. Kliknutím na kartu se nástroj otevře v nové záložce.',
+            text: 'Nástroje jsou rozdělené do 8 sekcí. Kliknutím na kartu se nástroj otevře v nové záložce.',
             pad: 4
         },
         {
@@ -93,7 +93,15 @@
         },
         {
             target: '.column:nth-child(7)',
-            title: '7) Experimentální nástroje',
+            title: '7) Ostatní, přání, obrázky',
+            text: 'Přání, obrázky a další drobnosti mimo běžnou agendu.',
+            tools: [
+                ['Vánoční logo', 'logo GISAdmin / Atomicon s čepicí, vánočními motivy a přáním, export do PNG/PDF']
+            ]
+        },
+        {
+            target: '.column:nth-child(8)',
+            title: '8) Experimentální nástroje',
             text: 'Nástroje ve vývoji (proto šedé ikony).',
             tools: [
                 ['Generátor map', 'může nahradit QGIS pro generování map, včetně nahrání dat'],

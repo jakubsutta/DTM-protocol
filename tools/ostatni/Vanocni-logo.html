@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vánoční logo</title>
+<link rel="icon" href="vanocni-logo-favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,400;0,700;1,400;1,700&family=Saira:wght@400;700;800&family=Montserrat:ital,wght@0,400;0,700;0,800;1,700&family=Oswald:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Great+Vibes&family=Mountains+of+Christmas:wght@400;700&family=Lobster&display=swap">
+<link rel="stylesheet" href="../../assets/css/preview-actions.css">
+<script src="../../assets/js/preview-actions.js" defer></script>
+<style>
+/* ==========================================================================
+   Vánoční logo – logo GISAdmin / Atomicon (nebo vlastní) s vánočními motivy,
+   textem a třpytkami; export do PNG, PDF (tisk) a do schránky.
+   Motiv: vánoční červená #b91c1c
+   ========================================================================== */
+:root{color-scheme:light dark;--m:#b91c1c;--m-dark:#991b1b;--m-light:#fdeeee;--m-soft:#f3c4c4;--m-fg:#a51a1a;
+  --bg:#f4f1f0;--panel:#fff;--fg:#2a2525;--muted:#675f5e;--bd:#e3dbda;--input:#fff;--danger:#c62828;--r:6px}
+@media (prefers-color-scheme:dark){:root{--m:#c62828;--m-dark:#e04848;--m-light:#3a1b1b;--m-soft:#6e2b2b;--m-fg:#f39a9a;
+  --bg:#141212;--panel:#1d1a1a;--fg:#ece7e6;--muted:#a69d9c;--bd:#383131;--input:#252121;--danger:#ef5350}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:13px/1.4 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--fg);background:var(--bg)}
+.app{display:grid;grid-template-columns:370px 1fr;min-height:100vh}
+.form-panel{background:var(--panel);border-right:1px solid var(--bd);max-height:100vh;position:sticky;top:0;overflow-y:auto;padding:0 14px 24px}
+.panel-header{display:flex;align-items:center;gap:10px;padding:14px 0 12px}
+.back{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:6px;color:var(--m-fg);background:var(--m-light);border:1px solid var(--m-soft);flex-shrink:0;transition:transform .15s}
+.back:hover{transform:translateX(-2px)}
+.back svg{width:16px;height:16px}
+h1{font-size:14px;margin:0}
+.sub{font-size:11px;color:var(--muted)}
+button:focus-visible,a:focus-visible,summary:focus-visible,canvas:focus-visible{outline:2px solid var(--m);outline-offset:2px}
+
+/* ---------- Sekce panelu ---------- */
+.sec{border:1px solid var(--bd);border-radius:10px;margin-bottom:10px;background:var(--panel);overflow:hidden}
+.sec>summary{display:flex;align-items:center;gap:10px;padding:9px 11px;cursor:pointer;list-style:none;background:var(--m-light);user-select:none}
+.sec>summary::-webkit-details-marker{display:none}
+.sec[open]>summary{border-bottom:1px solid var(--bd)}
+.sec-ico{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--m);color:#fff;flex-shrink:0}
+.sec-ico svg{width:17px;height:17px}
+.sec-head{flex:1;min-width:0;display:flex;flex-direction:column}
+.sec-title{font-weight:700}
+.sec-sum{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chev{width:16px;height:16px;color:var(--muted);flex-shrink:0;transition:transform .2s}
+.sec[open]>summary .chev{transform:rotate(180deg)}
+.sec-body{padding:8px 12px 12px}
+
+/* ---------- Ovládací prvky ---------- */
+label,.lbl{display:block;font-size:11px;font-weight:600;color:var(--muted);margin:9px 0 3px}
+.lbl-row{display:flex;justify-content:space-between;align-items:baseline}
+.lbl-row b{font-size:12px;font-variant-numeric:tabular-nums}
+input[type=text],input[type=number],select,textarea{width:100%;border:1px solid var(--bd);border-radius:var(--r);padding:6px 8px;font:inherit;background:var(--input);color:var(--fg);outline:none}
+textarea{resize:vertical;min-height:54px;line-height:1.35}
+input:focus,select:focus,textarea:focus{border-color:var(--m);box-shadow:0 0 0 2px var(--m-light)}
+input[type=range]{width:100%;margin:2px 0;accent-color:var(--m)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;background:var(--panel);color:var(--fg);border:1px solid var(--bd);border-radius:var(--r);padding:6px 6px;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.btn:hover{border-color:var(--m)}
+.btn.on{background:var(--m);border-color:var(--m);color:#fff}
+.btn:disabled{opacity:.4;cursor:default;border-color:var(--bd)}
+.btn svg{width:14px;height:14px;flex-shrink:0}
+.btn-danger{color:var(--danger)}
+.btn-danger:hover{border-color:var(--danger)}
+.btn-primary{background:var(--m);border-color:var(--m);color:#fff}
+.btn-primary:hover{background:var(--m-dark);border-color:var(--m-dark)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:5px}
+.btn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:8px}
+.hint{font-size:11px;color:var(--muted);margin-top:8px;line-height:1.5}
+.colors{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.colors label{display:flex;align-items:center;gap:5px;margin:0;font-weight:600}
+input[type=color]{width:34px;height:26px;border:1px solid var(--bd);border-radius:var(--r);padding:1px;background:var(--input);cursor:pointer}
+.fn-row{display:flex;border:1px solid var(--bd);border-radius:var(--r);overflow:hidden;background:var(--input)}
+.fn-row:focus-within{border-color:var(--m);box-shadow:0 0 0 2px var(--m-light)}
+.fn-row input{border:none;box-shadow:none!important}
+.fn-row span{padding:0 10px;color:var(--muted);border-left:1px solid var(--bd);display:grid;place-items:center;background:var(--bg)}
+kbd{display:inline-block;font:600 10px/1.4 Consolas,monospace;padding:0 4px;border:1px solid var(--bd);border-radius:4px;background:var(--panel);color:var(--fg)}
+.check{display:flex;align-items:center;gap:7px;margin:9px 0 3px;font-size:12px;font-weight:600;color:var(--fg);cursor:pointer}
+.check input{accent-color:var(--m);width:15px;height:15px;margin:0}
+
+/* šablony */
+.tpls{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tpls .btn{flex-direction:column;align-items:flex-start;gap:1px;padding:7px 9px;text-align:left}
+.tpls .btn small{font-weight:400;color:var(--muted);font-size:10.5px}
+.tpls .btn.on small{color:rgba(255,255,255,.85)}
+
+/* logo */
+.logo-pick{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.logo-pick .btn{height:46px;padding:6px}
+.logo-pick img{max-width:100%;max-height:22px;display:block}
+.logo-pick .btn.on{background:var(--m-light);border-color:var(--m);color:var(--fg);box-shadow:0 0 0 1px var(--m)}
+.drop{display:flex;flex-direction:column;align-items:center;gap:1px;border:1.5px dashed var(--m-soft);border-radius:8px;padding:9px 8px;margin:8px 0 0;text-align:center;font-weight:400;color:var(--muted);cursor:pointer;background:var(--m-light)}
+.drop:hover,.drop.over,.drop:focus-within{border-color:var(--m)}
+.drop b{color:var(--fg);font-size:12px}
+.drop input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+
+/* motivy */
+.decos{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.deco-btn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px 4px;border:1px solid var(--bd);border-radius:8px;background:var(--panel);color:var(--fg);font:inherit;font-size:10.5px;cursor:pointer}
+.deco-btn:hover{border-color:var(--m);background:var(--m-light)}
+.deco-btn img{width:38px;height:30px;object-fit:contain;display:block}
+.pals{display:flex;gap:6px;flex-wrap:wrap}
+.pal{display:flex;gap:2px;padding:4px 6px;border:1px solid var(--bd);border-radius:7px;background:var(--panel);cursor:pointer;align-items:center;font:inherit;font-size:11px;color:var(--fg)}
+.pal i{width:12px;height:12px;border-radius:50%;display:block;border:1px solid rgba(0,0,0,.12)}
+.pal span{margin-left:4px}
+.pal.on{border-color:var(--m);box-shadow:0 0 0 1px var(--m)}
+
+/* vrstvy */
+.layers{display:flex;flex-direction:column;gap:3px;max-height:190px;overflow:auto;border:1px solid var(--bd);border-radius:8px;padding:4px}
+.layer{display:flex;align-items:center;gap:8px;padding:4px 7px;border-radius:6px;border:1px solid transparent;background:none;color:var(--fg);font:inherit;font-size:12px;text-align:left;cursor:pointer;width:100%}
+.layer:hover{background:var(--m-light)}
+.layer.on{border-color:var(--m);background:var(--m-light);font-weight:700}
+.layer img{width:22px;height:18px;object-fit:contain;flex-shrink:0}
+.layer .ico{width:22px;text-align:center;font-weight:800;color:var(--m-fg);flex-shrink:0}
+.layer span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.empty{color:var(--muted);font-size:11.5px;padding:6px}
+#selBox[hidden]{display:none}
+
+/* ---------- Náhled ---------- */
+#view{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px 96px 28px 32px;min-width:0;min-height:100vh}
+#cv{display:block;touch-action:none;user-select:none;box-shadow:0 4px 22px rgba(0,0,0,.18);background:repeating-conic-gradient(#ddd6d5 0% 25%,#f7f4f3 0% 50%) 0 0/16px 16px;cursor:default;max-width:100%}
+.view-hint{font-size:11.5px;color:var(--muted);text-align:center;max-width:680px}
+.view-hint b{color:var(--fg);font-variant-numeric:tabular-nums}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);padding:9px 16px;border-radius:8px;background:#2b2525;color:#fff;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:200}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.err{background:#c62828}
+#printArea{display:none}
+@media (max-width:900px){
+ .app{grid-template-columns:minmax(0,1fr)}
+ .form-panel{position:static;max-height:none;border-right:none;border-top:1px solid var(--bd);order:2}
+ #view{padding:20px 72px 20px 16px;min-height:auto}
+}
+@media print{
+ .app,.preview-actions,.toast{display:none!important}
+ html,body{background:#fff;height:auto}
+ #printArea{display:block}
+ #printArea img{display:block;width:100%;height:auto}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="form-panel">
+ <header class="panel-header">
+  <a class="back" href="../../index.html" title="Zpět na rozcestník" aria-label="Zpět na rozcestník"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></a>
+  <div><h1>Vánoční logo</h1><div class="sub">Logo s vánočními motivy, textem a třpytkami</div></div>
+ </header>
+
+ <!-- ===== ŠABLONA A ROZMĚR ===== -->
+ <details class="sec" open>
+  <summary>
+   <span class="sec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></span>
+   <span class="sec-head"><span class="sec-title">Šablona a rozměr</span><span class="sec-sum" id="sumTpl"></span></span>
+   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+  </summary>
+  <div class="sec-body">
+   <div class="tpls" id="tpls">
+    <button type="button" class="btn" data-tpl="pf"><b>PF banner</b><small>logo, motivy, přání, PF</small></button>
+    <button type="button" class="btn" data-tpl="card"><b>Přáníčko</b><small>ozdobné písmo, hvězdy</small></button>
+    <button type="button" class="btn" data-tpl="hat"><b>Logo s čepicí</b><small>do podpisu e‑mailu</small></button>
+    <button type="button" class="btn" data-tpl="empty"><b>Prázdné</b><small>jen logo, zbytek je na vás</small></button>
+   </div>
+   <div class="hint" style="margin-top:6px">Šablona nahradí aktuální obsah plátna (vrátit jde přes <kbd>Ctrl</kbd>+<kbd>Z</kbd>).</div>
+   <label for="preset">Rozměr plátna</label>
+   <select id="preset">
+    <option value="2000x750">2000 × 750 – široký banner (PF)</option>
+    <option value="1200x628">1200 × 628 – příspěvek na sítě</option>
+    <option value="1080x1080">1080 × 1080 – čtverec</option>
+    <option value="1920x1080">1920 × 1080 – obrazovka / prezentace</option>
+    <option value="1200x400">1200 × 400 – newsletter / web</option>
+    <option value="600x160">600 × 160 – podpis e‑mailu</option>
+    <option value="1754x1240">A5 na šířku (150 dpi)</option>
+    <option value="">Vlastní rozměr</option>
+   </select>
+   <div class="row">
+    <div><label for="cw">Šířka (px)</label><input type="number" id="cw" min="100" max="6000"></div>
+    <div><label for="ch">Výška (px)</label><input type="number" id="ch" min="100" max="6000"></div>
+   </div>
+  </div>
+ </details>
+
+ <!-- ===== LOGO ===== -->
+ <details class="sec" open>
+  <summary>
+   <span class="sec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 16.5l3.5-9 3.5 9"/><path d="M10 13h4"/></svg></span>
+   <span class="sec-head"><span class="sec-title">Logo</span><span class="sec-sum" id="sumLogo"></span></span>
+   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+  </summary>
+  <div class="sec-body">
+   <div class="logo-pick" id="logoPick">
+    <button type="button" class="btn" data-logo="g" title="Logo GISAdmin"><img id="imgG" alt="GISAdmin"></button>
+    <button type="button" class="btn" data-logo="a" title="Logo Atomicon"><img id="imgA" alt="Atomicon"></button>
+    <button type="button" class="btn" data-logo="custom" id="bCustom" title="Vlastní nahrané logo">Vlastní</button>
+   </div>
+   <label class="drop" id="drop">
+    <b>Nahrát vlastní logo</b>
+    <span>PNG, SVG, JPG – klik, přetažení nebo <kbd>Ctrl</kbd>+<kbd>V</kbd></span>
+    <input type="file" id="fLogo" accept="image/*">
+   </label>
+   <div class="lbl">Barva loga</div>
+   <div class="seg" id="tintSeg">
+    <button type="button" class="btn" data-tint="orig">Původní</button>
+    <button type="button" class="btn" data-tint="color">Jednobarevné</button>
+   </div>
+   <div class="colors" id="tintRow" style="margin-top:7px">
+    <label>Barva <input type="color" id="tintC"></label>
+    <button type="button" class="btn" data-tc="#ea521f" style="padding:4px 8px">Oranžová</button>
+    <button type="button" class="btn" data-tc="#ffffff" style="padding:4px 8px">Bílá</button>
+    <button type="button" class="btn" data-tc="#b91c1c" style="padding:4px 8px">Červená</button>
+   </div>
+   <label class="check"><input type="checkbox" id="logoOn"> Zobrazit logo</label>
+   <div class="hint">Na velký export (2000 px a víc) se hodí logo ve vyšším rozlišení nebo SVG – vestavěná loga mají šířku jen ~600 px.</div>
+  </div>
+ </details>
+
+ <!-- ===== VÁNOČNÍ MOTIVY ===== -->
+ <details class="sec" open>
+  <summary>
+   <span class="sec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="2" x2="12" y2="22"/><line x1="3.3" y1="7" x2="20.7" y2="17"/><line x1="3.3" y1="17" x2="20.7" y2="7"/><polyline points="9 4 12 6.5 15 4"/><polyline points="9 20 12 17.5 15 20"/></svg></span>
+   <span class="sec-head"><span class="sec-title">Vánoční motivy</span><span class="sec-sum">klikem přidáte na plátno</span></span>
+   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+  </summary>
+  <div class="sec-body">
+   <div class="decos" id="decos"></div>
+   <div class="lbl">Barevná paleta motivů</div>
+   <div class="pals" id="pals"></div>
+   <div class="colors" style="margin-top:8px">
+    <label>Zelená <input type="color" id="pG"></label>
+    <label>Červená <input type="color" id="pR"></label>
+    <label>Zlatá <input type="color" id="pY"></label>
+   </div>
+  </div>
+ </details>
+
+ <!-- ===== TEXT ===== -->
+ <details class="sec" open>
+  <summary>
+   <span class="sec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg></span>
+   <span class="sec-head"><span class="sec-title">Text</span><span class="sec-sum">přání, PF, podpis…</span></span>
+   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+  </summary>
+  <div class="sec-body">
+   <div class="btn-grid" style="margin-top:0;grid-template-columns:1fr 1fr">
+    <button type="button" class="btn btn-primary" id="addText">+ Přidat text</button>
+    <select id="quick" aria-label="Rychlé texty">
+     <option value="">Rychlý text…</option>
+     <option>PF 2027</option>
+     <option>Veselé Vánoce</option>
+     <option>Veselé Vánoce a šťastný nový rok 2027</option>
+     <option>KRÁSNÉ PROŽITÍ VÁNOČNÍCH SVÁTKŮ&#10;A MNOHO ÚSPĚCHŮ V NOVÉM ROCE</option>
+     <option>Klidné a pohodové svátky&#10;přeje tým Atomicon</option>
+     <option>Šťastný nový rok 2027</option>
+    </select>
+   </div>
+   <div class="hint">Text upravíte po výběru na plátně v sekci <b>Vybraný prvek</b>. Dvojklik na text na plátně přeskočí rovnou do jeho úprav.</div>
+  </div>
+ </details>
+
+ <!-- ===== VYBRANÝ PRVEK A VRSTVY ===== -->
+ <details class="sec" open id="secSel">
+  <summary>
+   <span class="sec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l7 16 2.5-6.5L20 11z"/></svg></span>
+   <span class="sec-head"><span class="sec-title">Vybraný prvek</span><span class="sec-sum" id="sumSel"></span></span>
+   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+  </summary>
+  <div class="sec-body">
+   <div id="selBox">
+    <div id="textBox">
+     <label for="tText" style="margin-top:0">Text</label>
+     <textarea id="tText" rows="2"></textarea>
+     <div class="row">
+      <div><label for="tFont">Písmo</label>
+       <select id="tFont">
+        <option value="Ubuntu">Ubuntu</option>
+        <option value="Saira">Saira</option>
+        <option value="Montserrat">Montserrat</option>
+        <option value="Oswald">Oswald</option>
+        <option value="Playfair Display">Playfair Display</option>
+        <option value="Great Vibes">Great Vibes (psací)</option>
+        <option value="Mountains of Christmas">Mountains of Christmas</option>
+        <option value="Lobster">Lobster</option>
+        <option value="Segoe UI">Segoe UI</option>
+        <option value="Georgia">Georgia</option>
+       </select></div>
+      <div><label for="tColor">Barva</label>
+       <div class="colors"><input type="color" id="tColor"><button type="button" class="btn" id="tOrange" style="padding:4px 7px" title="Oranžová Atomicon">A</button><button type="button" class="btn" id="tRed" style="padding:4px 7px" title="Červená z palety">Č</button><button type="button" class="btn" id="tGreen" style="padding:4px 7px" title="Zelená z palety">Z</button></div></div>
+     </div>
+     <div class="row3" style="margin-top:7px">
+      <button type="button" class="btn" id="tBold" title="Tučné"><b>B</b></button>
+      <button type="button" class="btn" id="tItalic" title="Kurzíva"><i>I</i></button>
+      <button type="button" class="btn" id="tUpper" title="Převést na VELKÁ písmena">AA</button>
+     </div>
+     <div class="seg" style="margin-top:6px" id="alignSeg">
+      <button type="button" class="btn" data-al="left">Vlevo</button>
+      <button type="button" class="btn" data-al="center">Na střed</button>
+      <button type="button" class="btn" data-al="right">Vpravo</button>
+     </div>
+     <div class="row">
+      <div><div class="lbl-row"><label for="tLs">Prostrkání</label><b id="tLsV"></b></div><input type="range" id="tLs" min="-5" max="40"></div>
+      <div><div class="lbl-row"><label for="tLh">Řádkování</label><b id="tLhV"></b></div><input type="range" id="tLh" min="80" max="200"></div>
+     </div>
+    </div>
+    <div id="logoBox" class="hint" style="margin-top:0">Logo – barvu a typ změníte v sekci <b>Logo</b>.</div>
+    <div class="lbl-row"><label for="sSize" id="sSizeL">Velikost</label><b id="sSizeV"></b></div>
+    <input type="range" id="sSize" min="10" max="2000">
+    <div class="row">
+     <div><div class="lbl-row"><label for="sRot">Otočení</label><b id="sRotV"></b></div><input type="range" id="sRot" min="-180" max="180"></div>
+     <div><div class="lbl-row"><label for="sOp">Krytí</label><b id="sOpV"></b></div><input type="range" id="sOp" min="10" max="100"></div>
+    </div>
+    <div class="btn-grid">
+     <button type="button" class="btn" id="bFlip" title="Zrcadlit vodorovně">Zrcadlit</button>
+     <button type="button" class="btn" id="bDup" title="Duplikovat (Ctrl+D)">Duplikovat</button>
+     <button type="button" class="btn btn-danger" id="bDel" title="Odstranit (Delete)">Odstranit</button>
+     <button type="button" class="btn" id="bBack" title="Posunout o vrstvu níž">↓ Níž</button>
+     <button type="button" class="btn" id="bFront" title="Posunout o vrstvu výš">↑ Výš</button>
+     <button type="button" class="btn" id="bCenter" title="Vycentrovat vodorovně">Na střed</button>
+    </div>
+   </div>
+   <div class="empty" id="noSel">Klikněte na prvek na plátně nebo ve vrstvách.</div>
+   <div class="lbl">Vrstvy (nahoře = vpředu)</div>
+   <div class="layers" id="layers"></div>
+  </div>
+ </details>
+
+ <!-- ===== POZADÍ A TŘPYTKY ===== -->
+ <details class="sec" open>
+  <summary>
+   <span class="sec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="7" r="1.5"/><circle cx="17" cy="5" r="1"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="15" r="1.5"/><circle cx="6" cy="18" r="1"/><circle cx="14" cy="20" r="1"/></svg></span>
+   <span class="sec-head"><span class="sec-title">Pozadí a třpytky</span><span class="sec-sum" id="sumBg"></span></span>
+   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+  </summary>
+  <div class="sec-body">
+   <div class="lbl" style="margin-top:0">Pozadí</div>
+   <div class="seg" id="bgSeg">
+    <button type="button" class="btn" data-bg="white">Bílé</button>
+    <button type="button" class="btn" data-bg="none" title="Průhledné (jen PNG)">Průhledné</button>
+    <button type="button" class="btn" data-bg="color">Barva</button>
+    <button type="button" class="btn" data-bg="grad">Přechod</button>
+   </div>
+   <div class="colors" id="bgColors" style="margin-top:7px">
+    <label>Barva <input type="color" id="bgC"></label>
+    <label id="bgC2L">Do <input type="color" id="bgC2"></label>
+   </div>
+   <label class="check"><input type="checkbox" id="dOn"> Třpytky / tečky kolem</label>
+   <div class="row">
+    <div><div class="lbl-row"><label for="dN">Počet</label><b id="dNV"></b></div><input type="range" id="dN" min="5" max="250"></div>
+    <div><div class="lbl-row"><label for="dS">Velikost</label><b id="dSV"></b></div><input type="range" id="dS" min="2" max="30"></div>
+   </div>
+   <div class="row">
+    <div><label for="dC">Barva teček</label>
+     <select id="dC"><option value="y">Zlatá z palety</option><option value="r">Červená z palety</option><option value="g">Zelená z palety</option><option value="w">Bílá (sníh)</option><option value="o">Oranžová Atomicon</option></select></div>
+    <div><label>&nbsp;</label><button type="button" class="btn" id="dShuffle" style="width:100%">Zamíchat</button></div>
+   </div>
+  </div>
+ </details>
+
+ <!-- ===== EXPORT ===== -->
+ <details class="sec" open>
+  <summary>
+   <span class="sec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
+   <span class="sec-head"><span class="sec-title">Název a export</span><span class="sec-sum" id="sumExport"></span></span>
+   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+  </summary>
+  <div class="sec-body">
+   <label for="fn" style="margin-top:0">Název souboru</label>
+   <div class="fn-row"><input type="text" id="fn" maxlength="120" autocomplete="off"><span>.png</span></div>
+   <div class="lbl">Rozlišení PNG</div>
+   <div class="seg" id="scaleSeg">
+    <button type="button" class="btn" data-s="1">1×</button>
+    <button type="button" class="btn" data-s="2" title="Ostřejší na displejích s vysokým rozlišením">2×</button>
+    <button type="button" class="btn" data-s="3" title="Pro tisk">3×</button>
+   </div>
+   <div class="hint">PDF vznikne přes tisk prohlížeče – v dialogu zvolte <b>Uložit jako PDF</b>. Průhledné pozadí se v PDF vytiskne bíle.</div>
+  </div>
+ </details>
+</aside>
+
+<main id="view">
+ <canvas id="cv" tabindex="0" aria-label="Náhled vánočního loga"></canvas>
+ <div class="view-hint"><b id="outSize"></b><br>Prvek přesunete tažením, rohy mění velikost, kolečko nad rámečkem otáčí. Šipky posouvají vybraný prvek (<kbd>Shift</kbd> = víc), <kbd>Delete</kbd> maže, <kbd>Ctrl</kbd>+<kbd>D</kbd> duplikuje, <kbd>Ctrl</kbd>+<kbd>Z</kbd> vrací.</div>
+</main>
+</div>
+
+<div class="preview-actions" data-anchor="#cv"
+     style="--pa-primary-bg:#b91c1c;--pa-primary-hover:#991b1b;--pa-secondary-bg:#fdeeee;--pa-secondary-fg:#991b1b;--pa-secondary-hover:#f9d9d9">
+ <button type="button" class="preview-action preview-action-primary" id="bPng" aria-label="Uložit PNG"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span class="preview-action-label">PNG</span></button>
+ <button type="button" class="preview-action" id="bPdf" aria-label="Tisk / PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg><span class="preview-action-label">PDF</span></button>
+ <button type="button" class="preview-action" id="bCopy" aria-label="Kopírovat do schránky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="preview-action-label">Kopírovat</span></button>
+ <button type="button" class="preview-action preview-action-danger" id="bReset" aria-label="Začít znovu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.5 15a9 9 0 1 0 2.1-9.4L1 10"/></svg><span class="preview-action-label">Znovu</span></button>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<div id="printArea"><img id="printImg" alt=""></div>
+
+<script>
+(function () {
+'use strict';
+
+var $ = function (id) { return document.getElementById(id); };
+var cv = $('cv'), ctx = cv.getContext('2d');
+
+// ---------- Vestavěná loga (stejná jako v Generátoru banneru) ----------
+var LOGOS = {
+    g: { src: 'data:image/png;base64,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', asp: 595 / 94, name: 'GISAdmin', fx: 0.205 },
+    a: { src: 'data:image/png;base64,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', asp: 513 / 95, name: 'Atomicon', fx: 0.215 }
+};
+var STORE_KEY = 'vanocni-logo-v1', CUSTOM_KEY = 'vanocni-logo-custom';
+var ORANGE = '#ea521f';
+
+// ---------- Palety motivů ----------
+var PALETTES = {
+    atomicon: { name: 'Atomicon', g: '#3e6b5a', r: '#a8453f', y: '#d4b06a' },
+    klasik: { name: 'Klasická', g: '#166534', r: '#dc2626', y: '#eab308' },
+    zlata: { name: 'Zlatá', g: '#7c6a3a', r: '#8c2f2f', y: '#c9a04a' },
+    zima: { name: 'Zimní', g: '#1e4e79', r: '#4f86c6', y: '#a9c4de' }
+};
+
+// ---------- Vánoční motivy (SVG; G/R/Y = barvy palety, D = obrys) ----------
+function hollyLeaf(len, w) {
+    // list cesmíny podél osy x: 3 špičky nahoře i dole, mezi nimi vykrojení
+    var top = [[0.2, -1], [0.45, -1.08], [0.72, -0.95], [1, 0]];
+    var d = 'M0 0', prev = [0, 0];
+    top.forEach(function (p) {
+        var x = p[0] * len, y = p[1] * w;
+        var cx = (prev[0] + x) / 2, cy = (prev[1] + y) / 2 * 0.35;
+        d += ' Q' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ' ' + x.toFixed(1) + ' ' + y.toFixed(1);
+        prev = [x, y];
+    });
+    var bottom = [[0.72, 0.95], [0.45, 1.08], [0.2, 1], [0, 0]];
+    bottom.forEach(function (p) {
+        var x = p[0] * len, y = p[1] * w;
+        var cx = (prev[0] + x) / 2, cy = (prev[1] + y) / 2 * 0.35;
+        d += ' Q' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ' ' + x.toFixed(1) + ' ' + y.toFixed(1);
+        prev = [x, y];
+    });
+    return d + 'Z';
+}
+function flakeArms(len, branch) {
+    var s = '';
+    for (var k = 0; k < 6; k++) {
+        s += '<g transform="rotate(' + (k * 60) + ' 50 50)"><line x1="50" y1="50" x2="50" y2="' + (50 - len) + '"/>';
+        branch.forEach(function (b) {
+            var y = 50 - b[0];
+            s += '<polyline points="' + (50 - b[1]) + ',' + (y - b[1]) + ' 50,' + y + ' ' + (50 + b[1]) + ',' + (y - b[1]) + '"/>';
+        });
+        s += '</g>';
+    }
+    return s;
+}
+function berries(list) {
+    return list.map(function (b) {
+        return '<circle cx="' + b[0] + '" cy="' + b[1] + '" r="' + b[2] + '" fill="R"/><circle cx="' + (b[0] - b[2] * 0.35) + '" cy="' + (b[1] - b[2] * 0.35) + '" r="' + (b[2] * 0.28) + '" fill="#fff" fill-opacity=".55"/>';
+    }).join('');
+}
+function needles(n, len) {
+    var s = '';
+    for (var i = 0; i < n; i++) {
+        var x = 6 + i * (len / n);
+        var l = 26 - Math.abs(i - n * 0.45) * 0.9;
+        s += '<line x1="' + x.toFixed(1) + '" y1="0" x2="' + (x + l * 0.75).toFixed(1) + '" y2="' + (-l).toFixed(1) + '"/>';
+        s += '<line x1="' + x.toFixed(1) + '" y1="0" x2="' + (x + l * 0.75).toFixed(1) + '" y2="' + l.toFixed(1) + '"/>';
+    }
+    return s;
+}
+
+var DECOS = {
+    hat: { name: 'Čepice', vb: [0, 0, 130, 100], tone: 'r', svg: function () {
+        // kužel čepice, jehož špička se ohýbá doleva dolů k bambuli
+        return '<path d="M40 80 C42 58 50 36 62 22 C54 18 42 20 32 30 C44 12 62 6 80 8 C98 10 110 30 114 72 Z" fill="R" stroke="D" stroke-width="3" stroke-linejoin="round"/>' +
+            '<path d="M80 8 C98 10 110 30 114 72 L100 74 C98 48 92 28 76 16 C78 12 79 10 80 8Z" fill="#000" fill-opacity=".16"/>' +
+            '<path d="M50 50 C54 38 60 30 68 24" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="4" stroke-linecap="round"/>' +
+            '<g transform="rotate(-6 78 80)"><rect x="30" y="68" width="96" height="22" rx="11" fill="#fff" stroke="D" stroke-width="3"/>' +
+            '<path d="M40 75 q4 -3 8 0 q4 3 8 0 q4 -3 8 0" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="2"/></g>' +
+            '<circle cx="26" cy="36" r="11" fill="#fff" stroke="D" stroke-width="3"/>';
+    } },
+    flake: { name: 'Vločka', vb: [0, 0, 100, 100], tone: 'g', svg: function (c) {
+        return '<g fill="none" stroke="' + c + '" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">' +
+            flakeArms(44, [[16, 8], [28, 6]]) + '</g>';
+    } },
+    flake2: { name: 'Vločka 2', vb: [0, 0, 100, 100], tone: 'g', svg: function (c) {
+        return '<g fill="none" stroke="' + c + '" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">' +
+            flakeArms(45, [[22, 7], [34, 9]]) + '</g><circle cx="50" cy="50" r="8" fill="none" stroke="R" stroke-width="3.4"/>';
+    } },
+    holly: { name: 'Cesmína', vb: [0, 0, 140, 100], tone: 'g', svg: function () {
+        return '<g fill="G" stroke="D" stroke-width="2.4" stroke-linejoin="round">' +
+            '<path transform="translate(66 50) rotate(-150)" d="' + hollyLeaf(62, 18) + '"/>' +
+            '<path transform="translate(74 52) rotate(-25)" d="' + hollyLeaf(62, 18) + '"/></g>' +
+            '<g fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2" stroke-linecap="round">' +
+            '<path transform="translate(66 50) rotate(-150)" d="M4 0H54"/><path transform="translate(74 52) rotate(-25)" d="M4 0H54"/></g>' +
+            berries([[64, 62, 8], [80, 64, 7.5], [72, 76, 8]]);
+    } },
+    pine: { name: 'Větvička', vb: [0, 0, 150, 90], tone: 'g', svg: function () {
+        return '<g transform="translate(8 52) rotate(-18)" stroke="G" stroke-width="3" stroke-linecap="round" fill="none">' +
+            '<path d="M0 0 C40 -2 80 -4 126 -2"/>' + needles(16, 112) + '</g>' +
+            '<g transform="translate(108 62) rotate(18)"><ellipse cx="0" cy="0" rx="13" ry="17" fill="Y" stroke="D" stroke-width="2"/>' +
+            '<path d="M-11 -6 q5 4 11 0 q6 4 11 0 M-12 3 q6 4 12 0 q6 4 12 0 M-9 11 q4 3 9 0 q5 3 9 0" fill="none" stroke="D" stroke-opacity=".55" stroke-width="1.6"/></g>';
+    } },
+    gift: { name: 'Dárek', vb: [0, 0, 90, 90], tone: 'y', svg: function () {
+        return '<rect x="14" y="40" width="62" height="44" rx="2" fill="Y"/><rect x="14" y="40" width="62" height="44" rx="2" fill="#000" fill-opacity=".06"/>' +
+            '<rect x="9" y="30" width="72" height="14" rx="2" fill="Y"/>' +
+            '<rect x="39" y="30" width="12" height="54" fill="R"/><rect x="14" y="56" width="62" height="10" fill="R" fill-opacity=".9"/>' +
+            '<path d="M45 30 C34 14 18 16 24 26 C28 32 40 31 45 30 C50 31 62 32 66 26 C72 16 56 14 45 30Z" fill="none" stroke="R" stroke-width="4" stroke-linejoin="round"/>';
+    } },
+    bells: { name: 'Zvonky', vb: [0, 0, 120, 100], tone: 'y', svg: function () {
+        function bell(tx, rot) {
+            return '<g transform="translate(' + tx + ' 50) rotate(' + rot + ')"><path d="M0 -30 C15 -30 20 -16 20 -2 C20 10 24 16 28 20 H-28 C-24 16 -20 10 -20 -2 C-20 -16 -15 -30 0 -30Z" fill="Y" stroke="D" stroke-width="2.2"/>' +
+                '<path d="M-8 -22 C-14 -16 -14 -4 -14 4" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>' +
+                '<circle cx="0" cy="24" r="6" fill="Y" stroke="D" stroke-width="2"/></g>';
+        }
+        return bell(40, 16) + bell(80, -16) +
+            '<path d="M60 22 C48 8 36 12 42 20 C46 26 56 24 60 22 C64 24 74 26 78 20 C84 12 72 8 60 22Z" fill="R" stroke="D" stroke-width="2"/>' +
+            '<path d="M58 23 L50 40 M62 23 L70 40" stroke="R" stroke-width="5" stroke-linecap="round"/>';
+    } },
+    star: { name: 'Hvězda', vb: [0, 0, 100, 100], tone: 'y', svg: function (c) {
+        return '<path d="M50 6 L62 38 L96 39 L69 60 L79 93 L50 73 L21 93 L31 60 L4 39 L38 38Z" fill="' + c + '" stroke="D" stroke-width="2.5" stroke-linejoin="round"/>' +
+            '<path d="M50 18 L57 38" stroke="#fff" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/>';
+    } },
+    bauble: { name: 'Baňka', vb: [0, 0, 80, 100], tone: 'r', svg: function (c) {
+        return '<path d="M40 2 C34 2 34 10 40 10 C46 10 46 2 40 2" fill="none" stroke="D" stroke-width="2.5"/>' +
+            '<rect x="31" y="10" width="18" height="12" rx="2" fill="Y" stroke="D" stroke-width="2"/>' +
+            '<circle cx="40" cy="58" r="36" fill="' + c + '" stroke="D" stroke-width="2.5"/>' +
+            '<path d="M8 52 q16 10 32 0 q16 -10 32 0" fill="none" stroke="Y" stroke-width="4"/>' +
+            '<path d="M8 64 q16 10 32 0 q16 -10 32 0" fill="none" stroke="Y" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>' +
+            '<ellipse cx="26" cy="40" rx="7" ry="11" transform="rotate(30 26 40)" fill="#fff" fill-opacity=".45"/>';
+    } },
+    cane: { name: 'Lízátko', vb: [0, 0, 60, 116], tone: 'r', svg: function () {
+        return '<defs><pattern id="st" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><rect width="12" height="12" fill="#fff"/><rect width="6" height="12" fill="R"/></pattern></defs>' +
+            '<path d="M40 104 V30 a14 14 0 0 0 -28 0" fill="none" stroke="D" stroke-width="15" stroke-linecap="round"/>' +
+            '<path d="M40 104 V30 a14 14 0 0 0 -28 0" fill="none" stroke="url(#st)" stroke-width="10" stroke-linecap="round"/>';
+    } },
+    tree: { name: 'Stromek', vb: [0, 0, 90, 110], tone: 'g', svg: function () {
+        return '<rect x="38" y="90" width="14" height="16" fill="#7c4a26"/>' +
+            '<path d="M45 14 L70 50 H58 L80 78 H64 L86 96 H4 L26 78 H10 L32 50 H20Z" fill="G" stroke="D" stroke-width="2.4" stroke-linejoin="round"/>' +
+            '<path d="M45 4 L48 12 L56 12 L50 17 L52 25 L45 20 L38 25 L40 17 L34 12 L42 12Z" fill="Y" stroke="D" stroke-width="1.6" stroke-linejoin="round"/>' +
+            '<circle cx="38" cy="44" r="4" fill="R"/><circle cx="56" cy="62" r="4.5" fill="Y"/><circle cx="30" cy="72" r="4.5" fill="R"/><circle cx="62" cy="86" r="4.5" fill="R"/><circle cx="40" cy="86" r="4" fill="Y"/>' +
+            '<path d="M28 58 Q46 66 62 54 M22 80 Q46 90 70 76" fill="none" stroke="Y" stroke-width="2" stroke-dasharray="1 4" stroke-linecap="round"/>';
+    } },
+    snowman: { name: 'Sněhulák', vb: [0, -8, 90, 128], tone: 'r', svg: function () {
+        return '<circle cx="45" cy="88" r="28" fill="#fff" stroke="D" stroke-width="2.5"/><circle cx="45" cy="44" r="20" fill="#fff" stroke="D" stroke-width="2.5"/>' +
+            '<rect x="29" y="14" width="32" height="8" rx="2" fill="D"/><rect x="34" y="-6" width="22" height="22" rx="2" fill="D" transform="translate(0 2)"/><rect x="34" y="12" width="22" height="4" fill="R"/>' +
+            '<circle cx="38" cy="40" r="2.6" fill="D"/><circle cx="52" cy="40" r="2.6" fill="D"/><path d="M45 46 L62 50 L45 51Z" fill="#f97316"/>' +
+            '<path d="M28 60 q17 8 34 0 l2 6 q-19 9 -38 0z" fill="R"/><path d="M56 63 l6 18 l-7 1 l-4 -17z" fill="R"/>' +
+            '<circle cx="45" cy="78" r="2.6" fill="D"/><circle cx="45" cy="90" r="2.6" fill="D"/><circle cx="45" cy="102" r="2.6" fill="D"/>';
+    } }
+};
+var DECO_ORDER = ['hat', 'flake', 'flake2', 'holly', 'pine', 'gift', 'bells', 'star', 'bauble', 'cane', 'tree', 'snowman'];
+
+// ---------- Stav ----------
+var S, nextId = 1, CUSTOM = null;   // CUSTOM = { src, asp } – nahrané logo (mimo historii)
+var sel = null;                     // id vybraného prvku
+
+function pal() { return S.pal; }
+function toneColor(t) {
+    if (t === 'w') return '#ffffff';
+    if (t === 'o') return ORANGE;
+    return pal()[t] || t;
+}
+function defaults() {
+    return {
+        W: 2000, H: 750, bg: 'white', bgC: '#ffffff', bgC2: '#fde7dc',
+        palName: 'atomicon', pal: { g: PALETTES.atomicon.g, r: PALETTES.atomicon.r, y: PALETTES.atomicon.y },
+        dots: { on: true, n: 70, s: 10, c: 'y', seed: 7 },
+        items: [], fname: 'pf-2027', scale: 2, tpl: 'pf'
+    };
+}
+
+// ---------- Obrázky motivů (cache) ----------
+var imgCache = {};
+function decoSvg(kind, tone) {
+    var d = DECOS[kind], p = pal();
+    var c = toneColor(tone || d.tone);
+    var body = d.svg(c).replace(/"G"/g, '"' + p.g + '"').replace(/"R"/g, '"' + p.r + '"').replace(/"Y"/g, '"' + p.y + '"').replace(/"D"/g, '"#2b2b2b"');
+    var vb = d.vb;
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + vb.join(' ') + '" width="' + vb[2] * 4 + '" height="' + vb[3] * 4 + '" overflow="visible">' + body + '</svg>';
+}
+function decoUrl(kind, tone) { return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(decoSvg(kind, tone)); }
+function decoImg(kind, tone) {
+    var key = kind + '|' + (tone || '') + '|' + S.pal.g + S.pal.r + S.pal.y;
+    var im = imgCache[key];
+    if (!im) {
+        im = new Image();
+        im.onload = scheduleRender;
+        im.src = decoUrl(kind, tone);
+        imgCache[key] = im;
+    }
+    return im.complete && im.naturalWidth ? im : null;
+}
+var logoImgs = {};
+function logoImage(src) {
+    var url = src === 'custom' ? (CUSTOM && CUSTOM.src) : LOGOS[src].src;
+    if (!url) return null;
+    var im = logoImgs[url];
+    if (!im) { im = new Image(); im.onload = scheduleRender; im.src = url; logoImgs[url] = im; }
+    return im.complete && im.naturalWidth ? im : null;
+}
+function logoAsp(it) { return it.src === 'custom' ? (CUSTOM ? CUSTOM.asp : 4) : LOGOS[it.src].asp; }
+
+// ---------- Rozměry prvků ----------
+var mctx = document.createElement('canvas').getContext('2d');
+function fontOf(it) { return (it.italic ? 'italic ' : '') + (it.bold ? '700 ' : '400 ') + it.size + 'px "' + it.font + '", "Segoe UI", sans-serif'; }
+function textLines(it) { return String(it.text || '').split('\n'); }
+function dims(it) {
+    if (it.type === 'logo') return { w: it.w, h: it.w / logoAsp(it) };
+    if (it.type === 'deco') { var vb = DECOS[it.kind].vb; return { w: it.w, h: it.w * vb[3] / vb[2] }; }
+    mctx.font = fontOf(it);
+    if ('letterSpacing' in mctx) mctx.letterSpacing = it.ls + 'px';
+    var lines = textLines(it), w = 0;
+    lines.forEach(function (l) { w = Math.max(w, mctx.measureText(l || ' ').width); });
+    return { w: Math.max(w, it.size * 0.5), h: lines.length * it.size * it.lh };
+}
+function itemName(it) {
+    if (it.type === 'logo') return 'Logo ' + (it.src === 'custom' ? '(vlastní)' : LOGOS[it.src].name);
+    if (it.type === 'deco') return DECOS[it.kind].name;
+    var t = String(it.text || '').replace(/\s+/g, ' ').trim();
+    return t ? '„' + (t.length > 26 ? t.slice(0, 26) + '…' : t) + '“' : 'Text';
+}
+function byId(id) { for (var i = 0; i < S.items.length; i++) if (S.items[i].id === id) return S.items[i]; return null; }
+function logoItem() { for (var i = 0; i < S.items.length; i++) if (S.items[i].type === 'logo') return S.items[i]; return null; }
+
+// ---------- Kreslení ----------
+function rng(seed) {
+    return function () {
+        seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+        var t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+        t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+        return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+}
+function drawBg(c, forPrint) {
+    var W = S.W, H = S.H;
+    if (S.bg === 'none' && !forPrint) return;
+    if (S.bg === 'grad') {
+        var g = c.createLinearGradient(0, 0, W, H);
+        g.addColorStop(0, S.bgC); g.addColorStop(1, S.bgC2);
+        c.fillStyle = g;
+    } else c.fillStyle = S.bg === 'color' ? S.bgC : '#ffffff';
+    c.fillRect(0, 0, W, H);
+}
+function drawDots(c) {
+    var d = S.dots;
+    if (!d.on) return;
+    var r = rng(d.seed * 9973 + 1), unit = Math.min(S.W, S.H) / 750;
+    c.fillStyle = toneColor(d.c);
+    for (var i = 0; i < d.n; i++) {
+        var x = r() * S.W, y = r() * S.H, rad = (0.25 + r() * 0.75) * d.s * 0.5 * unit;
+        c.globalAlpha = 0.55 + r() * 0.45;
+        c.beginPath(); c.arc(x, y, rad, 0, Math.PI * 2); c.fill();
+    }
+    c.globalAlpha = 1;
+}
+var tintCanvas = document.createElement('canvas');
+function drawItem(c, it, k) {
+    var dm = dims(it);
+    c.save();
+    c.translate(it.x, it.y);
+    c.rotate((it.rot || 0) * Math.PI / 180);
+    if (it.flip) c.scale(-1, 1);
+    c.globalAlpha = it.op == null ? 1 : it.op;
+    if (it.type === 'logo') {
+        var im = logoImage(it.src);
+        if (im) {
+            if (it.tint === 'color') {
+                // jednobarevné logo: obrys loga vyplněný zvolenou barvou (v rozlišení exportu)
+                var pw = Math.max(1, Math.round(dm.w * k)), ph = Math.max(1, Math.round(dm.h * k));
+                tintCanvas.width = pw; tintCanvas.height = ph;
+                var t = tintCanvas.getContext('2d');
+                t.clearRect(0, 0, pw, ph);
+                t.drawImage(im, 0, 0, pw, ph);
+                t.globalCompositeOperation = 'source-in';
+                t.fillStyle = it.tintC; t.fillRect(0, 0, pw, ph);
+                t.globalCompositeOperation = 'source-over';
+                c.drawImage(tintCanvas, -dm.w / 2, -dm.h / 2, dm.w, dm.h);
+            } else c.drawImage(im, -dm.w / 2, -dm.h / 2, dm.w, dm.h);
+        }
+    } else if (it.type === 'deco') {
+        var di = decoImg(it.kind, it.tone);
+        if (di) c.drawImage(di, -dm.w / 2, -dm.h / 2, dm.w, dm.h);
+    } else {
+        // písmo z Google Fonts se stáhne až při prvním použití – po načtení překreslit
+        if (document.fonts && !document.fonts.check(fontOf(it), 'Ž')) loadFont(it).then(scheduleRender);
+        c.font = fontOf(it);
+        if ('letterSpacing' in c) c.letterSpacing = it.ls + 'px';
+        c.fillStyle = it.color;
+        c.textBaseline = 'middle';
+        c.textAlign = it.align;
+        var lines = textLines(it), lh = it.size * it.lh;
+        var x = it.align === 'left' ? -dm.w / 2 : it.align === 'right' ? dm.w / 2 : 0;
+        // prostrkání přidá mezeru i za poslední znak – na střed / vpravo ji kompenzujeme
+        var comp = it.align === 'center' ? it.ls / 2 : it.align === 'right' ? it.ls : 0;
+        lines.forEach(function (l, i) { c.fillText(l, x + comp, -dm.h / 2 + lh * (i + 0.5)); });
+    }
+    c.restore();
+}
+function renderScene(c, k, opts) {
+    opts = opts || {};
+    c.save();
+    drawBg(c, opts.forPrint);
+    drawDots(c);
+    S.items.forEach(function (it) { if (!it.hidden) drawItem(c, it, k); });
+    c.restore();
+}
+
+// ---------- Náhled (plátno v okně) ----------
+var view = { k: 1, dpr: 1 };
+function fitCanvas() {
+    var box = $('view');
+    var availW = Math.max(200, box.clientWidth - (window.innerWidth <= 900 ? 88 : 128));
+    var availH = Math.max(200, window.innerHeight - 140);
+    var k = Math.min(availW / S.W, availH / S.H);
+    view.k = k;
+    view.dpr = window.devicePixelRatio || 1;
+    cv.style.width = Math.round(S.W * k) + 'px';
+    cv.style.height = Math.round(S.H * k) + 'px';
+    cv.width = Math.round(S.W * k * view.dpr);
+    cv.height = Math.round(S.H * k * view.dpr);
+}
+function handleSize() { return 9 / view.k; }
+function render() {
+    rafPending = false;
+    var k = view.k * view.dpr;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    ctx.setTransform(k, 0, 0, k, 0, 0);
+    renderScene(ctx, k);
+    var it = byId(sel);
+    if (it) {
+        var dm = dims(it), hs = handleSize();
+        ctx.save();
+        ctx.translate(it.x, it.y);
+        ctx.rotate((it.rot || 0) * Math.PI / 180);
+        ctx.lineWidth = 1.5 / view.k;
+        ctx.strokeStyle = '#b91c1c';
+        ctx.setLineDash([6 / view.k, 4 / view.k]);
+        ctx.strokeRect(-dm.w / 2 - 4 / view.k, -dm.h / 2 - 4 / view.k, dm.w + 8 / view.k, dm.h + 8 / view.k);
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#fff';
+        corners(dm).forEach(function (p) {
+            ctx.fillRect(p[0] - hs / 2, p[1] - hs / 2, hs, hs);
+            ctx.strokeRect(p[0] - hs / 2, p[1] - hs / 2, hs, hs);
+        });
+        var ry = -dm.h / 2 - 4 / view.k - 26 / view.k;
+        ctx.beginPath(); ctx.moveTo(0, -dm.h / 2 - 4 / view.k); ctx.lineTo(0, ry); ctx.stroke();
+        ctx.beginPath(); ctx.arc(0, ry, hs * 0.7, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.restore();
+    }
+    $('outSize').textContent = S.W + ' × ' + S.H + ' px' + (S.scale > 1 ? ' (PNG ' + S.W * S.scale + ' × ' + S.H * S.scale + ' px)' : '');
+}
+function corners(dm) {
+    var p = 4 / view.k, w = dm.w / 2 + p, h = dm.h / 2 + p;
+    return [[-w, -h], [w, -h], [w, h], [-w, h]];
+}
+var rafPending = false;
+function scheduleRender() { if (!rafPending) { rafPending = true; requestAnimationFrame(render); } }
+
+// ---------- Historie a ukládání ----------
+var history = [], future = [], saveTimer = null;
+function snapshot() { return JSON.stringify({ S: S, nextId: nextId }); }
+function commit() {
+    var snap = snapshot();
+    if (history[history.length - 1] !== snap) {
+        history.push(snap);
+        if (history.length > 60) history.shift();
+        future = [];
+    }
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(function () { try { localStorage.setItem(STORE_KEY, snapshot()); } catch (e) { /* plné úložiště */ } }, 300);
+}
+function restore(snap) {
+    var o = JSON.parse(snap);
+    S = o.S; nextId = o.nextId;
+    if (sel && !byId(sel)) sel = null;
+    syncAll();
+}
+function undo() {
+    if (history.length < 2) return;
+    future.push(history.pop());
+    restore(history[history.length - 1]);
+    try { localStorage.setItem(STORE_KEY, snapshot()); } catch (e) { /* */ }
+}
+function redo() {
+    if (!future.length) return;
+    var s = future.pop();
+    history.push(s);
+    restore(s);
+}
+
+// ---------- Prvky ----------
+function addItem(it, select) {
+    it.id = nextId++;
+    if (it.rot == null) it.rot = 0;
+    if (it.op == null) it.op = 1;
+    S.items.push(it);
+    if (select !== false) sel = it.id;
+    return it;
+}
+function newLogo(src, x, y, w) { return { type: 'logo', src: src, x: x, y: y, w: w, tint: 'orig', tintC: ORANGE }; }
+function newDeco(kind, x, y, w, rot, tone) { return { type: 'deco', kind: kind, x: x, y: y, w: w, rot: rot || 0, tone: tone || null, flip: false }; }
+function newText(text, x, y, size, o) {
+    o = o || {};
+    return { type: 'text', text: text, x: x, y: y, size: size, font: o.font || 'Ubuntu', bold: o.bold !== false, italic: !!o.italic,
+        color: o.color || ORANGE, align: o.align || 'center', ls: o.ls == null ? 0 : o.ls, lh: o.lh || 1.12, rot: o.rot || 0 };
+}
+// bod na logu v poměrných souřadnicích (0–1) → plátno
+function onLogo(lg, fx, fy) {
+    var dm = dims(lg);
+    return [lg.x + (fx - 0.5) * dm.w, lg.y + (fy - 0.5) * dm.h];
+}
+
+// ---------- Šablony ----------
+function applyTemplate(name) {
+    var keepLogo = logoItem();
+    var src = keepLogo ? keepLogo.src : 'g', tint = keepLogo ? keepLogo.tint : 'orig', tintC = keepLogo ? keepLogo.tintC : ORANGE;
+    S.items = []; sel = null; S.tpl = name;
+    var lg, p;
+    function logo(x, y, w) { lg = addItem(newLogo(src, x, y, w), false); lg.tint = tint; lg.tintC = tintC; return lg; }
+    function hat(scale) {
+        var L = LOGOS[lg.src] || { fx: 0.2 };
+        // vestavěná loga mají nahoře okraj ~14 % výšky – lem čepice sedí na horní hraně písmene
+        p = onLogo(lg, L.fx, 0.14);
+        var hw = dims(lg).h * 0.9 * (scale || 1), hh = hw * 100 / 130;
+        addItem(newDeco('hat', p[0] + hw * 0.12, p[1] - hh * 0.2, hw, -12), false);
+    }
+    if (name === 'pf') {
+        setSize(2000, 750, true);
+        logo(1030, 248, 1680);
+        hat();
+        var d = dims(lg);
+        addItem(newDeco('flake2', lg.x - d.w * 0.44, lg.y - d.h * 0.32, 115, 8), false);
+        addItem(newDeco('flake', lg.x - d.w * 0.12, lg.y - d.h * 0.35, 120, 0, 'y'), false);
+        addItem(newDeco('flake2', lg.x + d.w * 0.31, lg.y - d.h * 0.25, 115, -12), false);
+        addItem(newDeco('flake', lg.x - d.w * 0.37, lg.y + d.h * 0.42, 100, 10, 'y'), false);
+        addItem(newDeco('flake', lg.x + d.w * 0.46, lg.y + d.h * 0.4, 110, 0, 'y'), false);
+        addItem(newDeco('gift', lg.x - d.w * 0.22, lg.y + d.h * 0.42, 90, 0), false);
+        addItem(newDeco('gift', lg.x + d.w * 0.38, lg.y + d.h * 0.42, 90, 6), false);
+        addItem(newDeco('holly', lg.x + d.w * 0.03, lg.y + d.h * 0.48, 250, -6), false);
+        addItem(newDeco('pine', lg.x + d.w * 0.17, lg.y + d.h * 0.5, 230, -4), false);
+        addItem(newText('KRÁSNÉ PROŽITÍ VÁNOČNÍCH SVÁTKŮ\nA MNOHO ÚSPĚCHŮ V NOVÉM ROCE', 1015, 520, 60, { lh: 1.12, ls: 1 }), false);
+        addItem(newText('PF 2027', lg.x + d.w * 0.44, lg.y - d.h * 0.62, 54, {}), false);
+        addItem(newDeco('holly', 540, 610, 130, 10), false);
+        addItem(newDeco('bells', 1065, 615, 105, 0), false);
+        addItem(newDeco('gift', 1490, 600, 48, -8), false);
+        S.dots = { on: true, n: 70, s: 11, c: 'y', seed: S.dots.seed || 7 };
+        S.fname = 'pf-2027';
+    } else if (name === 'card') {
+        setSize(1200, 628, true);
+        S.bg = 'grad'; S.bgC = '#ffffff'; S.bgC2 = '#fde7dc';
+        logo(600, 250, 760);
+        hat(1.05);
+        addItem(newText('Veselé Vánoce', 600, 420, 96, { font: 'Great Vibes', bold: false, color: S.pal.r }), false);
+        addItem(newText('a šťastný nový rok 2027', 600, 505, 40, { font: 'Playfair Display', bold: false, italic: true, color: S.pal.g }), false);
+        addItem(newDeco('star', 140, 110, 60, -10), false);
+        addItem(newDeco('star', 1060, 96, 46, 14), false);
+        addItem(newDeco('flake', 1090, 540, 90, 0, 'g'), false);
+        addItem(newDeco('flake2', 110, 520, 90, 0), false);
+        addItem(newDeco('holly', 300, 560, 130, 0), false);
+        addItem(newDeco('tree', 1000, 280, 90, 0), false);
+        addItem(newDeco('bauble', 205, 300, 56, 10), false);
+        S.dots = { on: true, n: 90, s: 8, c: 'y', seed: S.dots.seed || 7 };
+        S.fname = 'vanocni-prani';
+    } else if (name === 'hat') {
+        setSize(1200, 400, true);
+        logo(600, 210, 900);
+        hat(1.1);
+        addItem(newDeco('flake', 1090, 80, 70, 0, 'y'), false);
+        addItem(newDeco('flake2', 90, 330, 60, 0), false);
+        S.dots = { on: false, n: 40, s: 8, c: 'y', seed: S.dots.seed || 7 };
+        S.fname = 'logo-vanoce';
+    } else {
+        logo(S.W / 2, S.H / 2, S.W * 0.6);
+        S.dots.on = false;
+        S.fname = 'vanocni-logo';
+    }
+    if (name !== 'card' && S.bg === 'grad') S.bg = 'white';
+    sel = lg ? lg.id : null;
+    syncAll(); commit();
+}
+
+// změna velikosti plátna – prvky se přeškálují, aby zůstala kompozice
+function setSize(W, H, silent) {
+    W = Math.max(100, Math.min(6000, Math.round(W))); H = Math.max(100, Math.min(6000, Math.round(H)));
+    if (!silent && S.items.length) {
+        var fx = W / S.W, fy = H / S.H, fs = Math.min(fx, fy);
+        S.items.forEach(function (it) {
+            it.x *= fx; it.y *= fy;
+            if (it.type === 'text') it.size = Math.max(4, it.size * fs); else it.w *= fs;
+        });
+    }
+    S.W = W; S.H = H;
+}
+
+// ---------- Panel: synchronizace ----------
+function setOn(container, attr, val) {
+    Array.prototype.forEach.call(container.querySelectorAll('[' + attr + ']'), function (b) {
+        b.classList.toggle('on', b.getAttribute(attr) === String(val));
+    });
+}
+function buildDecoButtons() {
+    $('decos').innerHTML = DECO_ORDER.map(function (k) {
+        return '<button type="button" class="deco-btn" data-deco="' + k + '" title="Přidat: ' + DECOS[k].name + '"><img alt="" src="' + decoUrl(k) + '">' + DECOS[k].name + '</button>';
+    }).join('');
+}
+function buildPalettes() {
+    $('pals').innerHTML = Object.keys(PALETTES).map(function (k) {
+        var p = PALETTES[k];
+        return '<button type="button" class="pal" data-pal="' + k + '"><i style="background:' + p.g + '"></i><i style="background:' + p.r + '"></i><i style="background:' + p.y + '"></i><span>' + p.name + '</span></button>';
+    }).join('');
+}
+function syncLayers() {
+    var rows = S.items.slice().reverse().map(function (it) {
+        var ico = it.type === 'deco' ? '<img alt="" src="' + decoUrl(it.kind, it.tone) + '">' :
+            it.type === 'logo' ? '<span class="ico">◎</span>' : '<span class="ico">T</span>';
+        return '<button type="button" class="layer' + (it.id === sel ? ' on' : '') + '" data-id="' + it.id + '">' + ico + '<span></span></button>';
+    });
+    $('layers').innerHTML = rows.length ? rows.join('') : '<div class="empty">Plátno je prázdné.</div>';
+    // názvy přes textContent (obsahují uživatelský text)
+    var btns = $('layers').querySelectorAll('.layer');
+    S.items.slice().reverse().forEach(function (it, i) { btns[i].querySelector('span:last-child').textContent = itemName(it); });
+}
+function syncSel() {
+    var it = byId(sel);
+    $('selBox').hidden = !it;
+    $('noSel').hidden = !!it;
+    $('sumSel').textContent = it ? itemName(it) : 'nic nevybráno';
+    if (!it) return;
+    var isText = it.type === 'text';
+    $('textBox').hidden = !isText;
+    $('logoBox').hidden = it.type !== 'logo';
+    $('bFlip').disabled = it.type !== 'deco';
+    if (isText) {
+        if (document.activeElement !== $('tText')) $('tText').value = it.text;
+        $('tFont').value = it.font;
+        $('tColor').value = it.color;
+        $('tBold').classList.toggle('on', it.bold);
+        $('tItalic').classList.toggle('on', it.italic);
+        setOn($('alignSeg'), 'data-al', it.align);
+        $('tLs').value = it.ls; $('tLsV').textContent = it.ls + ' px';
+        $('tLh').value = Math.round(it.lh * 100); $('tLhV').textContent = it.lh.toFixed(2);
+        $('sSizeL').textContent = 'Velikost písma';
+        $('sSize').min = 8; $('sSize').max = 400; $('sSize').value = Math.round(it.size); $('sSizeV').textContent = Math.round(it.size) + ' px';
+    } else {
+        $('sSizeL').textContent = 'Šířka';
+        $('sSize').min = 10; $('sSize').max = Math.max(S.W * 1.5, it.w); $('sSize').value = Math.round(it.w); $('sSizeV').textContent = Math.round(it.w) + ' px';
+    }
+    $('sRot').value = Math.round(it.rot || 0); $('sRotV').textContent = Math.round(it.rot || 0) + '°';
+    $('sOp').value = Math.round((it.op == null ? 1 : it.op) * 100); $('sOpV').textContent = Math.round((it.op == null ? 1 : it.op) * 100) + ' %';
+}
+function syncPanel() {
+    // šablona a rozměr
+    setOn($('tpls'), 'data-tpl', S.tpl);
+    var key = S.W + 'x' + S.H;
+    $('preset').value = Array.prototype.some.call($('preset').options, function (o) { return o.value === key; }) ? key : '';
+    $('cw').value = S.W; $('ch').value = S.H;
+    $('sumTpl').textContent = S.W + ' × ' + S.H + ' px';
+    // logo
+    var lg = logoItem();
+    setOn($('logoPick'), 'data-logo', lg ? lg.src : '');
+    $('bCustom').disabled = !CUSTOM;
+    $('logoOn').checked = !!(lg && !lg.hidden);
+    setOn($('tintSeg'), 'data-tint', lg ? lg.tint : 'orig');
+    $('tintC').value = lg ? lg.tintC : ORANGE;
+    $('tintRow').style.display = lg && lg.tint === 'color' ? '' : 'none';
+    $('sumLogo').textContent = lg ? (lg.src === 'custom' ? 'vlastní' : LOGOS[lg.src].name) + (lg.tint === 'color' ? ', jednobarevné' : '') : 'bez loga';
+    // paleta
+    setOn($('pals'), 'data-pal', S.palName);
+    $('pG').value = S.pal.g; $('pR').value = S.pal.r; $('pY').value = S.pal.y;
+    // pozadí a tečky
+    setOn($('bgSeg'), 'data-bg', S.bg);
+    $('bgColors').style.display = S.bg === 'color' || S.bg === 'grad' ? '' : 'none';
+    $('bgC2L').style.display = S.bg === 'grad' ? '' : 'none';
+    $('bgC').value = S.bgC; $('bgC2').value = S.bgC2;
+    $('dOn').checked = S.dots.on;
+    $('dN').value = S.dots.n; $('dNV').textContent = S.dots.n;
+    $('dS').value = S.dots.s; $('dSV').textContent = S.dots.s;
+    $('dC').value = S.dots.c;
+    ['dN', 'dS', 'dC', 'dShuffle'].forEach(function (id) { $(id).disabled = !S.dots.on; });
+    $('sumBg').textContent = { white: 'bílé', none: 'průhledné', color: 'barva', grad: 'přechod' }[S.bg] + (S.dots.on ? ', třpytky' : '');
+    // export
+    if (document.activeElement !== $('fn')) $('fn').value = S.fname;
+    setOn($('scaleSeg'), 'data-s', S.scale);
+    $('sumExport').textContent = S.fname + '.png · ' + S.W * S.scale + ' × ' + S.H * S.scale + ' px';
+}
+function syncAll() {
+    fitCanvas();
+    syncPanel(); syncSel(); syncLayers();
+    scheduleRender();
+}
+function changed(noLayers) {
+    syncPanel(); syncSel(); if (!noLayers) syncLayers();
+    scheduleRender();
+}
+
+// ---------- Ovládání panelu ----------
+$('tpls').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-tpl]'); if (!b) return;
+    applyTemplate(b.getAttribute('data-tpl'));
+});
+$('preset').addEventListener('change', function () {
+    if (!this.value) return;
+    var p = this.value.split('x');
+    setSize(+p[0], +p[1]); syncAll(); commit();
+});
+['cw', 'ch'].forEach(function (id) {
+    $(id).addEventListener('change', function () { setSize(+$('cw').value || S.W, +$('ch').value || S.H); syncAll(); commit(); });
+});
+
+// logo
+function setLogo(src) {
+    var lg = logoItem();
+    if (!lg) { lg = addItem(newLogo(src, S.W / 2, S.H / 2, S.W * 0.6)); S.items.unshift(S.items.pop()); }
+    else {
+        // zachovat výšku, šířka podle poměru stran nového loga
+        var h = lg.w / logoAsp(lg);
+        lg.src = src;
+        lg.w = h * logoAsp(lg);
+        lg.hidden = false;
+    }
+    sel = lg.id;
+    changed(); commit();
+}
+$('logoPick').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-logo]'); if (!b || b.disabled) return;
+    setLogo(b.getAttribute('data-logo'));
+});
+function readLogo(file) {
+    if (!file || !/^image\//.test(file.type)) { toast('Vložte obrázek (PNG, SVG, JPG).', true); return; }
+    var fr = new FileReader();
+    fr.onload = function () {
+        var im = new Image();
+        im.onload = function () {
+            var w = im.naturalWidth || 400, h = im.naturalHeight || 100;
+            CUSTOM = { src: fr.result, asp: w / h };
+            try { localStorage.setItem(CUSTOM_KEY, JSON.stringify(CUSTOM)); } catch (e) { toast('Logo je velké – po zavření stránky se nezapamatuje.'); }
+            setLogo('custom');
+            toast('Logo nahráno');
+        };
+        im.onerror = function () { toast('Obrázek se nepodařilo načíst.', true); };
+        im.src = fr.result;
+    };
+    fr.readAsDataURL(file);
+}
+$('fLogo').addEventListener('change', function (e) { readLogo(e.target.files[0]); e.target.value = ''; });
+['dragenter', 'dragover'].forEach(function (ev) {
+    $('drop').addEventListener(ev, function (e) { e.preventDefault(); $('drop').classList.add('over'); });
+});
+['dragleave', 'drop'].forEach(function (ev) {
+    $('drop').addEventListener(ev, function () { $('drop').classList.remove('over'); });
+});
+$('drop').addEventListener('drop', function (e) { e.preventDefault(); readLogo(e.dataTransfer.files[0]); });
+document.addEventListener('paste', function (e) {
+    if (/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) return;
+    var items = (e.clipboardData || {}).items || [];
+    for (var i = 0; i < items.length; i++) {
+        if (items[i].type.indexOf('image/') === 0) { e.preventDefault(); readLogo(items[i].getAsFile()); return; }
+    }
+});
+$('tintSeg').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-tint]'), lg = logoItem(); if (!b || !lg) return;
+    lg.tint = b.getAttribute('data-tint'); changed(); commit();
+});
+$('tintC').addEventListener('input', function () { var lg = logoItem(); if (!lg) return; lg.tintC = this.value; scheduleRender(); });
+$('tintC').addEventListener('change', commit);
+$('tintRow').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-tc]'), lg = logoItem(); if (!b || !lg) return;
+    lg.tintC = b.getAttribute('data-tc'); changed(); commit();
+});
+$('logoOn').addEventListener('change', function () {
+    var lg = logoItem();
+    if (!lg) { setLogo('g'); return; }
+    lg.hidden = !this.checked;
+    if (lg.hidden && sel === lg.id) sel = null;
+    changed(); commit();
+});
+
+// motivy
+$('decos').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-deco]'); if (!b) return;
+    var k = b.getAttribute('data-deco');
+    var w = Math.min(S.W, S.H) * (k === 'holly' || k === 'pine' ? 0.32 : 0.18);
+    var off = (S.items.length % 6) * Math.min(S.W, S.H) * 0.03;
+    addItem(newDeco(k, S.W / 2 + off, S.H / 2 + off, w, 0));
+    changed(); commit();
+});
+$('pals').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-pal]'); if (!b) return;
+    var p = PALETTES[b.getAttribute('data-pal')];
+    S.palName = b.getAttribute('data-pal');
+    S.pal = { g: p.g, r: p.r, y: p.y };
+    buildDecoButtons(); changed(); commit();
+});
+[['pG', 'g'], ['pR', 'r'], ['pY', 'y']].forEach(function (p) {
+    $(p[0]).addEventListener('input', function () { S.pal[p[1]] = this.value; S.palName = ''; scheduleRender(); });
+    $(p[0]).addEventListener('change', function () { buildDecoButtons(); changed(); commit(); });
+});
+
+// text
+$('addText').addEventListener('click', function () {
+    var it = addItem(newText('Veselé Vánoce', S.W / 2, S.H * 0.8, Math.round(Math.min(S.W, S.H) * 0.08)));
+    changed(); commit();
+    $('secSel').open = true;
+    $('tText').focus(); $('tText').select();
+    return it;
+});
+$('quick').addEventListener('change', function () {
+    if (!this.value) return;
+    var size = Math.round(Math.min(S.W, S.H) * (this.value.length > 30 ? 0.065 : 0.09));
+    addItem(newText(this.value, S.W / 2, S.H * 0.78, size));
+    this.value = '';
+    changed(); commit();
+});
+function selText() { var it = byId(sel); return it && it.type === 'text' ? it : null; }
+$('tText').addEventListener('input', function () { var it = selText(); if (!it) return; it.text = this.value; changed(); });
+$('tText').addEventListener('change', commit);
+$('tFont').addEventListener('change', function () {
+    var it = selText(); if (!it) return; it.font = this.value;
+    loadFont(it).then(function () { changed(); commit(); });
+});
+$('tColor').addEventListener('input', function () { var it = selText(); if (!it) return; it.color = this.value; scheduleRender(); });
+$('tColor').addEventListener('change', commit);
+[['tOrange', function () { return ORANGE; }], ['tRed', function () { return S.pal.r; }], ['tGreen', function () { return S.pal.g; }]].forEach(function (p) {
+    $(p[0]).addEventListener('click', function () { var it = selText(); if (!it) return; it.color = p[1](); changed(); commit(); });
+});
+$('tBold').addEventListener('click', function () { var it = selText(); if (!it) return; it.bold = !it.bold; loadFont(it).then(function () { changed(); commit(); }); });
+$('tItalic').addEventListener('click', function () { var it = selText(); if (!it) return; it.italic = !it.italic; loadFont(it).then(function () { changed(); commit(); }); });
+$('tUpper').addEventListener('click', function () {
+    var it = selText(); if (!it) return;
+    it.text = it.text === it.text.toLocaleUpperCase('cs') ? it.text.toLocaleLowerCase('cs').replace(/(^|\n)(\S)/g, function (m, a, b) { return a + b.toLocaleUpperCase('cs'); }) : it.text.toLocaleUpperCase('cs');
+    $('tText').value = it.text; changed(); commit();
+});
+$('alignSeg').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-al]'), it = selText(); if (!b || !it) return;
+    it.align = b.getAttribute('data-al'); changed(); commit();
+});
+$('tLs').addEventListener('input', function () { var it = selText(); if (!it) return; it.ls = +this.value; $('tLsV').textContent = it.ls + ' px'; scheduleRender(); });
+$('tLh').addEventListener('input', function () { var it = selText(); if (!it) return; it.lh = this.value / 100; $('tLhV').textContent = it.lh.toFixed(2); scheduleRender(); });
+['tLs', 'tLh'].forEach(function (id) { $(id).addEventListener('change', commit); });
+
+// vybraný prvek
+$('sSize').addEventListener('input', function () {
+    var it = byId(sel); if (!it) return;
+    if (it.type === 'text') { it.size = +this.value; $('sSizeV').textContent = it.size + ' px'; }
+    else { it.w = +this.value; $('sSizeV').textContent = it.w + ' px'; }
+    scheduleRender();
+});
+$('sRot').addEventListener('input', function () { var it = byId(sel); if (!it) return; it.rot = +this.value; $('sRotV').textContent = it.rot + '°'; scheduleRender(); });
+$('sOp').addEventListener('input', function () { var it = byId(sel); if (!it) return; it.op = this.value / 100; $('sOpV').textContent = this.value + ' %'; scheduleRender(); });
+['sSize', 'sRot', 'sOp'].forEach(function (id) { $(id).addEventListener('change', commit); });
+$('bFlip').addEventListener('click', function () { var it = byId(sel); if (!it) return; it.flip = !it.flip; changed(); commit(); });
+function duplicate() {
+    var it = byId(sel); if (!it || it.type === 'logo') { if (it) toast('Logo může být na plátně jen jedno.'); return; }
+    var c = JSON.parse(JSON.stringify(it));
+    var off = Math.min(S.W, S.H) * 0.04;
+    c.x += off; c.y += off;
+    addItem(c); changed(); commit();
+}
+function removeSel() {
+    var it = byId(sel); if (!it) return;
+    if (it.type === 'logo') { it.hidden = true; } else S.items.splice(S.items.indexOf(it), 1);
+    sel = null; changed(); commit();
+}
+function move(dir) {
+    var it = byId(sel); if (!it) return;
+    var i = S.items.indexOf(it), j = i + dir;
+    if (j < 0 || j >= S.items.length) return;
+    S.items.splice(i, 1); S.items.splice(j, 0, it);
+    changed(); commit();
+}
+$('bDup').addEventListener('click', duplicate);
+$('bDel').addEventListener('click', removeSel);
+$('bFront').addEventListener('click', function () { move(1); });
+$('bBack').addEventListener('click', function () { move(-1); });
+$('bCenter').addEventListener('click', function () { var it = byId(sel); if (!it) return; it.x = S.W / 2; changed(); commit(); });
+$('layers').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-id]'); if (!b) return;
+    sel = +b.getAttribute('data-id'); changed();
+});
+
+// pozadí a tečky
+$('bgSeg').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-bg]'); if (!b) return;
+    S.bg = b.getAttribute('data-bg');
+    if (S.bg === 'color' && S.bgC.toLowerCase() === '#ffffff') S.bgC = '#fff7ed';
+    changed(); commit();
+});
+[['bgC', 'bgC'], ['bgC2', 'bgC2']].forEach(function (p) {
+    $(p[0]).addEventListener('input', function () { S[p[1]] = this.value; scheduleRender(); });
+    $(p[0]).addEventListener('change', commit);
+});
+$('dOn').addEventListener('change', function () { S.dots.on = this.checked; changed(); commit(); });
+$('dN').addEventListener('input', function () { S.dots.n = +this.value; $('dNV').textContent = this.value; scheduleRender(); });
+$('dS').addEventListener('input', function () { S.dots.s = +this.value; $('dSV').textContent = this.value; scheduleRender(); });
+['dN', 'dS'].forEach(function (id) { $(id).addEventListener('change', function () { changed(true); commit(); }); });
+$('dC').addEventListener('change', function () { S.dots.c = this.value; changed(true); commit(); });
+$('dShuffle').addEventListener('click', function () { S.dots.seed = Math.floor(Math.random() * 1e6); scheduleRender(); commit(); });
+
+// export
+$('fn').addEventListener('input', function () { S.fname = this.value.trim() || 'vanocni-logo'; syncPanel(); });
+$('fn').addEventListener('change', commit);
+$('scaleSeg').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-s]'); if (!b) return;
+    S.scale = +b.getAttribute('data-s'); changed(true); commit();
+});
+
+// ---------- Myš / dotyk na plátně ----------
+function toScene(e) {
+    var r = cv.getBoundingClientRect();
+    return [(e.clientX - r.left) / view.k, (e.clientY - r.top) / view.k];
+}
+function toLocal(it, p) {
+    var a = -(it.rot || 0) * Math.PI / 180, dx = p[0] - it.x, dy = p[1] - it.y;
+    return [dx * Math.cos(a) - dy * Math.sin(a), dx * Math.sin(a) + dy * Math.cos(a)];
+}
+function hitHandle(it, p) {
+    var l = toLocal(it, p), dm = dims(it), hs = handleSize() * 1.4;
+    var ry = -dm.h / 2 - 4 / view.k - 26 / view.k;
+    if (Math.abs(l[0]) < hs && Math.abs(l[1] - ry) < hs) return 'rot';
+    var c = corners(dm);
+    for (var i = 0; i < 4; i++) if (Math.abs(l[0] - c[i][0]) < hs && Math.abs(l[1] - c[i][1]) < hs) return 'scale';
+    return null;
+}
+function hitItem(p) {
+    for (var i = S.items.length - 1; i >= 0; i--) {
+        var it = S.items[i];
+        if (it.hidden) continue;
+        var l = toLocal(it, p), dm = dims(it);
+        if (Math.abs(l[0]) <= dm.w / 2 + 3 / view.k && Math.abs(l[1]) <= dm.h / 2 + 3 / view.k) return it;
+    }
+    return null;
+}
+var drag = null;
+cv.addEventListener('pointerdown', function (e) {
+    var p = toScene(e), it = byId(sel), mode = null;
+    if (it) mode = hitHandle(it, p);
+    if (!mode) {
+        it = hitItem(p);
+        mode = it ? 'move' : null;
+        sel = it ? it.id : null;
+        changed();
+    }
+    if (!it || !mode) return;
+    cv.setPointerCapture(e.pointerId);
+    var dm = dims(it);
+    drag = { mode: mode, it: it, p0: p, x0: it.x, y0: it.y, w0: it.type === 'text' ? it.size : it.w,
+        d0: Math.hypot(p[0] - it.x, p[1] - it.y), a0: Math.atan2(p[1] - it.y, p[0] - it.x), r0: it.rot || 0, moved: false, dm: dm };
+    e.preventDefault();
+});
+cv.addEventListener('pointermove', function (e) {
+    var p = toScene(e);
+    if (!drag) {
+        var it = byId(sel), h = it && hitHandle(it, p);
+        cv.style.cursor = h === 'rot' ? 'grab' : h === 'scale' ? 'nwse-resize' : hitItem(p) ? 'move' : 'default';
+        return;
+    }
+    var d = drag; d.moved = true;
+    if (d.mode === 'move') {
+        var nx = d.x0 + p[0] - d.p0[0], ny = d.y0 + p[1] - d.p0[1];
+        // přichycení na střed plátna
+        var snap = 8 / view.k;
+        if (Math.abs(nx - S.W / 2) < snap) nx = S.W / 2;
+        if (Math.abs(ny - S.H / 2) < snap) ny = S.H / 2;
+        d.it.x = nx; d.it.y = ny;
+    } else if (d.mode === 'scale') {
+        var f = Math.max(0.05, Math.hypot(p[0] - d.it.x, p[1] - d.it.y) / Math.max(1, d.d0));
+        if (d.it.type === 'text') d.it.size = Math.max(4, Math.round(d.w0 * f)); else d.it.w = Math.max(6, d.w0 * f);
+    } else {
+        var a = Math.atan2(p[1] - d.it.y, p[0] - d.it.x);
+        var r = d.r0 + (a - d.a0) * 180 / Math.PI;
+        r = ((r + 540) % 360) - 180;
+        if (e.shiftKey) r = Math.round(r / 15) * 15;
+        else if (Math.abs(r) < 3) r = 0;
+        d.it.rot = Math.round(r);
+    }
+    syncSel();
+    scheduleRender();
+});
+function endDrag() {
+    if (!drag) return;
+    var moved = drag.moved;
+    drag = null;
+    if (moved) { changed(); commit(); }
+}
+cv.addEventListener('pointerup', endDrag);
+cv.addEventListener('pointercancel', endDrag);
+cv.addEventListener('dblclick', function (e) {
+    var it = hitItem(toScene(e));
+    if (it && it.type === 'text') { sel = it.id; changed(); $('secSel').open = true; $('tText').focus(); $('tText').select(); }
+});
+// Ctrl+kolečko = velikost vybraného prvku
+cv.addEventListener('wheel', function (e) {
+    var it = byId(sel); if (!it || !e.ctrlKey) return;
+    e.preventDefault();
+    var f = e.deltaY < 0 ? 1.06 : 1 / 1.06;
+    if (it.type === 'text') it.size = Math.max(4, it.size * f); else it.w = Math.max(6, it.w * f);
+    syncSel(); scheduleRender();
+    clearTimeout(wheelTimer); wheelTimer = setTimeout(commit, 300);
+}, { passive: false });
+var wheelTimer = null;
+
+document.addEventListener('keydown', function (e) {
+    var tag = document.activeElement && document.activeElement.tagName;
+    var typing = /^(INPUT|TEXTAREA|SELECT)$/.test(tag);
+    if ((e.ctrlKey || e.metaKey) && !e.altKey) {
+        var k = e.key.toLowerCase();
+        if (k === 'z' && !typing) { e.preventDefault(); if (e.shiftKey) redo(); else undo(); return; }
+        if (k === 'y' && !typing) { e.preventDefault(); redo(); return; }
+        if (k === 'd' && !typing) { e.preventDefault(); duplicate(); return; }
+        return;
+    }
+    if (typing) return;
+    var it = byId(sel);
+    if (e.key === 'Escape') { sel = null; changed(); return; }
+    if (!it) return;
+    if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); removeSel(); return; }
+    var step = e.shiftKey ? 10 : 1, dx = 0, dy = 0;
+    if (e.key === 'ArrowLeft') dx = -step; else if (e.key === 'ArrowRight') dx = step;
+    else if (e.key === 'ArrowUp') dy = -step; else if (e.key === 'ArrowDown') dy = step;
+    else return;
+    e.preventDefault();
+    it.x += dx; it.y += dy; scheduleRender();
+    clearTimeout(keyTimer); keyTimer = setTimeout(commit, 300);
+});
+var keyTimer = null;
+
+// ---------- Písma ----------
+function loadFont(it) {
+    if (!document.fonts || !document.fonts.load) return Promise.resolve();
+    return document.fonts.load(fontOf(it), 'ŽčŘáé').catch(function () {});
+}
+function loadAllFonts() {
+    var list = S.items.filter(function (it) { return it.type === 'text'; }).map(loadFont);
+    return Promise.all(list);
+}
+if (document.fonts) document.fonts.addEventListener('loadingdone', function () { changed(); });
+
+// ---------- Export ----------
+function exportCanvas(scale, forPrint) {
+    var c = document.createElement('canvas');
+    c.width = Math.round(S.W * scale); c.height = Math.round(S.H * scale);
+    var x = c.getContext('2d');
+    x.scale(scale, scale);
+    renderScene(x, scale, { forPrint: forPrint });
+    return c;
+}
+function fileName() { return (S.fname || 'vanocni-logo').replace(/[\\/:*?"<>|]+/g, '-') + '.png'; }
+function pngBlob(scale) {
+    return loadAllFonts().then(function () {
+        return new Promise(function (res, rej) {
+            exportCanvas(scale).toBlob(function (b) { if (b) res(b); else rej(new Error('export')); }, 'image/png');
+        });
+    });
+}
+$('bPng').addEventListener('click', function () {
+    pngBlob(S.scale).then(function (b) {
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(b);
+        a.download = fileName();
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+        toast('Uloženo: ' + fileName());
+    }).catch(function () { toast('Export se nepodařil.', true); });
+});
+$('bCopy').addEventListener('click', function () {
+    if (!navigator.clipboard || !window.ClipboardItem) { toast('Prohlížeč neumí kopírovat obrázky.', true); return; }
+    navigator.clipboard.write([new ClipboardItem({ 'image/png': pngBlob(S.scale) })])
+        .then(function () { toast('Obrázek zkopírován do schránky'); })
+        .catch(function () { toast('Kopírování se nepodařilo.', true); });
+});
+var pageStyle = document.createElement('style');
+document.head.appendChild(pageStyle);
+$('bPdf').addEventListener('click', function () {
+    loadAllFonts().then(function () {
+        var c = exportCanvas(Math.max(2, S.scale), true);
+        // stránka PDF má přesně poměr stran plátna (širší strana 297 mm)
+        var long = 297, wmm = S.W >= S.H ? long : long * S.W / S.H, hmm = S.W >= S.H ? long * S.H / S.W : long;
+        pageStyle.textContent = '@page{size:' + wmm.toFixed(1) + 'mm ' + hmm.toFixed(1) + 'mm;margin:0}';
+        var img = $('printImg');
+        img.onload = function () { img.onload = null; setTimeout(function () { window.print(); }, 50); };
+        img.src = c.toDataURL('image/png');
+    });
+});
+$('bReset').addEventListener('click', function () {
+    if (!confirm('Začít znovu? Plátno se vrátí na šablonu „PF banner“ (vrátit jde přes Ctrl+Z).')) return;
+    var keepScale = S.scale;
+    var hist = history;
+    S = defaults(); S.scale = keepScale;
+    history = hist;
+    applyTemplate('pf');
+});
+
+// ---------- Drobnosti ----------
+var toastTimer = null;
+function toast(msg, err) {
+    var t = $('toast');
+    t.textContent = msg;
+    t.classList.toggle('err', !!err);
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2600);
+}
+window.addEventListener('resize', function () { fitCanvas(); scheduleRender(); });
+
+// ---------- Start ----------
+$('imgG').src = LOGOS.g.src;
+$('imgA').src = LOGOS.a.src;
+try { var cu = localStorage.getItem(CUSTOM_KEY); if (cu) CUSTOM = JSON.parse(cu); } catch (e) { CUSTOM = null; }
+var saved = null;
+try { saved = localStorage.getItem(STORE_KEY); } catch (e) { saved = null; }
+S = defaults();
+buildPalettes();
+if (saved) {
+    try {
+        var o = JSON.parse(saved);
+        S = o.S; nextId = o.nextId || 1;
+        // vlastní logo už není k dispozici → vestavěné
+        S.items.forEach(function (it) { if (it.type === 'logo' && it.src === 'custom' && !CUSTOM) it.src = 'g'; });
+        buildDecoButtons();
+        syncAll(); commit();
+    } catch (e) { saved = null; }
+}
+if (!saved) { buildDecoButtons(); syncAll(); applyTemplate('pf'); }
+loadAllFonts().then(function () { changed(); });
+})();
+</script>
+</body>
+</html>

@@ -30,7 +30,7 @@ bez npm, bez frameworku**. Struktura složek a základní konvence jsou v `READM
 ## Struktura (stručně)
 
 - `index.html` + `assets/css/hub.css` + `assets/js/jenda.js` – rozcestník
-  (karty nástrojů v 7 sekcích, oblíbené, vyhledávání, panel s moduly, changelog, maskot).
+  (karty nástrojů v 8 sekcích, oblíbené, vyhledávání, panel s moduly, changelog, maskot).
 - `tools/<sekce>/*.html` – jednosouborové nástroje (HTML + inline CSS + inline JS).
 - `apps/<nazev>/` – vícesouborové aplikace (`index.html`, vlastní CSS/JS).
 - `assets/js/pasport/` – sdílené moduly textových pasportů (záloha, kontroly, ARES, Word).

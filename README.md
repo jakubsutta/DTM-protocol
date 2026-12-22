@@ -33,7 +33,8 @@ tools/                      Jednosouborové nástroje, členěné dle sekcí roz
   analyza/                  4) Data, analytické nástroje
   propagace/                5) Propagace, tisk
   databaze/                 6) Databáze, pomůcky
-  experimentalni/           7) Experimentální nástroje
+  ostatni/                  7) Ostatní, přání, obrázky
+  experimentalni/           8) Experimentální nástroje
 ```
 
 ## Konvence
